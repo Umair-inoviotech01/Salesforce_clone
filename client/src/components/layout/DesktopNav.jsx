@@ -1,27 +1,7 @@
-function Chevron({ open }) {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
-    >
-      <path
-        d="M2.5 4.5L6 8l3.5-3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function DesktopNav({ items, openMenuId, onToggle }) {
+function DesktopNav({ items, openMenuId, onOpen }) {
   return (
     <nav className="hidden lg:block" aria-label="Primary">
-      <ul className="m-0 flex list-none items-center gap-1 p-0 xl:gap-2">
+      <ul className="m-0 flex list-none items-center gap-0.5 p-0 xl:gap-1">
         {items.map((item) => {
           const isOpen = openMenuId === item.id;
           const panelId = `menu-panel-${item.id}`;
@@ -30,14 +10,14 @@ function DesktopNav({ items, openMenuId, onToggle }) {
             <li key={item.id}>
               <button
                 type="button"
-                className="nav-link inline-flex items-center gap-1 rounded-md px-2.5 py-2"
+                className="nav-link inline-flex items-center rounded-md px-2.5 py-2"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 aria-haspopup="true"
-                onClick={() => onToggle(item.id)}
+                onClick={() => onOpen(item.id)}
+                onMouseEnter={() => onOpen(item.id)}
               >
                 {item.label}
-                <Chevron open={isOpen} />
               </button>
             </li>
           );

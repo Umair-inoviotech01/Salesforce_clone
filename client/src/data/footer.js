@@ -54,7 +54,7 @@ export const footerColumns = [
   {
     title: 'New to Salesforce?',
     links: [
-      { label: 'What is CRM?', href: '/preview/crm/what-is-crm' },
+      { label: 'What is CRM?', href: '/crm' },
       {
         label: 'Agentic Enterprise',
         href: '/preview/agentforce/agentic-enterprise',
@@ -86,6 +86,7 @@ export const footerColumns = [
       },
       { label: 'Newsroom', href: '/preview/news' },
       { label: 'Customer Success', href: '/preview/customers' },
+      { label: 'Customer Stories', href: '/customer-stories' },
       { label: 'Blog', href: '/preview/blog' },
       {
         label: 'Careers',
@@ -99,7 +100,7 @@ export const footerColumns = [
       },
       {
         label: 'Sustainability',
-        href: '/preview/company/sustainability',
+        href: '/net-zero',
       },
       {
         label: 'Investors',
@@ -118,12 +119,17 @@ export const footerColumns = [
       },
       { label: 'New Release Features', href: '/preview/releases' },
       { label: 'Find or Become a Partner', href: '/preview/partners' },
-      { label: 'Dreamforce', href: '/preview/dreamforce' },
+      { label: 'Dreamforce', href: '/events' },
       { label: 'Salesforce+', href: '/preview/plus' },
-      { label: 'CRM Software', href: '/preview/crm/what-is-crm/software' },
-      { label: 'All Cloud Products', href: '/preview/products' },
-      { label: 'Product Pricing', href: '/preview/pricing' },
-      { label: 'Newsletter Sign-Up', href: '/preview/newsletter' },
+      { label: 'CRM Software', href: '/crm' },
+      { label: 'All Cloud Products', href: '/products' },
+      { label: 'Product Pricing', href: '/pricing' },
+      {
+        label: 'Newsletter Sign-Up',
+        href: 'https://www.salesforce.com/company/newsletter-subscribe/',
+        external: true,
+        showIcon: true,
+      },
     ],
   },
 ];
@@ -144,7 +150,7 @@ export const footerLegal = [
     href: 'https://trust.salesforce.com/en/',
     external: true,
   },
-  { label: 'Contact', href: '/preview/contact' },
+  { label: 'Contact', href: '/contact' },
   {
     label: 'Cookie Preferences',
     href: '/preview/cookie-preferences',

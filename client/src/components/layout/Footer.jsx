@@ -21,6 +21,11 @@ function FooterLink({ item, className = '' }) {
         className={classes}
       >
         {item.label}
+        {item.showIcon ? (
+          <svg viewBox="0 0 16 16" aria-hidden="true" className="ml-1 inline h-3.5 w-3.5 align-text-bottom">
+            <path d="M4 4h8v8M12 4 4 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        ) : null}
       </a>
     );
   }
@@ -190,6 +195,13 @@ function Footer() {
                   {footerBrand.phoneLabel}
                 </a>
               </p>
+              <Link
+                to="/contact"
+                className="mt-3 inline-flex text-sm font-semibold underline underline-offset-2"
+                style={{ color: '#0b5fff' }}
+              >
+                See all ways to contact us
+              </Link>
             </div>
 
             {footerColumns.map((column) => (
@@ -202,7 +214,7 @@ function Footer() {
                     <li key={`${column.title}-${link.label}`}>
                       <FooterLink
                         item={link}
-                        className="text-sf-text-secondary hover:text-sf-navy"
+                        className="text-[#0b5fff] underline underline-offset-2 hover:text-sf-navy"
                       />
                     </li>
                   ))}

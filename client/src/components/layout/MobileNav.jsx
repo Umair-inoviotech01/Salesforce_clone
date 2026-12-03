@@ -34,12 +34,24 @@ function MobileGroup({ item, onNavigate }) {
   const panelId = `mobile-panel-${item.id}`;
 
   const groups =
-    item.type === 'mega'
-      ? item.columns.map((column) => ({
-          heading: column.title,
-          links: column.links,
-        }))
-      : [{ heading: null, links: item.links }];
+    item.type === 'flyout' || item.type === 'products'
+      ? item.items.map((entry) =>
+          entry.links
+            ? {
+                heading: entry.label,
+                links: [
+                  { label: entry.cta, href: entry.href, external: entry.external },
+                  ...entry.links,
+                ],
+              }
+            : { heading: null, links: [entry] },
+        )
+      : item.type === 'mega'
+        ? item.columns.map((column) => ({
+            heading: column.title,
+            links: column.links,
+          }))
+        : [{ heading: null, links: item.links }];
 
   return (
     <div className="border-sf-border border-b">
@@ -140,7 +152,7 @@ function MobileNav({ open, items, onClose }) {
             <Button
               as={Link}
               to={headerUtility.cta.href}
-              variant="green"
+              variant="secondary"
               size="sm"
               className="mt-2 w-full"
               onClick={onClose}

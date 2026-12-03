@@ -54,7 +54,7 @@ export const platformLayers = [
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/bvTqvVa1DulPKsWFX8lJi/712c822119e965728895b446ef9a3881/q2ckohp__agentforce-product-screen.png',
       alt: 'Agentforce UI screenshot depicting an AI-powered chat conversation',
     },
-    cta: { label: 'Explore Agentforce', href: '/preview/products/agentforce' },
+    cta: { label: 'Explore Agentforce', href: '/products/agentforce' },
   },
   {
     id: 'customer360',
@@ -84,6 +84,6 @@ export const platformLayers = [
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/2o9w9BKRfLnQ2ySQNDyaii/bcbfb6b5ab0d32c87ada328a7f058505/l2-campaign__data360-ui-2.webp',
       alt: 'Data 360 dashboard showing data integration metrics and connected sources',
     },
-    cta: { label: 'Explore Data 360', href: '/preview/products/data' },
+    cta: { label: 'Explore Data 360', href: '/products/data' },
   },
 ];

@@ -1,9 +1,11 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Footer from '../components/layout/Footer.jsx';
 import Header from '../components/layout/Header.jsx';
 import PromoBar from '../components/layout/PromoBar.jsx';
 
 function MainLayout() {
+  const isHomepage = useLocation().pathname === '/';
+
   return (
     <div className="app-shell flex min-h-screen flex-col">
       <a
@@ -14,7 +16,7 @@ function MainLayout() {
       </a>
       {/* Live salesforce.com order: global nav, then promo strip, then page content */}
       <Header />
-      <PromoBar />
+      {!isHomepage && <PromoBar />}
       <div id="main-content" className="flex-1">
         <Outlet />
       </div>

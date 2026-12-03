@@ -22,12 +22,11 @@ function PlaceholderPage() {
       </p>
       <h1 className="text-display-2 text-sf-navy mb-3 capitalize">{title}</h1>
       <p className="text-lead mb-6 max-w-2xl">
-        This page is a placeholder so navigation and footer links work during
-        Phase 3. Real Salesforce-style content pages will be built in later
-        phases.
+        This destination has not been implemented in the clone yet. Explore the
+        available pages from the navigation, or return to the homepage.
       </p>
       <Button as={Link} to="/" variant="primary" size="sm">
-        Back to design system preview
+        Back to homepage
       </Button>
     </main>
   );

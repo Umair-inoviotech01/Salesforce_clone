@@ -1,0 +1,348 @@
+const asset = (path) =>
+  `https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/${path}`;
+
+export const customerStoriesHero = {
+  title: 'See it. Dream it. Build it.',
+  description:
+    'Explore how organizations are bringing people, agents, data, and apps together to improve the way they serve customers and grow.',
+  ctaLabel: 'Browse customer stories',
+};
+
+export const customerImpactStories = [
+  {
+    id: 'southwest',
+    customer: 'Southwest Airlines',
+    result: '$6M',
+    detail: 'in projected annual savings',
+    href: 'https://www.salesforce.com/customer-stories/southwest-airlines/',
+    image: asset('2026/10/Southwest-6M-in-projected-annual-savings-1080x1080-1.png?resize=768,768'),
+    imageAlt: 'Southwest Airlines customer impact story image',
+    logo: asset('2026/02/logo-wall-southwest.png?w=640'),
+    logoAlt: 'Southwest Airlines logo',
+  },
+  {
+    id: 'crocs',
+    customer: 'Crocs',
+    result: '50%',
+    detail: 'lower average handle time with unified service',
+    href: 'https://www.salesforce.com/customer-stories/crocs/',
+    image: asset('2026/10/Crocs-50-lower-average-handle-time-with-unified-service-1080x1080-1.png?resize=768,768'),
+    imageAlt: 'Crocs customer impact story image',
+    logo: asset('2026/10/Crocs-logo-800x223-1.png?w=800'),
+    logoAlt: 'Crocs logo',
+  },
+  {
+    id: 'fifa',
+    customer: 'FIFA',
+    result: '85%',
+    detail: 'autonomous FAQ resolution rate',
+    href: 'https://www.salesforce.com/customer-stories/fifa/',
+    image: asset('2026/10/FIFA-85-autonomous-FAQ-resolution-rate-1080x1080-1.png?resize=768,768'),
+    imageAlt: 'FIFA customer impact story image',
+    logo: asset('2026/10/FIFA-logo-800x330-1.png?w=800'),
+    logoAlt: 'FIFA logo',
+  },
+  {
+    id: 'legora',
+    customer: 'Legora',
+    result: '2 days',
+    detail: 'from setup to return on investment',
+    href: 'https://www.salesforce.com/customer-stories/legora/',
+    image: asset('2026/10/Legora-setup-to-ROI-in-just-2-days-1080x1080-1.png?resize=768,768'),
+    imageAlt: 'Legora customer impact story image',
+    logo: asset('2026/09/logo-320x180-legora-v1.png?resize=300,169'),
+    logoAlt: 'Legora logo',
+  },
+];
+
+export const customerFilms = [
+  {
+    id: 'nestle',
+    customer: 'Nestlé',
+    summary: 'A customer film about bringing AI into everyday customer experiences.',
+    href: 'https://www.salesforce.com/customer-stories/nestle/',
+    image: asset('2026/11/CF_Nestle-Youtube-Thumbnail.jpg?resize=768,432'),
+    imageAlt: 'Nestlé customer film thumbnail',
+    logo: asset('2026/09/Logo-320x180-Nestle.png?w=640'),
+    logoAlt: 'Nestlé logo',
+  },
+  {
+    id: 'texas-dps',
+    customer: 'Texas Department of Public Safety',
+    summary: 'A customer film featuring public-service teams and their Salesforce work.',
+    href: 'https://www.salesforce.com/customer-stories/texas-dps/',
+    image: asset('2026/10/Texas-DPS-Youtube-Thumbnail.jpg?w=1024'),
+    imageAlt: 'Texas Department of Public Safety customer film thumbnail',
+    logo: asset('2026/10/Texas-DPS-Wordmark.png?w=176'),
+    logoAlt: 'Texas Department of Public Safety logo',
+  },
+  {
+    id: 'engie',
+    customer: 'ENGIE',
+    summary: 'A customer film following ENGIE’s work across energy and customer service.',
+    href: 'https://www.salesforce.com/customer-stories/engie/',
+    image: asset('2026/10/Engie-Youtube-Thumbnail.jpg?w=1024'),
+    imageAlt: 'ENGIE customer film thumbnail',
+    logo: asset('2024/06/Engie-logo.png?w=1024'),
+    logoAlt: 'ENGIE logo',
+  },
+];
+
+export const customerVoices = [
+  {
+    id: 'simplyhealth',
+    customer: 'Simplyhealth',
+    name: 'Tim Gough',
+    role: 'CTO',
+    summary:
+      'Simplyhealth sees potential in Salesforce and Claude to simplify its CRM environment and make more use of long-held data.',
+    href: 'https://www.salesforce.com/customer-stories/simplyhealth/tim-gough-interview/',
+  },
+  {
+    id: 'adecco',
+    customer: 'The Adecco Group',
+    name: 'Luc Paradis',
+    role: 'VP of IT and Front Office Technology',
+    summary:
+      'The Adecco Group credits low-code and no-code development with helping its teams bring work to market faster.',
+    href: 'https://www.salesforce.com/customer-stories/the-adecco-group/agentic-prescreening/',
+  },
+  {
+    id: 'pandora',
+    customer: 'Pandora',
+    name: 'David Walmsley',
+    role: 'Chief Digital and Technology Officer',
+    summary:
+      'Pandora is exploring how Agentforce can help shoppers navigate its products and find what they need.',
+    href: 'https://www.salesforce.com/customer-stories/pandora/',
+  },
+  {
+    id: 'sharkninja',
+    customer: 'SharkNinja',
+    name: 'Velia Carboni',
+    role: 'CIO',
+    summary:
+      'SharkNinja sees Agentforce helping customers discover relevant products across a broad catalog.',
+    href: 'https://www.salesforce.com/customer-stories/sharkninja/agentic-shopping-service/',
+  },
+  {
+    id: 'ly-corporation',
+    customer: 'LY Corporation',
+    name: 'Haruka Ishihara',
+    role: 'General Manager of Customer Service',
+    summary:
+      'LY Corporation selected Agentforce for its connection to CRM and MuleSoft, alongside the platform’s security and traceability.',
+    href: 'https://www.salesforce.com/customer-stories/ly-corporation/agentic-service/',
+  },
+  {
+    id: 'uber',
+    customer: 'Uber',
+    name: 'Caroline Saca Langon',
+    role: 'Senior Manager and Global Head of Revenue Technology',
+    summary:
+      'Uber uses Salesforce to support lead-to-cash processes, incentives, and approvals.',
+    href: 'https://www.salesforce.com/customer-stories/uber/agentic-outreach/',
+  },
+];
+
+export const customerStoryCards = [
+  {
+    id: 'kawasaki',
+    customer: 'Kawasaki Engines',
+    title: 'Kawasaki explores natural-language app building',
+    description:
+      'Kawasaki’s IT strategy team is exploring how Salesforce in Claude can help people create dashboards and tools using natural language.',
+    href: 'https://www.salesforce.com/customer-stories/kawasaki-engines-tony-gondick-interview/',
+    image: asset('2026/11/Logo-card-Kawasaki-Engines-Interview-with-Tony-Gondick-1440x810-1.png'),
+    imageAlt: 'Kawasaki Engines story card',
+    products: ['Sales Cloud', 'Slack'],
+    industries: ['Manufacturing and Automotive'],
+    businessSizes: ['Midmarkets'],
+    topics: [],
+  },
+  {
+    id: 'medivest',
+    customer: 'Medivest',
+    title: 'Medivest improves case visibility',
+    description:
+      'The organization connects its teams and partners in Salesforce and reports a 75% improvement in audit efficiency.',
+    href: 'https://www.salesforce.com/customer-stories/medivest/',
+    image: asset('2026/11/story-medivest-og.jpg'),
+    imageAlt: 'Medivest customer story image',
+    products: ['Sales and Service Cloud'],
+    industries: [],
+    businessSizes: ['Small-Midsize Businesses'],
+    topics: [],
+  },
+  {
+    id: 'simplyhealth',
+    customer: 'Simplyhealth',
+    title: 'Simplyhealth looks to unlock value from a decade of data',
+    description:
+      'The healthcare provider is exploring Salesforce in Claude to simplify legacy systems and get more from its CRM investment.',
+    href: 'https://www.salesforce.com/customer-stories/simplyhealth/tim-gough-interview/',
+    image: asset('2026/11/Logo-card-Simplyhealth-Interview-with-Tim-Gough-1440x810-1.png'),
+    imageAlt: 'Simplyhealth customer story image',
+    products: ['Marketing Cloud'],
+    industries: ['Healthcare and Life Sciences'],
+    businessSizes: ['Midmarkets'],
+    topics: [],
+  },
+  {
+    id: 'exigent',
+    customer: 'Exigent Mechanical',
+    title: 'Exigent connects eight companies and speeds up deals',
+    description:
+      'A shared Salesforce CRM replaced spreadsheets across eight companies; reported deal speed improved by 35%, with acquisitions onboarded in 30 days.',
+    href: 'https://www.salesforce.com/customer-stories/exigent-mechanical/',
+    image: asset('2026/11/exigent-featured-og.png'),
+    imageAlt: 'Exigent Mechanical customer story image',
+    products: [],
+    industries: [],
+    businessSizes: ['Small-Midsize Businesses'],
+    topics: [],
+  },
+  {
+    id: 'city-of-hope',
+    customer: 'City of Hope',
+    title: 'An intake agent extends cancer care beyond the clinic',
+    description:
+      '43% of appointments scheduled through Agentforce are made outside regular business hours.',
+    href: 'https://www.salesforce.com/customer-stories/cityofhope/',
+    image: asset('2026/11/Hub-Resource-Card-City-of-Hope-1440x810-1.webp'),
+    imageAlt: 'City of Hope customer story image',
+    products: ['Health Cloud'],
+    industries: ['Healthcare and Life Sciences'],
+    businessSizes: ['Enterprises'],
+    topics: [],
+  },
+  {
+    id: 'bombardier-service',
+    customer: 'Bombardier',
+    title: 'Bombardier coordinates aircraft-on-ground service',
+    description:
+      'Service Cloud and Field Service help connect aircraft cases with technician dispatch so grounded aircraft can return to service.',
+    href: 'https://www.salesforce.com/customer-stories/bombardier/servicing-grounded-aircrafts/',
+    image: asset('2026/11/Logo-card-Resource-card-3-Bombardier-1440x810-V1.png'),
+    imageAlt: 'Bombardier aircraft service story image',
+    products: ['Sales and Service Cloud'],
+    industries: ['Manufacturing and Automotive'],
+    businessSizes: ['Enterprises'],
+    topics: ['Sales'],
+  },
+  {
+    id: 'bombardier-data',
+    customer: 'Bombardier',
+    title: 'Bombardier connects data for more focused selling',
+    description:
+      'Data 360 brings nearly 20 sources together to support more connected sales and marketing work.',
+    href: 'https://www.salesforce.com/customer-stories/bombardier/unifying-sales-data/',
+    image: asset('2026/11/Logo-card-Resource-card-2-Bombardier-1440x810-V1.png'),
+    imageAlt: 'Bombardier data story image',
+    products: ['Marketing Cloud', 'MuleSoft', 'CRM Analytics', 'Data 360'],
+    industries: ['Manufacturing and Automotive'],
+    businessSizes: ['Enterprises'],
+    topics: ['Data Management', 'Sales'],
+  },
+  {
+    id: 'bombardier-engineering',
+    customer: 'Bombardier',
+    title: 'Bombardier gives sellers on-demand engineering insight',
+    description:
+      'Agentforce puts aircraft specifications and competitive information at sellers’ fingertips, reducing complex calculations from hours to seconds.',
+    href: 'https://www.salesforce.com/customer-stories/bombardier/agentic-sales-engineering/',
+    image: asset('2026/11/Logo-card-Resource-card-1-Bombardier-1440x810-V1.png'),
+    imageAlt: 'Bombardier Agentforce sales engineering story image',
+    products: ['Agentforce', 'Data 360', 'Sales and Service Cloud'],
+    industries: ['Manufacturing and Automotive'],
+    businessSizes: ['Enterprises'],
+    topics: ['Sales'],
+  },
+  {
+    id: 'bombardier-agentic-enterprise',
+    customer: 'Bombardier',
+    title: 'Bombardier connects work across the aircraft lifecycle',
+    description:
+      'Salesforce connects data, sales, agents, and service from an aircraft’s first pitch through field repair.',
+    href: 'https://www.salesforce.com/customer-stories/bombardier/',
+    image: asset('2026/11/Logo-card-Bombardier-1440x810-1.png'),
+    imageAlt: 'Bombardier customer story image',
+    products: ['Agentforce', 'Field Service Cloud', 'Sales and Service Cloud'],
+    industries: ['Manufacturing and Automotive'],
+    businessSizes: ['Enterprises'],
+    topics: ['Customer Service', 'Sales'],
+  },
+  {
+    id: 'greenlane',
+    customer: 'Greenlane',
+    title: 'Greenlane accelerates driver support with Agentforce',
+    description:
+      'Greenlane reports answers 58% faster and 15% more accurately, with 98% of tested scenarios handled without escalation.',
+    href: 'https://www.salesforce.com/customer-stories/greenlane/',
+    image: asset('2026/11/story-greenlane-featured.png'),
+    imageAlt: 'Greenlane customer story image',
+    products: [],
+    industries: [],
+    businessSizes: [],
+    topics: [],
+  },
+  {
+    id: 'aflac',
+    customer: 'Aflac Japan',
+    title: 'Aflac Japan prepares personalized proposals with Agentforce',
+    description:
+      'Agentforce uses unified customer context to help representatives prepare tailored plans and spend more time with customers.',
+    href: 'https://www.salesforce.com/customer-stories/aflac/',
+    image: asset('2026/11/Logo-card-Aflac-1440x810-1.png'),
+    imageAlt: 'Aflac Japan customer story image',
+    products: [
+      'Agentforce',
+      'Financial Services Cloud',
+      'Service Cloud',
+      'Data 360',
+      'Experience Cloud',
+      'Professional Services',
+    ],
+    industries: [],
+    businessSizes: ['Enterprises'],
+    topics: ['Sales'],
+  },
+  {
+    id: 'aflac-interview',
+    customer: 'Aflac Japan',
+    title: 'Aflac Japan builds confidence through experimentation',
+    description:
+      'Aflac Japan’s technology leader discusses how trying new approaches is changing the way sales associates support customers.',
+    href: 'https://www.salesforce.com/customer-stories/aflac-tohru-futami-interview/',
+    image: asset('2026/11/Aflac-LogoCardProfile-qa.png'),
+    imageAlt: 'Aflac Japan customer story interview image',
+    products: ['Agentforce', 'Data 360'],
+    industries: [],
+    businessSizes: ['Enterprises'],
+    topics: ['Sales'],
+  },
+];
+
+export const getStartedCards = [
+  {
+    id: 'free-trial',
+    title: 'Free trial',
+    description: 'Try Salesforce with guided setup and free access.',
+    label: 'Get started',
+    href: 'https://www.salesforce.com/crm/free-crm/sign-up-v2/?d=pb',
+  },
+  {
+    id: 'demos',
+    title: 'Product demos',
+    description: 'See Salesforce products in action.',
+    label: 'Watch now',
+    href: 'https://www.salesforce.com/products/demos/',
+  },
+  {
+    id: 'pricing',
+    title: 'Pricing',
+    description: 'Explore product plans and pricing options.',
+    label: 'Browse options',
+    href: '/pricing',
+  },
+];

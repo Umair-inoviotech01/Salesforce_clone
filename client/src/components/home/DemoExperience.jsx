@@ -1,13 +1,15 @@
 import { useId, useState } from 'react';
-import { demoSection, demoTabs } from '../../data/homeDemo.js';
+import { demoSection, demoSparks, demoTabs, demoVisuals } from '../../data/homeDemo.js';
 
 function DemoExperience() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [videoFailed, setVideoFailed] = useState(false);
   const baseId = useId();
   const active = demoTabs[activeIndex];
 
   function selectIndex(index) {
     const next = (index + demoTabs.length) % demoTabs.length;
+    setVideoFailed(false);
     setActiveIndex(next);
   }
 
@@ -29,7 +31,8 @@ function DemoExperience() {
 
   return (
     <section
-      className="bg-hero-gradient text-sf-white relative w-full overflow-hidden px-4 pt-4 pb-16 sm:px-6 md:px-10"
+      id="home-demo-experience"
+      className="bg-hero-gradient text-sf-white relative w-full overflow-x-clip px-4 pt-4 pb-16 sm:px-6 md:px-10"
       aria-labelledby={`${baseId}-heading`}
     >
       <div className="container-page">
@@ -40,7 +43,30 @@ function DemoExperience() {
           {demoSection.heading}
         </h2>
 
-        <div className="mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-6xl">
+          {demoVisuals.map((visual) => (
+            <video
+              key={visual.id}
+              className={`home-float pointer-events-none absolute z-10 hidden md:block ${visual.className}`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            >
+              <source src={visual.src} type="video/webm" />
+            </video>
+          ))}
+          {demoSparks.map((spark) => (
+            <img
+              key={spark.id}
+              src={spark.src}
+              alt=""
+              aria-hidden="true"
+              style={{ animationDelay: spark.delay }}
+              className={`home-spark pointer-events-none absolute z-10 hidden md:block ${spark.className}`}
+            />
+          ))}
           <div
             role="tablist"
             aria-label="Digital teammate demos"
@@ -57,11 +83,12 @@ function DemoExperience() {
                   aria-selected={selected}
                   aria-controls={`${baseId}-panel`}
                   tabIndex={selected ? 0 : -1}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                  className={`home-chip-in inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                     selected
                       ? 'bg-white/20 text-white ring-1 ring-white/40'
                       : 'bg-white/10 text-white/85 hover:bg-white/15'
                   }`}
+                  style={{ animationDelay: `${index * 70}ms` }}
                   onClick={() => selectIndex(index)}
                   onKeyDown={(event) => onTabKeyDown(event, index)}
                 >
@@ -84,20 +111,38 @@ function DemoExperience() {
             aria-labelledby={`${baseId}-tab-${active.id}`}
             className="relative"
           >
-            <div className="overflow-hidden rounded-2xl bg-[#520170]/40 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/10">
+            <div
+              key={active.id}
+              className="home-panel-in overflow-hidden rounded-2xl bg-[#520170]/40 shadow-[0_20px_60px_rgba(0,0,0,0.25)] ring-1 ring-white/40 backdrop-blur-md"
+            >
               <div className="border-b border-white/10 px-4 py-3 sm:px-6">
                 <h3 className="font-display m-0 text-base font-medium text-white sm:text-lg">
                   {active.caption}
                 </h3>
               </div>
               <div className="bg-[#2a0850]/50 aspect-[16/9] w-full">
-                <img
-                  key={active.id}
-                  src={active.poster}
-                  alt={`${active.label} product demo preview`}
-                  className="h-full w-full object-cover object-top"
-                  loading="lazy"
-                />
+                {videoFailed ? (
+                  <img
+                    src={active.poster}
+                    alt={`${active.label} product demo preview`}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <video
+                    key={active.id}
+                    className="h-full w-full object-contain"
+                    poster={active.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={`${active.label} product demo`}
+                    onError={() => setVideoFailed(true)}
+                  >
+                    <source src={active.webm} type="video/webm" />
+                    <source src={active.mp4} type="video/mp4" />
+                  </video>
+                )}
               </div>
             </div>
 

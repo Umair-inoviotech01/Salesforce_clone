@@ -103,7 +103,7 @@ export const deepDiveTabs = [
         badge: 'Dreamforce 2026',
         title: 'Stream sessions, industry and product keynotes, and more',
         ctaLabel: 'Watch now',
-        href: '/preview/dreamforce',
+        href: '/events',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/51PjLHSI9AyA4c2Qbgajvv/750c3314adf2179296c5d9d6e62642af/resources-tab2-dreamforce.png',
           alt: 'Three Dreamforce guests taking a selfie before a colorful Dreamforce entrance.',
@@ -131,7 +131,7 @@ export const deepDiveTabs = [
         bg: '#04e1cb',
         badge: 'Salesforce Events',
         title: 'Find an event near you',
-        href: '/preview/events',
+        href: '/events',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/1OpXZ54IIsM8hTDfSsVBn8/951d07a03199c397e8bf3e20513e51a7/agenticphp__resources-tab2-near-you-square.webp',
           alt: 'Salesforce event venue atmosphere',

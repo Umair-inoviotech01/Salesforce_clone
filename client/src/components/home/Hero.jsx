@@ -1,53 +1,44 @@
-import { Link } from 'react-router-dom';
 import Button from '../ui/Button.jsx';
+import { homeHero } from '../../data/homeHero.js';
 
-/**
- * Homepage hero — Phase 4A.
- * Text-only centered hero matching the researched Salesforce homepage intro.
- * Demo/media carousel below the hero is intentionally excluded (Phase 4B+).
- */
 function Hero() {
   return (
     <section
-      className="bg-hero-gradient text-sf-white relative w-full overflow-hidden"
+      className="relative w-full overflow-hidden bg-[#032dce] text-white"
       aria-labelledby="home-hero-heading"
     >
-      <div className="container-page flex flex-col items-center px-4 pt-12 pb-8 text-center sm:px-6 md:pt-16 md:pb-10">
+      <div className="container-page flex flex-col items-center px-4 pt-12 pb-20 text-center sm:px-6 md:pt-16 md:pb-20">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
           <h1
             id="home-hero-heading"
-            className="font-display mb-6 text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] font-normal tracking-[-0.025em] text-white"
+            className="font-display mb-8 text-[clamp(2.75rem,6vw,5rem)] leading-[1.05] font-semibold tracking-[-0.025em] text-white"
           >
-            Get started with the{' '}
-            <strong className="text-sf-teal font-normal">
-              <br className="hidden sm:block" />
-              #1 AI CRM
-            </strong>
+            {homeHero.title}
+            <span className="block font-normal text-[#00e1d3]">{homeHero.highlight}</span>
           </h1>
-
-          <p className="mb-8 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
-            Your agents, your team, your data — working together so every customer
-            interaction reflects your business at its best.
+          <p className="mb-8 max-w-3xl text-lg leading-relaxed font-semibold text-white/95 md:text-xl">
+            {homeHero.body}
           </p>
-
-          <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
             <Button
-              as={Link}
-              to="/preview/pricing"
+              as="a"
+              href={homeHero.primaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
               variant="light"
               className="w-full sm:w-auto"
             >
-              Start for free
+              {homeHero.primaryLabel}
             </Button>
             <Button
               as="a"
-              href="https://www.salesforce.com/small-business/demos/smb-overview/"
+              href={homeHero.secondaryHref}
               target="_blank"
               rel="noopener noreferrer"
               variant="ghost"
               className="w-full sm:w-auto"
             >
-              Watch demo
+              {homeHero.secondaryLabel}
             </Button>
           </div>
         </div>
