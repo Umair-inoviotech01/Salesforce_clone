@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { languageMenu, loginMenu } from '../../data/headerMenus.js';
 import Button from '../ui/Button.jsx';
 import { headerUtility } from '../../data/navigation.js';
+import { clearSession, useLocale, useSession } from '../../lib/session.js';
 
 function MobileLink({ item, onNavigate }) {
   if (item.external) {
@@ -91,6 +93,88 @@ function MobileGroup({ item, onNavigate }) {
   );
 }
 
+function MobileUtility({ onClose }) {
+  const [openId, setOpenId] = useState(null);
+  const session = useSession();
+  const [locale, setLocale] = useLocale();
+
+  return (
+    <div className="mt-4 space-y-2 pb-6">
+      <Link to={headerUtility.contact.href} className="text-sf-navy block py-2 no-underline" onClick={onClose}>
+        {headerUtility.contact.label}
+      </Link>
+      <button
+        type="button"
+        className="text-sf-navy flex w-full items-center justify-between py-2 text-left"
+        aria-expanded={openId === 'locale'}
+        onClick={() => setOpenId((current) => (current === 'locale' ? null : 'locale'))}
+      >
+        {headerUtility.region.label}
+        <span aria-hidden="true">{openId === 'locale' ? '▾' : '▸'}</span>
+      </button>
+      {openId === 'locale' ? (
+        <div className="space-y-3 pl-2">
+          {languageMenu.map((group) => (
+            <div key={group.id}>
+              <p className="text-xs font-semibold tracking-wide text-[#706e6b] uppercase">{group.label}</p>
+              {group.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="block w-full py-1 text-left text-sm"
+                  style={{ color: '#032d60' }}
+                  onClick={() => {
+                    setLocale(item.id);
+                    onClose();
+                  }}
+                >
+                  {item.id === locale ? '✓ ' : ''}
+                  {item.label} · {item.language}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <button
+        type="button"
+        className="text-sf-navy flex w-full items-center justify-between py-2 text-left"
+        aria-expanded={openId === 'login'}
+        onClick={() => setOpenId((current) => (current === 'login' ? null : 'login'))}
+      >
+        {session?.email || headerUtility.login.label}
+        <span aria-hidden="true">{openId === 'login' ? '▾' : '▸'}</span>
+      </button>
+      {openId === 'login' ? (
+        <div className="pl-2">
+          {session ? (
+            <button
+              type="button"
+              className="block py-2 text-sm"
+              style={{ color: '#032d60' }}
+              onClick={() => {
+                clearSession();
+                onClose();
+              }}
+            >
+              Sign out
+            </button>
+          ) : (
+            loginMenu.map((item) => (
+              <Link key={item.href} to={item.href} className="block py-2 text-sm no-underline" style={{ color: '#032d60' }} onClick={onClose}>
+                {item.label}
+              </Link>
+            ))
+          )}
+        </div>
+      ) : null}
+      <Button as={Link} to={headerUtility.cta.href} variant="secondary" size="sm" className="mt-2 w-full" onClick={onClose}>
+        {headerUtility.cta.label}
+      </Button>
+    </div>
+  );
+}
+
 function MobileNav({ open, items, onClose }) {
   if (!open) return null;
 
@@ -125,41 +209,7 @@ function MobileNav({ open, items, onClose }) {
             <MobileGroup key={item.id} item={item} onNavigate={onClose} />
           ))}
 
-          <div className="mt-4 space-y-2 pb-6">
-            <Link
-              to={headerUtility.contact.href}
-              className="text-sf-navy block py-2 no-underline"
-              onClick={onClose}
-            >
-              {headerUtility.contact.label}
-            </Link>
-            <Link
-              to={headerUtility.region.href}
-              className="text-sf-navy block py-2 no-underline"
-              onClick={onClose}
-            >
-              {headerUtility.region.label}
-            </Link>
-            <a
-              href={headerUtility.login.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sf-navy block py-2 no-underline"
-              onClick={onClose}
-            >
-              {headerUtility.login.label} (external)
-            </a>
-            <Button
-              as={Link}
-              to={headerUtility.cta.href}
-              variant="secondary"
-              size="sm"
-              className="mt-2 w-full"
-              onClick={onClose}
-            >
-              {headerUtility.cta.label}
-            </Button>
-          </div>
+          <MobileUtility onClose={onClose} />
         </div>
       </div>
     </div>

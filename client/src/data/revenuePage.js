@@ -241,21 +241,21 @@ export const revenueRelated = [
     name: 'Revenue Cloud Billing',
     body: 'Collect cash faster with a flexible billing engine that supports any charge type or payment schedule.',
     label: 'Learn more',
-    href: '/preview/products/revenue-management/billing',
+    href: '/products/sales/revenue-lifecycle-management',
   },
   {
     id: 'performance',
     name: 'Sales Performance Management',
     body: 'Unlock peak performance with automation and insights from sales planning through execution.',
     label: 'Learn more',
-    href: '/preview/products/revenue-management/performance',
+    href: '/products/sales/performance-management',
   },
   {
     id: 'prm',
     name: 'Partner Relationship Management',
     body: 'Drive partner revenue by building personalized experiences for your partners.',
     label: 'Learn more',
-    href: '/preview/products/revenue-management/prm',
+    href: '/products/sales/partner-cloud',
   },
 ];
 

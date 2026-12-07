@@ -3,9 +3,10 @@ const asset = (path) =>
 
 export const automotiveHero = {
   eyebrow: 'Salesforce for Automotive',
-  title: 'A more connected experience across the automotive lifecycle',
+  title: 'Trusted by 12 of the 15 top global automotive OEMs',
   description:
-    'Salesforce for Automotive brings driver, vehicle, dealer, and finance information together to support customer relationships and new experiences.',
+    'Accelerate customer loyalty and increase margin by unifying driver, vehicle, dealer, and captive-finance data into a single customer system with the #1 Agentic CRM for Automotive.',
+  background: asset('2026/08/industries_category_marquee_background_desktop.webp'),
   image: asset(
     '2026/09/automotive_category_marquee_2160x1215_with_stat.webp?w=1024',
   ),

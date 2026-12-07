@@ -448,7 +448,7 @@ export const fieldRelated = [
     name: 'Knowledge Management',
     body: 'Empower agents and customers to find the best answers and solve cases faster.',
     label: 'Learn more',
-    href: '/preview/products/field-service/knowledge',
+    href: '/products/field-service',
   },
   {
     id: 'incidents',

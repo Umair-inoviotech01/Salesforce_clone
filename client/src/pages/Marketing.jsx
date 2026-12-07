@@ -158,7 +158,20 @@ export default function Marketing() {
               <h3 className="font-display text-lg font-semibold text-sf-navy">{item.name}</h3>
               <p className="mt-2 text-sm leading-6 text-sf-text/80">{item.body}</p>
               <Link
-                to={`/preview/products/marketing/${item.id}`}
+                to={
+                  {
+                    next: '/products/marketing/cloud-next',
+                    b2c: '/products/marketing/b2c',
+                    b2b: '/products/marketing/b2b',
+                    cms: '/products/marketing/cms',
+                    smb: '/small-business',
+                    cdp: '/products/marketing/data',
+                    personalization: '/products/marketing/personalization',
+                    analytics: '/products/marketing/analytics',
+                    loyalty: '/products/marketing/loyalty',
+                    conversations: '/products/marketing/conversational',
+                  }[item.id] || `/preview/products/marketing/${item.id}`
+                }
                 className="mt-4 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
               >
                 Learn more

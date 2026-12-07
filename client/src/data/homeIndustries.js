@@ -12,14 +12,14 @@ export const industrySolutions = [
     name: 'Financial Services',
     description:
       'Connect with customers proactively to deliver AI-powered, high-value experiences.',
-    href: '/preview/industries/financial-services',
+    href: '/industries/financial-services',
     icon: icon('icon-ind-fin-services.svg'),
   },
   {
     id: 'retail',
     name: 'Retail',
     description: 'Acquire profitable customers faster with unified, real-time data.',
-    href: '/preview/industries/retail',
+    href: '/industries/retail',
     icon: icon('icon-ind-retail.svg'),
   },
   {
@@ -27,7 +27,7 @@ export const industrySolutions = [
     name: 'Healthcare & Life Sciences',
     description:
       'Elevate your workforce with AI agents for healthier businesses, outcomes, and communities.',
-    href: '/preview/industries/healthcare',
+    href: '/industries/healthcare',
     icon: icon('icon-ind-healthcare.svg'),
   },
   {
@@ -35,7 +35,7 @@ export const industrySolutions = [
     name: 'Construction & Real Estate',
     description:
       'Streamline processes and achieve operational excellence to drive profitability and growth.',
-    href: '/preview/industries/construction',
+    href: '/industries/construction',
     icon: icon('icon-ind-eng.svg'),
   },
   {
@@ -43,7 +43,7 @@ export const industrySolutions = [
     name: 'Education',
     description:
       'Boost productivity and enhance 24/7 student support with purpose-built AI for education.',
-    href: '/preview/industries/education',
+    href: '/industries/education',
     icon: icon('icon-ind-education.svg'),
   },
   {
@@ -51,7 +51,7 @@ export const industrySolutions = [
     name: 'Professional Services',
     description:
       'Increase client trust, recruit and retain the right talent, and build a vibrant work culture.',
-    href: '/preview/industries/professional-services',
+    href: '/industries/professional-services',
     icon: icon('icon-ind-pro-services.svg'),
   },
   {
@@ -59,7 +59,7 @@ export const industrySolutions = [
     name: 'Technology',
     description:
       'Automate workflows, unify and integrate data, and thrive in a new era of tech, powered by trusted AI.',
-    href: '/preview/industries/technology',
+    href: '/industries/technology',
     icon: icon('icon-ind-tech.svg'),
   },
   {
@@ -67,7 +67,7 @@ export const industrySolutions = [
     name: 'Manufacturing',
     description:
       'Integrate all your data across a unified value chain to better serve customers and channel partners.',
-    href: '/preview/industries/manufacturing',
+    href: '/industries/manufacturing',
     icon: icon('icon-ind-manufacturing.svg'),
   },
 ];

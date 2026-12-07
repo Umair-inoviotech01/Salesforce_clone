@@ -167,7 +167,7 @@ export const commerceQuote = {
   quote: 'YETI is in a constant state of innovation. We want to be able to do that quickly and Salesforce enables us to do so.',
   name: 'Scott Streit',
   role: 'Director, Software Engineering, YETI',
-  href: '/preview/customers',
+  href: '/customer-stories',
   cta: 'See the story',
 };
 
@@ -184,28 +184,28 @@ export const commerceResources = [
     eyebrow: 'Research',
     title: 'Insights from 2,700 commerce leaders and 1.5 billion customers.',
     cta: 'Get the report',
-    href: '/preview/products/commerce/report',
+    href: '/learning/analyst-reports',
   },
   {
     id: 'ai',
     eyebrow: 'Article',
     title: 'Generative AI is already improving ecommerce. Here’s how.',
     cta: 'Read the article',
-    href: '/preview/products/commerce/ai',
+    href: '/products/commerce/agents',
   },
   {
     id: 'b2b',
     eyebrow: 'Article',
     title: 'Discover how B2B sales teams win with digital commerce.',
     cta: 'Read the article',
-    href: '/preview/products/commerce/b2b',
+    href: '/products/commerce/b2b',
   },
   {
     id: 'guide',
     eyebrow: 'Guide',
     title: 'Hit your digital transformation goals with this step-by-step playbook.',
     cta: 'Get the guide',
-    href: '/preview/products/commerce/playbook',
+    href: '/products/commerce/innovations',
   },
 ];
 
@@ -215,14 +215,14 @@ export const commerceNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out faster.',
     cta: 'Request a call',
-    href: '/preview/contact',
+    href: '/contact',
   },
   {
     id: 'news',
     title: 'Stay up to date.',
     body: 'Get the latest research, industry insights, and product news in your inbox.',
     cta: 'Sign up for newsletter',
-    href: '/preview/newsletter',
+    href: '/learning/newsletter',
   },
   {
     id: 'linkedin',

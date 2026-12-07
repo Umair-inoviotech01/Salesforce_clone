@@ -5,6 +5,6 @@ export const platformForChange = {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/04/core-values.png?w=1200',
     alt: 'Two Salesforce employees stand beside a plaque of the core values: trust, customer success, innovation, equality, and sustainability.',
   },
-  primary: { label: 'See what drives us', href: '/preview/company/values' },
-  secondary: { label: 'Take the pledge', href: '/preview/company/pledge' },
+  primary: { label: 'See what drives us', href: '/company/values' },
+  secondary: { label: 'Take the pledge', href: '/company/philanthropy' },
 };

@@ -19,7 +19,7 @@ export const getStartedCta = {
   subcopy: 'No credit card needed · No software to install.',
   cta: {
     label: 'Start a free trial',
-    href: '/preview/free-trial',
+    href: '/get-started',
     ariaLabel: 'Start a free trial: Starter Suite',
   },
   /** Live site shares the Deep Dive blue→purple gradient shell (applied in Home.jsx). */

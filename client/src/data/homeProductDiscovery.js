@@ -20,7 +20,7 @@ export const headlessBlock = {
   eyebrow: 'Salesforce Headless Toolkit',
   heading: 'Bring Salesforce to every agent, app, and experience',
   body: 'Salesforce becomes available wherever users build and work, grounded in your business logic and governed everywhere.',
-  cta: { label: 'Explore Headless Toolkit', href: '/preview/products/headless' },
+  cta: { label: 'Explore Headless Toolkit', href: '/products/platform/headless' },
   // Static poster substitute for the live Vidyard embed (approximate).
   media: {
     src: 'https://play.vidyard.com/zhGDsnr8pTAe2t5fTyuc9Q.jpg',
@@ -92,14 +92,14 @@ export const headlessQuote = {
     'With headless capabilities, our teams get the work done directly inside the tools they use everyday, while Salesforce powers the entire business seamlessly in the background.',
   attribution: 'Andrew Russo',
   role: 'VP of Business Systems, BACA Systems',
-  cta: { label: 'Learn more', href: '/preview/customers/baca-systems' },
+  cta: { label: 'Learn more', href: '/customer-stories' },
 };
 
 export const agentExchangeBlock = {
   eyebrow: 'AgentExchange Marketplace',
   heading: 'Everything your agents need in one place',
   body: 'AgentExchange is your unified marketplace to discover, buy, and deploy agents, apps, and capabilities from any surface. Bring first-party Salesforce skills and plugins into Claude, Codex, or Cursor. Or, connect third-party MCP servers directly into Agentforce or Slack.',
-  cta: { label: 'Explore AgentExchange', href: '/preview/products/agentexchange' },
+  cta: { label: 'Explore AgentExchange', href: '/products/agentforce/agentexchange' },
   media: {
     src: 'https://images.ctfassets.net/ct4bxoykjwgb/5AtYup9KqJQQLyrhjBBXVC/322883ebef40e641c9ada68aea374197/agenticphp__agentexchange-banner.webp',
     alt: "AgentExchange search results for 'Easy user adoption tracking' with agent listing cards.",
@@ -111,37 +111,37 @@ export const partnerIntegrations = {
   logos: [
     {
       alt: 'Google Workspace',
-      href: '/preview/products/integrations/google',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/1xbWvew4LFMZOKbsCsSGmE/b4c7fe3b6666232b2b970e6277810502/agenticphp__agentexchange-google-workspace-full.webp',
     },
     {
       alt: 'Docusign',
-      href: '/preview/products/integrations/docusign',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/PMzxSztDcUDOkxC4FCpfK/c567fb8b6877debc97452c360d2bbf0c/agenticphp__agentexchange-docusign-full.webp',
     },
     {
       alt: 'Quickbooks',
-      href: '/preview/products/integrations/quickbooks',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/6IHvhIsDiwGZxHiVdIbmVG/00309d952d89c9e814ffeb2b3789c554/agenticphp__agentexchange-quickbooks-full.webp',
     },
     {
       alt: 'Jira',
-      href: '/preview/products/integrations/jira',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/2dOV5BqZrhq0E4Otvp0wZL/736e7ca76e8602c455e601407b367f67/agenticphp__agentexchange-jira-full.webp',
     },
     {
       alt: 'LinkedIn',
-      href: '/preview/products/integrations/linkedin',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/6YRmt4tLnJ9ZG96g7Y1if7/1bdeb7ae91acc303e91cf5ba6e70a083/agenticphp__agentexchange-linkedin-full.webp',
     },
     {
       alt: 'Slack',
-      href: '/preview/products/integrations/slack',
+      href: '/products/slack',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/6lPxTFTRJQkuQEbmY0OhgI/08bf8fe77fcc94aafa68645a4eda52f7/agenticphp__agentexchange-slack-full.webp',
     },
     {
       alt: 'Dropbox',
-      href: '/preview/products/integrations/dropbox',
+      href: '/products/data/connectors',
       src: 'https://images.ctfassets.net/ct4bxoykjwgb/26d13roZGDAIZ7hiwjFepB/5d8ff5aafb7d8366e198594ba9239fb3/agenticphp__agentexchange-dropbox-full.webp',
     },
   ],
@@ -152,5 +152,5 @@ export const agentExchangeQuote = {
     'Most enterprises don’t suffer from a lack of AI options; they suffer from a lack of coherence. AgentExchange brings that coherence to the vast Salesforce ecosystem by unifying apps, agents, and integrations in a single, enterprise-grade marketplace. That shift from fragmented experimentation to fully governed, ecosystem-wide deployment is what will separate AI leaders from laggards.',
   attribution: 'Frank Della Rosa',
   role: 'Research VP of SaaS, Business Platforms, and Industry Cloud, IDC',
-  cta: { label: 'Explore AgentExchange', href: '/preview/products/agentexchange' },
+  cta: { label: 'Explore AgentExchange', href: '/products/agentforce/agentexchange' },
 };

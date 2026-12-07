@@ -1,259 +1,151 @@
+/**
+ * Salesforce Industries overview page data.
+ * Extracted verbatim from live https://www.salesforce.com/in/industries/.
+ * Educational clone — not affiliated with Salesforce, Inc.
+ */
+
 const asset = (path) =>
   `https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/${path}`;
 
-export const industriesHero = {
-  eyebrow: 'Salesforce for Industries',
-  title: 'Industry expertise for a more connected enterprise',
-  description:
-    'Explore purpose-built solutions that bring people, data, applications, and AI together for the needs of your industry.',
-  image: asset(
-    '2026/08/industries_category_marquee_background_desktop.webp?w=1024',
-  ),
-  imageAlt: 'Salesforce for Industries visual',
-  icon: asset('2024/06/icon-industries.svg?w=256'),
+const icon = (name) => asset(`2024/06/${name}`);
+
+export const industriesSubnav = {
+  brand: 'Industries',
+  brandHref: '/industries',
+  logo: 'https://a.sfdcstatic.com/shared/images/salesforce-no-type-logo.svg',
+  subverticalColumns: [
+    [
+      { label: 'Automotive', href: '/industries/automotive' },
+      { label: 'Communications', href: '/industries/communications' },
+      { label: 'Construction & Real Estate', href: '/industries/construction' },
+      { label: 'Consumer Goods', href: '/industries/consumer-goods' },
+      { label: 'Education', href: '/industries/education' },
+    ],
+    [
+      { label: 'Energy & Utilities', href: '/industries/energy' },
+      { label: 'Financial Services', href: '/industries/financial-services' },
+      { label: 'Healthcare & Life Sciences', href: '/industries/healthcare' },
+      { label: 'Manufacturing', href: '/industries/manufacturing' },
+      { label: 'Media', href: '/industries/media' },
+    ],
+    [
+      { label: 'Nonprofit', href: '/industries/nonprofit' },
+      { label: 'Professional Services', href: '/industries/professional-services' },
+      { label: 'Public Sector', href: '/industries/public-sector' },
+      { label: 'Retail', href: '/industries/retail' },
+      { label: 'Technology', href: '/industries/technology' },
+      { label: 'Travel, Transportation, & Hospitality', href: '/industries/travel' },
+    ],
+  ],
+  solutionColumns: [
+    {
+      eyebrow: 'Embedded AI Use Cases',
+      items: [
+        {
+          label: 'Agentforce for Industries Overview',
+          description:
+            'Build and deploy domain-specific agents using 100+ pre-built industry specific actions.',
+          href: '/products/agentforce/use-cases',
+        },
+      ],
+    },
+    {
+      eyebrow: 'Other Use Cases',
+      items: [
+        {
+          label: 'Data 360 Use Cases',
+          description: 'Connect and unify enterprise data to ground every industry workflow.',
+          href: '/products/data',
+        },
+      ],
+    },
+  ],
+  ctaLabel: 'Contact us',
+  ctaHref: '#contact-us',
 };
 
+export const industriesHero = {
+  icon: asset('2024/07/Industries-1.png?w=110'),
+  iconAlt: 'Salesforce Industries',
+  title: 'Become a leading customer company in your industry.',
+  description:
+    'Our solutions are created with industry experts to help you to modernise your business, save time, lower costs and come together around your customers.',
+};
+
+/** Exact 16-tile grid shown on live https://www.salesforce.com/in/industries/ (2 rows × 8 cols on desktop) */
+export const industriesOverviewGrid = [
+  { id: 'automotive', name: 'Automotive', icon: icon('icon-ind-automotive.svg'), href: '/industries/automotive' },
+  { id: 'communications', name: 'Communications', icon: icon('icon-ind-communications.svg'), href: '/industries/communications' },
+  { id: 'consumer-goods', name: 'Consumer Goods', icon: icon('icon-ind-consumer-goods.svg'), href: '/industries/consumer-goods' },
+  { id: 'education', name: 'Education', icon: icon('icon-ind-education.svg'), href: '/industries/education' },
+  { id: 'energy', name: 'Energy & Utilities', icon: icon('icon-ind-energy.svg'), href: '/industries/energy' },
+  { id: 'construction', name: 'Construction & Real Estate', icon: icon('icon-ind-eng.svg'), href: '/industries/construction' },
+  { id: 'financial-services', name: 'Financial Services', icon: icon('icon-ind-fin-services.svg'), href: '/industries/financial-services' },
+  { id: 'healthcare', name: 'Healthcare & Life Sciences', icon: icon('icon-ind-healthcare.svg'), href: '/industries/healthcare' },
+  { id: 'manufacturing', name: 'Manufacturing', icon: icon('icon-ind-manufacturing.svg'), href: '/industries/manufacturing' },
+  { id: 'media', name: 'Media', icon: icon('icon-ind-media.svg'), href: '/industries/media' },
+  { id: 'nonprofit', name: 'Nonprofit', icon: icon('icon-ind-nonprofit.svg'), href: '/industries/nonprofit' },
+  { id: 'professional-services', name: 'Professional Services', icon: icon('icon-ind-pro-services.svg'), href: '/industries/professional-services' },
+  { id: 'public-sector', name: 'Public Sector', icon: icon('icon-ind-public-sector.svg'), href: '/industries/public-sector' },
+  { id: 'retail', name: 'Retail', icon: icon('icon-ind-retail.svg'), href: '/industries/retail' },
+  { id: 'technology', name: 'Technology', icon: icon('icon-ind-tech.svg'), href: '/industries/technology' },
+  { id: 'travel', name: 'Travel, Transportation, & Hospitality', icon: icon('icon-ind-travel.svg'), href: '/industries/travel' },
+];
+
+/** All 17 individual industry routes (used by IndustryTopic subnav) */
 export const industries = [
-  {
-    id: 'automotive',
-    name: 'Automotive',
-    mark: 'AU',
-    description:
-      'Connect driver, vehicle, dealer, and finance experiences across the automotive lifecycle.',
-    href: '/industries/automotive',
-    external: false,
-  },
-  {
-    id: 'communications',
-    name: 'Communications',
-    mark: 'CO',
-    description:
-      'Explore solutions for connected customer, sales, and service journeys.',
-    href: 'https://www.salesforce.com/communications/',
-    external: true,
-  },
-  {
-    id: 'construction-real-estate',
-    name: 'Construction and Real Estate',
-    mark: 'CR',
-    description:
-      'Explore Salesforce solutions for construction and real estate organizations.',
-    href: 'https://www.salesforce.com/engineering-construction-real-estate/',
-    external: true,
-  },
-  {
-    id: 'consumer-goods',
-    name: 'Consumer Goods',
-    mark: 'CG',
-    description:
-      'Connect brands, retailers, distributors, and consumer experiences.',
-    href: 'https://www.salesforce.com/consumer-goods/',
-    external: true,
-  },
-  {
-    id: 'education',
-    name: 'Education',
-    mark: 'ED',
-    description:
-      'Support connected experiences across the learner and institution journey.',
-    href: 'https://www.salesforce.com/education/',
-    external: true,
-  },
-  {
-    id: 'energy-utilities',
-    name: 'Energy and Utilities',
-    mark: 'EN',
-    description:
-      'Explore solutions for energy and utility customer and operational needs.',
-    href: 'https://www.salesforce.com/energy-utilities/',
-    external: true,
-  },
-  {
-    id: 'financial-services',
-    name: 'Financial Services',
-    mark: 'FS',
-    description:
-      'Connect financial organizations with the customers and communities they serve.',
-    href: 'https://www.salesforce.com/financial-services/',
-    external: true,
-  },
-  {
-    id: 'healthcare',
-    name: 'Healthcare',
-    mark: 'HC',
-    description:
-      'Explore connected experiences for healthcare organizations and their communities.',
-    href: 'https://www.salesforce.com/healthcare/',
-    external: true,
-  },
-  {
-    id: 'life-sciences',
-    name: 'Life Sciences',
-    mark: 'LS',
-    description:
-      'Explore Salesforce solutions for life sciences organizations.',
-    href: 'https://www.salesforce.com/life-sciences/',
-    external: true,
-  },
-  {
-    id: 'manufacturing',
-    name: 'Manufacturing',
-    mark: 'MA',
-    description:
-      'Connect customers, partners, and manufacturing operations.',
-    href: 'https://www.salesforce.com/manufacturing/',
-    external: true,
-  },
-  {
-    id: 'media',
-    name: 'Media',
-    mark: 'ME',
-    description:
-      'Explore solutions for media, advertising, subscriptions, and audiences.',
-    href: 'https://www.salesforce.com/media/',
-    external: true,
-  },
-  {
-    id: 'nonprofit',
-    name: 'Nonprofit',
-    mark: 'NP',
-    description:
-      'Support nonprofit relationships, fundraising, and program work.',
-    href: 'https://www.salesforce.com/nonprofit/',
-    external: true,
-  },
-  {
-    id: 'professional-services',
-    name: 'Professional Services',
-    mark: 'PS',
-    description:
-      'Explore connected client relationships and service delivery solutions.',
-    href: 'https://www.salesforce.com/professional-services/',
-    external: true,
-  },
-  {
-    id: 'public-sector',
-    name: 'Public Sector',
-    mark: 'PU',
-    description:
-      'Explore Salesforce solutions for public agencies and the people they serve.',
-    href: 'https://www.salesforce.com/government/',
-    external: true,
-  },
-  {
-    id: 'retail',
-    name: 'Retail',
-    mark: 'RE',
-    description:
-      'Connect shopping, commerce, and service experiences across channels.',
-    href: 'https://www.salesforce.com/retail/',
-    external: true,
-  },
-  {
-    id: 'technology',
-    name: 'Technology',
-    mark: 'TE',
-    description:
-      'Explore solutions for technology customers, partners, and growth.',
-    href: 'https://www.salesforce.com/high-tech/',
-    external: true,
-  },
-  {
-    id: 'travel-transportation-hospitality',
-    name: 'Travel, Transportation, and Hospitality',
-    mark: 'TT',
-    description:
-      'Explore connected journeys across travel, transportation, and hospitality.',
-    href: 'https://www.salesforce.com/travel-hospitality-transportation/',
-    external: true,
-  },
+  ...industriesOverviewGrid.slice(0, 7),
+  { id: 'healthcare', name: 'Healthcare', icon: icon('icon-ind-healthcare.svg'), href: '/industries/healthcare' },
+  { id: 'life-sciences', name: 'Life Sciences', icon: asset('2024/10/icon-ind-life-science.svg'), href: '/industries/life-sciences' },
+  ...industriesOverviewGrid.slice(8),
 ];
 
-export const industryArchitecture = [
-  {
-    id: 'data',
-    title: 'Trusted industry data',
-    body:
-      'Bring business data and industry context together to inform customer and employee experiences.',
-    image: asset('2026/07/data_b_1440x810_55d0b5.webp'),
-    imageAlt: 'Abstract Salesforce data and context illustration',
-    href: '/products/data',
-    linkLabel: 'Explore Data 360',
-  },
-  {
-    id: 'applications',
-    title: 'Purpose-built applications',
-    body:
-      'Use connected applications and workflows to support the way teams work.',
-    image: asset('2026/07/industries_a_1440x810_1b70f4.webp'),
-    imageAlt: 'Abstract Salesforce industry applications illustration',
-    href: '/products',
-    linkLabel: 'Explore Salesforce products',
-  },
-  {
-    id: 'agents',
-    title: 'AI grounded in industry context',
-    body:
-      'Connect AI experiences with relevant business data and workflows.',
-    image: asset('2026/07/agentforce_b_1440x810_b273bf.webp'),
-    imageAlt: 'Salesforce Agentforce illustration',
-    href: '/products/agentforce',
-    linkLabel: 'Explore Agentforce',
-  },
-  {
-    id: 'insights',
-    title: 'Insights for decisions',
-    body:
-      'Use analytics to understand performance and inform business decisions.',
-    image: asset('2026/07/tableau_b_1440x810_669305.webp'),
-    imageAlt: 'Salesforce Tableau illustration',
-    href: '/products/analytics',
-    linkLabel: 'Explore Tableau',
-  },
-  {
-    id: 'engagement',
-    title: 'Connected engagement',
-    body:
-      'Bring teams and customer interactions together across channels.',
-    image: asset('2026/07/slack_b_1440x810_bd7edf.webp'),
-    imageAlt: 'Salesforce Slack illustration',
-    href: '/products/slack',
-    linkLabel: 'Explore Slack',
-  },
-];
+export const industriesContact = {
+  heading: 'Contact us.',
+  subheadingPrefix: 'Questions? Call us at ',
+  phoneDisplay: '1800-420-7332',
+  phoneHref: 'tel:18004207332',
+  privacyPrefix: 'We value your privacy. To learn more, visit our ',
+  privacyLabel: 'Privacy Statement',
+  privacyHref: 'https://www.salesforce.com/company/legal/privacy/',
+  submitLabel: 'Submit',
+  confirmationHeading: 'Your request has been sent.',
+  confirmationBody: 'One of our team members will reach out to you shortly.',
+};
 
-export const industryCustomers = [
-  {
-    name: 'PenFed',
-    image: asset('2024/03/penfed-credit-logo.png?w=1024'),
-    imageAlt: 'PenFed logo',
-  },
-  {
-    name: 'MIMIT Healthcare',
-    image: asset('2026/09/MIMIT-Health-cutout-logo-800x280-1.png?w=800'),
-    imageAlt: 'MIMIT Healthcare logo',
-  },
-  {
-    name: 'Unity Environmental University',
-    image: asset('2025/01/Unity-Logo.png'),
-    imageAlt: 'Unity Environmental University logo',
-  },
-  {
-    name: 'One.nz',
-    image: asset('2025/11/logo-wall-onenz.png'),
-    imageAlt: 'One.nz logo',
-  },
-  {
-    name: 'PepsiCo',
-    image: asset('2024/05/PepsiCo_logo.svg_.png?w=1024'),
-    imageAlt: 'PepsiCo logo',
-  },
-];
-
-export const industryAssessment = {
-  title: 'Explore your next step with AI',
-  body:
-    'Use the Salesforce AI readiness assessment to explore recommendations for your organization.',
-  href: 'https://www.ai-readiness-assessment.com/',
-  label: 'Take the assessment',
+export const industriesCustomerStories = {
+  heading: 'Any industry, any size, every advantage.',
+  body: 'Whatever size your business, we have specialised solutions to support the capabilities your business needs most to thrive and grow as you wow your customers. Take a closer look at how businesses from every industry are driving success with Customer 360.',
+  ctaLabel: 'See all stories',
+  ctaHref: '/customer-stories',
+  backdropImage: asset(
+    '2025/04/Agentforce-for-Industries-Explainer-Page-Next-Steps-Background-Template-Large-Breakpoint-3.png?resize=2048,640',
+  ),
+  logos: [
+    {
+      name: 'PenFed',
+      image: asset('2024/03/penfed-credit-logo.png?w=1024'),
+      imageAlt: 'PenFed logo',
+    },
+    {
+      name: 'Saks',
+      image: asset('2025/04/Saks_logo.png'),
+      imageAlt: 'Saks logo',
+    },
+    {
+      name: 'PepsiCo',
+      image: asset('2024/05/PepsiCo_logo.svg_.png?w=1024'),
+      imageAlt: 'PepsiCo logo',
+    },
+    {
+      name: 'Unity Environmental University',
+      image: asset('2025/01/Unity-Logo.png'),
+      imageAlt: 'Unity Environmental University logo',
+    },
+    {
+      name: 'Precina',
+      image: asset('2024/12/Precina@3x.png'),
+      imageAlt: 'Precina logo',
+    },
+  ],
 };

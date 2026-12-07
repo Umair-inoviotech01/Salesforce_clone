@@ -27,9 +27,9 @@
   --color-sf-green: #2e844a; /* estimated header CTA green from mobile observation */
   --color-sf-green-hover: #246b3c;
 
-  /* Typography */
-  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Typography — live salesforce.com ITC Avant Garde & Salesforce Sans */
+  --font-sans: 'Salesforce Sans', 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'ITC Avant Garde', 'Avant Garde for Salesforce', 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --text-display-1: 4.5rem; /* ~72px — close to measured 80px hero, scaled for clone */
   --text-display-1--line-height: 1.05;
@@ -79,6 +79,46 @@
   --breakpoint-2xl: 90rem; /* 1440px */
 }
 
+@font-face {
+  font-family: 'Salesforce Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://a.sfdcstatic.com/shared/fonts/salesforce-sans/SalesforceSans-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Salesforce Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://a.sfdcstatic.com/shared/fonts/salesforce-sans/SalesforceSans-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Salesforce Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://a.sfdcstatic.com/shared/fonts/salesforce-sans/SalesforceSans-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'ITC Avant Garde';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('https://a.sfdcstatic.com/shared/fonts/avant-garde/AvantGardeForSalesforceW05-Dm.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Avant Garde for Salesforce';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://a.sfdcstatic.com/shared/fonts/avant-garde/AvantGardeForSalesforceW05-Dm.woff2') format('woff2');
+}
+
 /* =============================================================================
    Base
    ============================================================================= */
@@ -119,6 +159,37 @@ body {
     color: var(--color-sf-navy);
     font-weight: 500;
     letter-spacing: -0.02em;
+  }
+
+  .agentforce-page {
+    font-family: 'Salesforce Sans', var(--font-sans);
+  }
+
+  .agentforce-page h1,
+  .agentforce-page h2,
+  .agentforce-page h3,
+  .agentforce-page h4,
+  .agentforce-page h5,
+  .agentforce-page h6,
+  .sales-page h1,
+  .sales-page h2,
+  .sales-page h3,
+  .sales-page h4,
+  .sales-page h5,
+  .sales-page h6,
+  .product-page h1,
+  .product-page h2,
+  .product-page h3,
+  .product-page h4,
+  .product-page h5,
+  .product-page h6 {
+    font-family: 'Avant Garde for Salesforce', var(--font-display);
+    font-weight: 400;
+  }
+
+  .sales-page,
+  .product-page {
+    font-family: 'Salesforce Sans', var(--font-sans);
   }
 
   p {
@@ -454,8 +525,113 @@ body {
     animation: capability-float 5s ease-in-out infinite;
   }
 
-  .capability-orbit {
-    animation: capability-orbit 36s linear infinite;
+  /* Homepage agentic-php hero, glassframe demo, and logo marquee */
+  .agentic-php-wrapper {
+    background-image: linear-gradient(180deg, #022ac0 0%, #022ac0 52%, #033ad2 82%, #0657f0 100%);
+  }
+
+  .glassframe-frame {
+    background:
+      linear-gradient(#fff3, #fff3) padding-box padding-box,
+      linear-gradient(125deg, #ffffff4d 0%, #fffffff2 45%, #ffffff80 100%) border-box;
+    box-shadow:
+      0 26px 26px #066afe4d,
+      0 50px 64px #066afe29,
+      inset 0 1px #fff9;
+  }
+
+  .glassframe-rail {
+    mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+  }
+
+  .glassframe-chip {
+    box-shadow: 0 4px 12px #066afe33;
+  }
+
+  .glassframe-step {
+    box-shadow: 0 2px 6px #066afe26;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .glassframe-step:hover {
+    box-shadow: 0 4px 12px #066afe47;
+  }
+
+  .logogrid-marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .logogrid-marquee-track {
+    will-change: transform;
+    animation: 85s linear infinite logogridMarquee;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .logogrid-marquee-track:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  .glassframe-spark {
+    animation: 6s ease-in-out infinite sparkFloat;
+  }
+
+  .glassframe-details-slide-x {
+    animation: glassframeSlideX 320ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .glassframe-details-slide-y {
+    animation: glassframeSlideY 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .piper-bubble-in {
+    animation: glassframeSlideY 320ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+}
+
+@keyframes sparkFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes logogridMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes glassframeSlideX {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glassframeSlideY {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -563,7 +739,12 @@ body {
   .home-spark,
   .home-float,
   .home-chip-in,
-  .home-panel-in {
+  .home-panel-in,
+  .glassframe-spark,
+  .logogrid-marquee-track,
+  .glassframe-details-slide-x,
+  .glassframe-details-slide-y,
+  .piper-bubble-in {
     animation: none;
   }
 }

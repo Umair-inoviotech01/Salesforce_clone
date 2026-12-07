@@ -117,7 +117,7 @@ export const deepDiveTabs = [
         bg: '#04e1cb',
         badge: 'Webinars',
         title: 'Explore upcoming and on-demand webinars',
-        href: '/preview/events/webinars',
+        href: '/events/webinars',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/5MRT5nARYAIMKfnHT7nEQT/68847cb4a3eb0dcef1260384b6775dee/resources-tab2-webinar.png',
           alt: 'Portraits of two webinar leaders',
@@ -146,7 +146,7 @@ export const deepDiveTabs = [
         badge: 'Salesforce+',
         title: 'Watch live and on-demand event streams',
         ctaLabel: 'Learn more',
-        href: '/preview/plus',
+        href: '/events/salesforce-plus',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/47KHZXGpnoXJEBJxH7VNba/ab7b64867e19479b3ed09ecdc7137f92/resources-tab2-sf_.png',
           alt: 'A video UI inside a frame showing audience members watching a live event.',
@@ -167,7 +167,7 @@ export const deepDiveTabs = [
         badge: 'Get the guide',
         title: 'Become an Agentic Enterprise: A step-by-step guide',
         ctaLabel: 'Get the guide',
-        href: '/preview/blog/playbook/agentic-ai',
+        href: '/learning/ai-agents',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/1i9FeFXb484oL3A5luMt1i/6aabb5567eb206734f9ae62d34772128/resources-tab3-become-and-agentic.png',
           alt: 'A simple drawing representing a woman communication with a robot',
@@ -181,7 +181,7 @@ export const deepDiveTabs = [
         bg: '#04e1cb',
         badge: 'Blog',
         title: 'Beyond efficiency: How to use AI to innovate and grow',
-        href: '/preview/blog/innovating-with-ai',
+        href: '/learning/ai-research',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/3EkZiZXWVqnsd4CFvoSpSz/2f2bef0a9b660410d9e663e8164e0848/resources-tab3-beyond-efficiency.png',
           alt: 'A man plugging a large light bulb into a socket depicted on a laptop screen',
@@ -195,7 +195,7 @@ export const deepDiveTabs = [
         bg: '#04e1cb',
         badge: 'Guide',
         title: 'A practical guide to reliable AI agents that work',
-        href: '/preview/blog/innovating-with-ai',
+        href: '/learning/ai-research',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/2NXWNi0tMQMESPzUjAgC5A/d8b8231a3867600048c21c9861daaec4/resources-tab3-practical-guide.png',
           alt: 'Practical guide to reliable AI agents illustration',
@@ -211,7 +211,7 @@ export const deepDiveTabs = [
         title:
           'Get the latest research, industry insights, and product news delivered straight to your inbox',
         ctaLabel: 'Sign up now',
-        href: '/preview/company/newsletter-subscribe',
+        href: '/learning/newsletter',
         image: {
           src: 'https://images.ctfassets.net/ct4bxoykjwgb/2kZwzIQQyzCh4wnWSISoBz/488b2e441c3a0af589e4264e2a835797/resources-tab3-newsletter.png',
           alt: 'A customer reading the 360 Highlights newsletter on a tablet',

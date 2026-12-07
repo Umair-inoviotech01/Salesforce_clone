@@ -85,7 +85,7 @@ export const marketingAgent = {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/Personalize-content-1%402x-1.png',
     alt: 'Creative variants that show what Campaign Agent can produce',
   },
-  primary: { label: 'Learn more', href: '/preview/products/marketing/campaign-agent' },
+  primary: { label: 'Learn more', href: '/products/marketing/cloud-next' },
   secondary: {
     label: 'See a demo',
     href: 'https://www.salesforce.com/marketing/demos/personalization-mc-next/',
@@ -185,7 +185,7 @@ export const marketingStories = [
     label: 'Indeed',
     title: 'Indeed will speed up hiring with Agentforce’s digital workforce.',
     body: 'Indeed sends over 300 million emails a year, but siloed data made personalization nearly impossible. With Agentforce in Marketing Cloud Next, marketers build segments, write copy, and launch campaigns in seconds.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'Read the story',
   },
   {
@@ -193,7 +193,7 @@ export const marketingStories = [
     label: 'Pacers Sports & Entertainment',
     title: 'Pacers Sports & Entertainment reaches new fan heights with Marketing Cloud.',
     body: 'Fan data was scattered across ticketing, loyalty, and marketing platforms. With Marketing Cloud and Data 360, the teams build smarter segments and automate personalized campaigns.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'Read the story',
   },
   {
@@ -201,7 +201,7 @@ export const marketingStories = [
     label: 'Fisher & Paykel',
     title: 'Fisher & Paykel delivers luxury service with Marketing Cloud.',
     body: 'Fragmented data stood in the way of knowing every customer. With Agentforce, they unified 100K+ customer profiles and saw a 33% increase in order conversion.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'Read the story',
   },
 ];
@@ -225,7 +225,7 @@ export const marketingNews = [
         eyebrow: 'Keynote',
         title: 'Marketing Cloud Dreamforce 2026 Keynote',
         body: 'See the latest in Marketing Cloud, including Contentful, Palmata, and Campaign Agent.',
-        href: '/preview/products/marketing/keynote',
+        href: '/events/connections-keynote',
         cta: 'Catch up on the keynote',
       },
       {
@@ -233,7 +233,7 @@ export const marketingNews = [
         eyebrow: 'Demo',
         title: 'Meet Contentful from Salesforce',
         body: 'A headless CMS for reusing structured content, managing the content lifecycle, and delivering it anywhere.',
-        href: '/preview/products/marketing/contentful',
+        href: '/products/marketing/cms',
         cta: 'See it in action',
       },
     ],
@@ -247,7 +247,7 @@ export const marketingNews = [
         eyebrow: 'Research',
         title: 'State of Marketing Report',
         body: 'How top brands are navigating agentic marketing, and the priorities and challenges they name.',
-        href: '/preview/products/marketing/state-of-marketing',
+        href: '/learning/analyst-reports',
         cta: 'Get the report',
       },
       {
@@ -255,7 +255,7 @@ export const marketingNews = [
         eyebrow: 'Report',
         title: 'The 2026 Agentic Marketing Research Report',
         body: 'Where pipeline is lost between intent and response, and what high-performing teams do differently.',
-        href: '/preview/products/marketing/agentic-research',
+        href: '/learning/ai-research',
         cta: 'Read the report',
       },
       {
@@ -263,7 +263,7 @@ export const marketingNews = [
         eyebrow: 'Guide',
         title: 'Explore headless marketing',
         body: 'Connect agents to marketing content so the same story can be delivered wherever a customer asks.',
-        href: '/preview/products/marketing/headless',
+        href: '/products/platform/headless',
         cta: 'Read the guide',
       },
     ],
@@ -277,7 +277,7 @@ export const marketingNews = [
         eyebrow: 'Webinar',
         title: 'Get started with Marketing Cloud',
         body: 'Product leaders show how Marketing Cloud turns AI insights into actions that drive enterprise value.',
-        href: '/preview/products/marketing/webinar',
+        href: '/events/webinars',
         cta: 'Watch now',
       },
       {
@@ -285,7 +285,7 @@ export const marketingNews = [
         eyebrow: 'Webinar',
         title: 'Unlock the power of first-party data with Salesforce and Meta',
         body: 'How the Meta and Salesforce partnership uses first-party data for personalization.',
-        href: '/preview/products/marketing/meta',
+        href: '/products/marketing/conversational',
         cta: 'Watch now',
       },
       {
@@ -293,7 +293,7 @@ export const marketingNews = [
         eyebrow: 'Webinar',
         title: 'Transform your B2B marketing strategy with Data 360',
         body: 'Put unified customer data to work in account-based marketing.',
-        href: '/preview/products/marketing/b2b-data',
+        href: '/products/marketing/b2b',
         cta: 'Watch now',
       },
     ],
@@ -303,8 +303,8 @@ export const marketingNews = [
 export const marketingCommunity = {
   title: 'Join the Moment Marketer Community.',
   body: 'Looking to meet and learn from fellow marketing professionals? The #MomentMarketer Community is the place for that.',
-  primary: { label: 'Join the community', href: '/preview/community' },
-  secondary: { label: 'Explore our content', href: '/preview/products/marketing/content' },
+  primary: { label: 'Join the community', href: '/support/communities' },
+  secondary: { label: 'Explore our content', href: '/learning/resources' },
 };
 
 export const marketingTrailhead = {
@@ -320,14 +320,14 @@ export const marketingNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out faster.',
     cta: 'Request a call',
-    href: '/preview/contact',
+    href: '/contact',
   },
   {
     id: 'news',
     title: 'Stay up to date.',
     body: 'Get the latest research, industry insights, and product news delivered to your inbox.',
     cta: 'Sign up for newsletter',
-    href: '/preview/newsletter',
+    href: '/learning/newsletter',
   },
 ];
 

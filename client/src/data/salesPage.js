@@ -7,8 +7,8 @@
 export const salesHero = {
   eyebrow: 'Sales Cloud',
   title: 'Grow revenue with the #1 CRM that works for you',
-  body: 'Sales Cloud turns every customer interaction into revenue. Real customer truth, relationship context, and agent-driven action come together in one revenue motion, delivered wherever sellers work.',
-  proof: 'The public page highlights 30% more revenue and 25 hours back each week to sell.',
+  body: 'Sales Cloud turns every customer interaction into revenue. Real customer truth, three decades of relationship context, and agent-driven action come together in one revenue motion, delivered wherever your sellers work.',
+  proof: 'The result? 30% more revenue. 25 hours back each week to sell.',
   primary: {
     label: 'Watch demos',
     href: 'https://www.salesforce.com/sales/demos/overview/',
@@ -50,36 +50,42 @@ export const salesPaths = [
     eyebrow: 'Momentum',
     title: 'Build your data foundation',
     body: 'Capture every call, email, and meeting. Live buyer signals and account history give sellers and agents the full picture.',
+    href: '/products/sales/cloud',
   },
   {
     id: 'pipeline',
     eyebrow: 'Hunter',
     title: 'Agentify pipeline and account management',
     body: 'Deploy agents to research prospects, prep deals, and monitor accounts around the clock. They flag risks and opportunities before deals stall.',
+    href: '/products/sales/agents',
   },
   {
     id: 'headless',
     eyebrow: 'Headless sales',
     title: 'Bring sales intelligence, wherever you work',
     body: 'Surface account insights, update deals, and take action inside Slack, Teams, ChatGPT, and Claude, under enterprise guardrails.',
+    href: '/products/sales/ai',
   },
   {
     id: 'performance',
     eyebrow: 'Sales performance management',
     title: 'Drive sales performance',
     body: 'Motivate sellers with real-time earnings, quota tracking, and SPIFFs. Live performance data gives managers facts for better coaching.',
+    href: '/products/sales/performance-management',
   },
   {
     id: 'partner',
     eyebrow: 'Partner Cloud',
     title: 'Unlock partner revenue',
     body: 'Give partner sellers a shared view of the account. Track co-sold deals and MDF claims from referral to close.',
+    href: '/products/sales/partner-cloud',
   },
   {
     id: 'revenue',
     eyebrow: 'Revenue Cloud',
     title: 'Accelerate quotes, contracts, and billing',
     body: 'Connect revenue workflows to reduce manual handoffs and deal-desk friction. Get from agreement to revenue faster.',
+    href: '/products/sales/revenue-lifecycle-management',
   },
 ];
 
@@ -89,7 +95,7 @@ export const salesProof = [
     title: 'Get started with Sales Cloud',
     body: 'Bring customer and deal data, intelligence, and AI agents together to automate work, surface what matters, and move revenue forward.',
     cta: 'Learn more',
-    href: '/preview/products/sales/get-started',
+    href: '/free-trial/sales',
   },
   {
     id: 'gartner',
@@ -104,7 +110,7 @@ export const salesProof = [
     title: 'Volkswagen Group',
     body: 'The public page features a video: Volkswagen Group drives innovation with humans and AI agents, together.',
     cta: 'See customer stories',
-    href: '/preview/customers',
+    href: '/customer-stories',
     image: {
       src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/volkswagen-group-logo.png?w=290',
       alt: 'Volkswagen Group logo',
@@ -116,12 +122,12 @@ export const salesNews = [
   {
     id: 'keynote',
     title: 'Sales Keynote: Context wins. The #1 CRM works for you',
-    href: '/preview/products/sales/keynote',
+    href: '/events/dreamforce-keynote',
   },
   {
     id: 'model',
     title: 'Sales Cloud introduces a new agentic selling model',
-    href: '/preview/products/sales/agentic-selling',
+    href: '/products/sales/agents',
   },
   {
     id: 'humans',
@@ -131,12 +137,12 @@ export const salesNews = [
   {
     id: 'state',
     title: 'Explore the latest trends in State of Sales',
-    href: '/preview/products/sales/state-of-sales',
+    href: '/learning/analyst-reports',
   },
   {
     id: 'playbook',
     title: 'The sales leader’s playbook for driving growth with AI',
-    href: '/preview/products/sales/playbook',
+    href: '/learning/salesblazer',
   },
   {
     id: 'fast',
@@ -150,25 +156,25 @@ export const salesSuite = [
     id: 'revenue',
     title: 'Streamline CPQ, contracts, billing, and more with Revenue Cloud',
     body: 'Speed up quote-to-cash with revenue lifecycle management on the Salesforce Platform.',
-    href: '/preview/products/sales/revenue-cloud',
+    href: '/products/revenue-management',
   },
   {
     id: 'spiff',
     title: 'Say hello to Salesforce Spiff',
     body: 'Automate commissions, motivate sellers, and boost performance.',
-    href: '/preview/products/sales/spiff',
+    href: '/products/sales/performance-management',
   },
   {
     id: 'prm',
     title: 'Extend data and AI to partners with native PRM',
     body: 'Grow partner revenue across resellers, dealers, distributors, brokers, and franchisees.',
-    href: '/preview/products/sales/prm',
+    href: '/products/sales/partner-cloud',
   },
   {
     id: 'starter',
     title: 'Take the first step with Starter Suite',
     body: 'Nurture leads, close deals, and keep customers coming back, with built-in AI.',
-    href: '/preview/products/small-business',
+    href: '/small-business/starter',
   },
 ];
 
@@ -189,28 +195,28 @@ export const salesInsights = [
     kind: 'Report',
     title: 'Explore the latest trends in State of Sales',
     cta: 'Get the report',
-    href: '/preview/products/sales/state-of-sales',
+    href: '/learning/analyst-reports',
   },
   {
     id: 'agents',
     kind: 'Guide',
     title: '5 ways to scale your sales teams with agents',
     cta: 'Get the guide',
-    href: '/preview/products/sales/agents-playbook',
+    href: '/products/sales/agents',
   },
   {
     id: 'unlimited',
     kind: 'Demo',
     title: 'Save now and grow with Sales Cloud Unlimited',
     cta: 'Learn more',
-    href: '/preview/products/sales/unlimited',
+    href: '/pricing',
   },
   {
     id: 'roi',
     kind: 'Report',
     title: 'Explore the ROI report on Sales Cloud agents',
     cta: 'Learn more',
-    href: '/preview/products/sales/roi',
+    href: '/pricing/calculator',
   },
 ];
 
@@ -228,14 +234,14 @@ export const salesNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out.',
     cta: 'Request a call',
-    href: '/preview/contact',
+    href: '/contact',
   },
   {
     id: 'news',
     title: 'Stay up to date.',
     body: 'Get research, industry insights, and product news.',
     cta: 'Sign up for newsletter',
-    href: '/preview/newsletter',
+    href: '/learning/newsletter',
   },
 ];
 

@@ -35,3 +35,5 @@ client/dist/
 .cache/
 tmp/
 temp/
+tmp-svc.js
+sf-clone/

@@ -1,256 +1,588 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Button from '../components/ui/Button.jsx';
-import { contactForm, contactHero, contactMoreWays, contactOptions } from '../data/contactPage.js';
+import AskPiper from '../components/home/AskPiper.jsx';
+import { api } from '../lib/api.js';
+import {
+  contactCountries,
+  contactForm,
+  contactHeadline,
+  contactMoreWays,
+  contactOptions,
+  phoneCodes,
+} from '../data/contactPage.js';
 
-function ExternalLink({ href, className, children }) {
-  const openNewTab = href.startsWith('https://');
+function getInputClass(hasError) {
+  return [
+    'mt-1.5 block h-11 w-full rounded border bg-white px-3 text-[15px] text-[#181818] outline-none transition-colors',
+    hasError
+      ? 'border-[#ba0517] pr-9 focus-visible:border-[#ba0517] focus-visible:ring-2 focus-visible:ring-[#ba0517]/25'
+      : 'border-[#747474] hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30',
+  ].join(' ');
+}
+
+function ErrorIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#ba0517]"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M6.4 6.4 13.6 13.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ValidCheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="pointer-events-none absolute top-1/2 right-8 h-4 w-4 -translate-y-1/2 text-[#2e844a]"
+      aria-hidden="true"
+    >
+      <path
+        d="M4.5 10.4 8.2 14.1 15.8 6.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function OptionLink({ item }) {
+  if (item.internal) {
+    return (
+      <Link
+        to={item.href}
+        className="font-semibold text-[#0b5fff] underline decoration-1 underline-offset-2 transition-colors hover:text-[#032d60]"
+      >
+        {item.linkLabel}
+      </Link>
+    );
+  }
+  const openNewTab = item.href.startsWith('https://');
   return (
     <a
-      href={href}
-      className={className}
+      href={item.href}
+      className="font-semibold text-[#0b5fff] underline decoration-1 underline-offset-2 transition-colors hover:text-[#032d60]"
       target={openNewTab ? '_blank' : undefined}
       rel={openNewTab ? 'noreferrer' : undefined}
     >
-      {children}
+      {item.linkLabel}
     </a>
   );
 }
 
 export default function Contact() {
+  const [country, setCountry] = useState('India');
+  const [phoneCode, setPhoneCode] = useState('IN (+91)');
+  const [companySize, setCompanySize] = useState('');
+  const [stateProvince, setStateProvince] = useState('');
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('');
-  const errorSummaryRef = useRef(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const nextErrors = {};
+  const companySizes =
+    country === 'India' ? contactForm.indiaCompanySizes : contactForm.defaultCompanySizes;
+  const stateOptions =
+    country === 'India'
+      ? contactForm.indiaStates
+      : country === 'United States'
+        ? contactForm.usStates
+        : null;
 
-    for (const field of contactForm.fields) {
-      const value = String(formData.get(field.name) ?? '').trim();
-      if (field.required && !value) {
-        nextErrors[field.name] = `Enter your ${field.label.toLowerCase()}.`;
-      } else if (field.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        nextErrors[field.name] = 'Enter a valid email address.';
-      }
-    }
-
-    setErrors(nextErrors);
-    setStatus('');
-
-    if (Object.keys(nextErrors).length > 0) {
-      requestAnimationFrame(() => errorSummaryRef.current?.focus());
-      return;
-    }
-
-    setStatus(
-      'Your details passed local validation only. This educational demo does not send or store form submissions.',
-    );
+  function handleCountryChange(nextCountry) {
+    setCountry(nextCountry);
+    setCompanySize('');
+    setStateProvince('');
+    clearError('stateProvince');
+    clearError('employees');
+    const matchedCode = phoneCodes.find((entry) => entry.country === nextCountry);
+    if (matchedCode) setPhoneCode(matchedCode.label);
   }
 
-  function handleChange(event) {
-    const { name } = event.target;
+  function clearError(name) {
     setErrors((current) => {
       if (!current[name]) return current;
       const next = { ...current };
       delete next[name];
       return next;
     });
-    setStatus('');
+    setApiError('');
+    setSubmitted(false);
   }
 
-  const errorEntries = Object.entries(errors);
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const formEl = event.currentTarget;
+    const formData = new FormData(formEl);
+    const nextErrors = {};
+
+    const required = {
+      firstName: 'Enter first name.',
+      lastName: 'Enter last name.',
+      jobTitle: 'Enter job title.',
+      company: 'Enter company name.',
+      employees: 'Select company size.',
+      productInterest: 'Select product interest',
+      email: 'Enter valid email address.',
+      phone: 'Enter valid phone number.',
+    };
+
+    for (const [name, message] of Object.entries(required)) {
+      const value = String(formData.get(name) ?? '').trim();
+      if (!value) nextErrors[name] = message;
+    }
+
+    if (stateOptions && !String(formData.get('stateProvince') ?? '').trim()) {
+      nextErrors.stateProvince = 'Select state/province.';
+    }
+
+    const email = String(formData.get('email') ?? '').trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = 'Enter valid email address.';
+    }
+    const phone = String(formData.get('phone') ?? '').trim();
+    if (phone && phone.replace(/\D/g, '').length < 7) {
+      nextErrors.phone = 'Enter valid phone number.';
+    }
+
+    setErrors(nextErrors);
+    setApiError('');
+    setSubmitted(false);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await api.post('/api/leads', {
+        source: 'contact',
+        firstName: String(formData.get('firstName') ?? '').trim(),
+        lastName: String(formData.get('lastName') ?? '').trim(),
+        jobTitle: String(formData.get('jobTitle') ?? '').trim(),
+        company: String(formData.get('company') ?? '').trim(),
+        companySize: String(formData.get('employees') ?? '').trim(),
+        productInterest: String(formData.get('productInterest') ?? '').trim(),
+        country,
+        stateProvince: String(formData.get('stateProvince') ?? '').trim(),
+        email,
+        phoneCode,
+        phone,
+        comments: String(formData.get('comments') ?? '').trim(),
+      });
+
+      setSubmitted(true);
+      formEl.reset();
+      setCountry('India');
+      setPhoneCode('IN (+91)');
+      setCompanySize('');
+      setStateProvince('');
+    } catch (err) {
+      if (err?.errors) setErrors(err.errors);
+      setApiError(err?.message || 'Unable to submit your request right now.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="bg-white">
-      <section className="bg-sf-wash">
-        <div className="container-page py-14 text-center md:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wide text-sf-blue-deep">Contact Salesforce</p>
-          <h1 className="mx-auto mt-3 max-w-4xl font-display text-4xl font-semibold tracking-tight text-sf-navy md:text-6xl">
-            {contactHero.title}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-sf-text/85">{contactHero.body}</p>
-        </div>
-      </section>
-
-      <section className="container-page grid gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-        <div>
-          <h2 className="font-display text-3xl font-semibold text-sf-navy">Ways to get in touch</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {contactOptions.map((item) => (
-              <article key={item.id} className="rounded-2xl border border-sf-navy/10 bg-white p-5 shadow-sm">
-                <h3 className="font-display text-xl font-semibold text-sf-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-sf-text/80">{item.body}</p>
-                <ExternalLink
-                  href={item.href}
-                  className="mt-4 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
-                >
-                  {item.label}
-                </ExternalLink>
-              </article>
-            ))}
-          </div>
-          <div className="mt-6 rounded-2xl bg-sf-navy p-6 text-white">
-            <h3 className="font-display text-xl font-semibold text-white">Looking at plans?</h3>
-            <p className="mt-2 text-sm leading-6 text-white/85">
-              Review product and industry pricing, then request a call if you would like to discuss options.
-            </p>
-            <Link to="/pricing" className="mt-4 inline-flex text-sm font-semibold text-sf-teal hover:underline">
-              Explore pricing
-            </Link>
-          </div>
-        </div>
-
-        <div className="rounded-3xl border border-sf-navy/10 bg-white p-5 shadow-sm sm:p-8">
-          <h2 className="font-display text-3xl font-semibold text-sf-navy">{contactForm.title}</h2>
-          <p className="mt-3 text-sm leading-6 text-sf-text/80">{contactForm.description}</p>
-
-          {errorEntries.length > 0 ? (
-            <div
-              ref={errorSummaryRef}
-              id="contact-error-summary"
-              tabIndex="-1"
-              role="alert"
-              aria-live="assertive"
-              className="mt-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+      <section
+        style={{
+          background: 'linear-gradient(180deg, #E8F1FE 0%, #F4F8FE 55%, #FFFFFF 100%)',
+        }}
+      >
+        <div className="mx-auto grid max-w-[1200px] items-start gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,33rem)_minmax(0,1fr)] lg:gap-16 lg:py-16">
+          {/* Left Column: Request a call form card */}
+          <div className="rounded-2xl bg-white px-6 py-8 shadow-[0_8px_32px_rgba(3,45,96,0.10)] sm:px-9 sm:py-9">
+            <h2
+              className="font-display text-[22px] leading-snug font-semibold tracking-[-0.01em]"
+              style={{ color: '#032d60' }}
             >
-              <p className="font-semibold">Please review the following fields:</p>
-              <ul className="mt-2 list-disc space-y-1 pl-5">
-                {errorEntries.map(([name, message]) => {
-                  const field = contactForm.fields.find((item) => item.name === name);
-                  return (
-                    <li key={name}>
-                      <a className="text-red-900 underline" href={`#${field.id}`}>
-                        {field.label}
-                      </a>
-                      : {message}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ) : null}
+              {contactForm.title}
+            </h2>
+            <p className="mt-2 text-[15px] leading-6 text-[#181818]">{contactForm.description}</p>
 
-          <form className="mt-6" noValidate onSubmit={handleSubmit} onChange={handleChange}>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {contactForm.fields.map((field) => {
-                const error = errors[field.name];
-                const errorId = `${field.id}-error`;
-                const fieldClass =
-                  'mt-2 block w-full rounded-lg border px-3 py-3 text-base text-sf-navy outline-none focus-visible:ring-2 focus-visible:ring-sf-blue-bright ' +
-                  (error ? 'border-red-600' : 'border-sf-navy/20 bg-white');
-
-                return (
-                  <div key={field.name} className="min-w-0">
-                    <label htmlFor={field.id} className="text-sm font-semibold text-sf-navy">
-                      {field.label}
-                      {field.required ? (
-                        <>
-                          <span aria-hidden="true"> *</span>
-                          <span className="sr-only"> (required)</span>
-                        </>
-                      ) : null}
-                    </label>
-                    {field.type === 'select' ? (
-                      <select
-                        id={field.id}
-                        name={field.name}
-                        required={field.required}
-                        aria-required={field.required}
-                        aria-invalid={error ? 'true' : undefined}
-                        aria-describedby={error ? errorId : undefined}
-                        className={fieldClass}
-                        defaultValue=""
-                      >
-                        <option value="" disabled>
-                          Select company size
-                        </option>
-                        {field.options.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <input
-                        id={field.id}
-                        name={field.name}
-                        type={field.type}
-                        autoComplete={field.autoComplete}
-                        required={field.required}
-                        aria-required={field.required}
-                        aria-invalid={error ? 'true' : undefined}
-                        aria-describedby={error ? errorId : undefined}
-                        className={fieldClass}
-                      />
-                    )}
-                    {error ? (
-                      <p id={errorId} className="mt-1 text-sm text-red-700">
-                        {error}
-                      </p>
-                    ) : null}
+            <form className="mt-6" noValidate onSubmit={handleSubmit}>
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
+                <Field
+                  label="First name"
+                  id="firstName"
+                  error={errors.firstName}
+                  onChange={() => clearError('firstName')}
+                >
+                  <div className="relative">
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      autoComplete="given-name"
+                      className={getInputClass(Boolean(errors.firstName))}
+                      aria-invalid={errors.firstName ? 'true' : undefined}
+                    />
+                    {errors.firstName ? <ErrorIcon /> : null}
                   </div>
-                );
-              })}
-            </div>
+                </Field>
 
-            <p className="mt-5 text-xs leading-5 text-sf-text/70">
-              {contactForm.privacyText}{' '}
-              <a
-                href={contactForm.privacyHref}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-sf-blue-bright underline"
-              >
-                Privacy Statement
-              </a>
-            </p>
+                <Field
+                  label="Last name"
+                  id="lastName"
+                  error={errors.lastName}
+                  onChange={() => clearError('lastName')}
+                >
+                  <div className="relative">
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      autoComplete="family-name"
+                      className={getInputClass(Boolean(errors.lastName))}
+                      aria-invalid={errors.lastName ? 'true' : undefined}
+                    />
+                    {errors.lastName ? <ErrorIcon /> : null}
+                  </div>
+                </Field>
 
-            {status ? (
-              <p role="status" aria-live="polite" className="mt-5 rounded-xl bg-sf-wash p-4 text-sm text-sf-navy">
-                {status}{' '}
+                <Field
+                  label="Job title"
+                  id="jobTitle"
+                  error={errors.jobTitle}
+                  onChange={() => clearError('jobTitle')}
+                >
+                  <div className="relative">
+                    <input
+                      id="jobTitle"
+                      name="jobTitle"
+                      autoComplete="organization-title"
+                      className={getInputClass(Boolean(errors.jobTitle))}
+                      aria-invalid={errors.jobTitle ? 'true' : undefined}
+                    />
+                    {errors.jobTitle ? <ErrorIcon /> : null}
+                  </div>
+                </Field>
+
+                <Field
+                  label="Company"
+                  id="company"
+                  error={errors.company}
+                  onChange={() => clearError('company')}
+                >
+                  <div className="relative">
+                    <input
+                      id="company"
+                      name="company"
+                      autoComplete="organization"
+                      className={getInputClass(Boolean(errors.company))}
+                      aria-invalid={errors.company ? 'true' : undefined}
+                    />
+                    {errors.company ? <ErrorIcon /> : null}
+                  </div>
+                </Field>
+
+                <Field
+                  label="Company size"
+                  id="employees"
+                  error={errors.employees}
+                  onChange={() => clearError('employees')}
+                >
+                  <select
+                    id="employees"
+                    name="employees"
+                    value={companySize}
+                    onChange={(event) => setCompanySize(event.target.value)}
+                    className={getInputClass(Boolean(errors.employees))}
+                    aria-invalid={errors.employees ? 'true' : undefined}
+                  >
+                    <option value="" disabled>
+                      Select company size
+                    </option>
+                    {companySizes.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field
+                  label="Product interest"
+                  id="productInterest"
+                  error={errors.productInterest}
+                  onChange={() => clearError('productInterest')}
+                >
+                  <select
+                    id="productInterest"
+                    name="productInterest"
+                    defaultValue=""
+                    className={getInputClass(Boolean(errors.productInterest))}
+                    aria-invalid={errors.productInterest ? 'true' : undefined}
+                  >
+                    <option value="" disabled>
+                      Select product interest.
+                    </option>
+                    {contactForm.productInterests.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field label="Country/region" id="country">
+                  <div className="relative">
+                    <select
+                      id="country"
+                      name="country"
+                      value={country}
+                      onChange={(event) => handleCountryChange(event.target.value)}
+                      className={`${getInputClass(false)} pr-12`}
+                    >
+                      {contactCountries.map((entry) => (
+                        <option key={entry} value={entry}>
+                          {entry}
+                        </option>
+                      ))}
+                    </select>
+                    {country ? <ValidCheckIcon /> : null}
+                  </div>
+                </Field>
+
+                {stateOptions ? (
+                  <Field
+                    label="State/province"
+                    id="stateProvince"
+                    error={errors.stateProvince}
+                    onChange={() => clearError('stateProvince')}
+                  >
+                    <select
+                      id="stateProvince"
+                      name="stateProvince"
+                      value={stateProvince}
+                      onChange={(event) => setStateProvince(event.target.value)}
+                      className={getInputClass(Boolean(errors.stateProvince))}
+                      aria-invalid={errors.stateProvince ? 'true' : undefined}
+                    >
+                      <option value="" disabled>
+                        Select state/province
+                      </option>
+                      {stateOptions.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                ) : null}
+
+                <Field
+                  label="Email"
+                  id="email"
+                  error={errors.email}
+                  onChange={() => clearError('email')}
+                >
+                  <div className="relative">
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      className={getInputClass(Boolean(errors.email))}
+                      aria-invalid={errors.email ? 'true' : undefined}
+                    />
+                    {errors.email ? <ErrorIcon /> : null}
+                  </div>
+                </Field>
+
+                <Field
+                  label="Phone"
+                  id="phone"
+                  error={errors.phone}
+                  onChange={() => clearError('phone')}
+                >
+                  <div className="mt-1.5 flex gap-2">
+                    <select
+                      aria-label="Country dial code"
+                      name="phoneCode"
+                      value={phoneCode}
+                      onChange={(event) => setPhoneCode(event.target.value)}
+                      className="h-11 w-[6.5rem] shrink-0 rounded border border-[#747474] bg-white px-2 text-sm text-[#181818] outline-none transition-colors hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
+                    >
+                      {phoneCodes.map((entry) => (
+                        <option key={entry.label} value={entry.label}>
+                          {entry.label}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="relative min-w-0 flex-1">
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        aria-label="Phone number"
+                        className={[
+                          'h-11 w-full rounded border bg-white px-3 text-[15px] text-[#181818] outline-none transition-colors',
+                          errors.phone
+                            ? 'border-[#ba0517] pr-9 focus-visible:border-[#ba0517] focus-visible:ring-2 focus-visible:ring-[#ba0517]/25'
+                            : 'border-[#747474] hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30',
+                        ].join(' ')}
+                        aria-invalid={errors.phone ? 'true' : undefined}
+                      />
+                      {errors.phone ? <ErrorIcon /> : null}
+                    </div>
+                  </div>
+                </Field>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="comments" className="text-[13px] font-medium text-[#181818]">
+                    Questions/Comments (Optional)
+                  </label>
+                  <textarea
+                    id="comments"
+                    name="comments"
+                    rows={3}
+                    className="mt-1.5 block w-full resize-y rounded border border-[#747474] bg-white px-3 py-2.5 text-[15px] text-[#181818] outline-none transition-colors hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
+                  />
+                </div>
+              </div>
+
+              <p className="mt-4 text-xs leading-5 text-[#444444]">
+                {contactForm.privacyText}{' '}
                 <a
-                  href={contactForm.officialFormHref}
+                  href={contactForm.privacyHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-sf-blue-bright underline"
+                  className="font-medium text-[#0b5fff] underline hover:text-[#032d60]"
                 >
-                  Use Salesforce's official contact form.
+                  {contactForm.privacyLabel}
                 </a>
+                .
               </p>
-            ) : null}
 
-            <Button type="submit" className="mt-6 w-full sm:w-auto">
-              {contactForm.submitLabel}
-            </Button>
-          </form>
+              {apiError ? (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-lg border border-[#ba0517]/30 bg-[#fef1f2] px-4 py-3 text-sm font-medium text-[#ba0517]"
+                >
+                  {apiError}
+                </div>
+              ) : null}
+
+              {submitted ? (
+                <div
+                  role="status"
+                  className="mt-4 rounded-lg border border-[#2e844a]/30 bg-[#eef9f2] px-4 py-3 text-sm font-medium text-[#1b5e32]"
+                >
+                  Thank you for contacting Salesforce. A representative will be in touch shortly.
+                </div>
+              ) : null}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="mt-5 w-full rounded-full bg-[#066afe] px-6 py-3.5 font-display text-base font-semibold text-white transition-colors hover:bg-[#0155cc] disabled:cursor-not-allowed disabled:opacity-65"
+              >
+                {submitting ? 'Submitting...' : contactForm.submitLabel}
+              </button>
+            </form>
+          </div>
+
+          {/* Right Column: Contact options */}
+          <div className="lg:pt-12">
+            <h1
+              className="max-w-lg font-display text-4xl leading-[1.15] font-semibold tracking-[-0.02em] md:text-[48px]"
+              style={{ color: '#032d60' }}
+            >
+              {contactHeadline}
+            </h1>
+            <ul className="mt-9 space-y-6">
+              {contactOptions.map((item) => (
+                <li key={item.id} className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#eaf5fe]">
+                    <img
+                      src={item.iconUrl}
+                      alt=""
+                      className="h-6 w-6 object-contain"
+                      loading="eager"
+                    />
+                  </span>
+                  <p className="text-base leading-6 text-[#181818]">
+                    {item.text} <OptionLink item={item} />
+                    {item.suffix || ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section className="bg-sf-wash">
-        <div className="container-page py-14 md:py-20">
-          <h2 className="font-display text-3xl font-semibold text-sf-navy md:text-4xl">
-            More ways to contact
+      {/* More ways to contact */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1040px] px-4 py-16 text-center sm:px-6 md:py-20">
+          <h2
+            className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-[40px]"
+            style={{ color: '#032d60' }}
+          >
+            {contactMoreWays.heading}
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {contactMoreWays.map((item) => (
-              <article key={item.id} className="rounded-2xl bg-white p-6 shadow-sm">
-                <h3 className="font-display text-xl font-semibold text-sf-navy">{item.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-sf-text/80">{item.body}</p>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
+          <div className="mt-10 grid gap-6 text-left md:grid-cols-2">
+            {contactMoreWays.cards.map((card) => (
+              <article
+                key={card.id}
+                className="rounded-2xl bg-white p-7 shadow-[0_8px_28px_rgba(3,45,96,0.09)] transition-shadow hover:shadow-[0_12px_36px_rgba(3,45,96,0.14)]"
+              >
+                <span className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-[#eaf5fe]">
+                  <img src={card.iconUrl} alt="" className="h-6 w-6 object-contain" />
+                </span>
+                <h3
+                  className="font-display text-[22px] leading-snug font-semibold"
+                  style={{ color: '#032d60' }}
                 >
-                  {item.label}
-                </a>
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-6 text-[#444444]">{card.body}</p>
+                {card.internal ? (
+                  <Link
+                    to={card.href}
+                    className="mt-5 inline-flex text-[15px] font-semibold text-[#0b5fff] underline decoration-1 underline-offset-2 hover:text-[#032d60]"
+                  >
+                    {card.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={card.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex text-[15px] font-semibold text-[#0b5fff] underline decoration-1 underline-offset-2 hover:text-[#032d60]"
+                  >
+                    {card.label}
+                  </a>
+                )}
               </article>
             ))}
           </div>
         </div>
       </section>
+
+      <AskPiper />
+    </div>
+  );
+}
+
+function Field({ label, id, error, onChange, children }) {
+  return (
+    <div onChange={onChange}>
+      <label htmlFor={id} className="text-[13px] font-medium text-[#181818]">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p className="mt-1 text-xs font-medium text-[#ba0517]" role="alert">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

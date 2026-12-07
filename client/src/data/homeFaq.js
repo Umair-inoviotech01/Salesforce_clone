@@ -31,7 +31,7 @@ export const faqItems = [
           {
             type: 'link',
             value: '#1 AI CRM',
-            href: '/preview/crm/worlds-number-one-crm',
+            href: '/crm',
           },
           {
             type: 'text',
@@ -41,7 +41,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'agentic AI',
-            href: '/preview/agentforce/what-is-agentic-ai',
+            href: '/products/agentforce/why',
           },
           {
             type: 'text',
@@ -51,19 +51,19 @@ export const faqItems = [
           {
             type: 'link',
             value: 'what Salesforce is',
-            href: '/preview/products/what-is-salesforce',
+            href: '/learning/what-is-salesforce',
           },
           { type: 'text', value: ' and ' },
           {
             type: 'link',
             value: 'what Salesforce does',
-            href: '/preview/blog/what-does-salesforce-do',
+            href: '/learning/what-is-salesforce',
           },
           { type: 'text', value: ' by visiting ' },
           {
             type: 'link',
             value: 'our official resources',
-            href: '/preview/company/our-story',
+            href: '/company/our-story',
           },
           {
             type: 'text',
@@ -85,7 +85,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'CRM',
-            href: '/preview/crm/what-is-crm',
+            href: '/crm/what-is-crm',
             strong: true,
           },
           { type: 'text', value: ' stands for ' },
@@ -127,7 +127,7 @@ export const faqItems = [
           {
             type: 'link',
             value: '360-degree view of every customer',
-            href: '/preview/products/what-is-customer-360',
+            href: '/learning/customer-360',
             strong: true,
           },
           {
@@ -150,7 +150,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'Agentic AI',
-            href: '/preview/agentforce/what-is-agentic-ai',
+            href: '/products/agentforce/why',
             strong: true,
           },
           {
@@ -160,7 +160,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'autonomously',
-            href: '/preview/agentforce/ai-agents/autonomous-agents',
+            href: '/products/agentforce/how-it-works',
             strong: true,
           },
           {
@@ -171,7 +171,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'AI',
-            href: '/preview/artificial-intelligence/what-is-ai',
+            href: '/learning/ai-agents',
           },
           {
             type: 'text',
@@ -187,7 +187,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'Agentforce',
-            href: '/preview/agentforce',
+            href: '/products/agentforce',
             strong: true,
           },
           { type: 'text', value: ' technology — is used to:' },
@@ -228,7 +228,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'startups and small businesses',
-            href: '/preview/small-business',
+            href: '/small-business',
           },
           {
             type: 'text',
@@ -245,7 +245,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'AI and CRM',
-            href: '/preview/crm/ai-crm',
+            href: '/crm/ai',
           },
           {
             type: 'text',
@@ -259,7 +259,7 @@ export const faqItems = [
           {
             type: 'link',
             value: 'Salesforce Starter',
-            href: '/preview/small-business/starter',
+            href: '/small-business/starter',
           },
           {
             type: 'text',

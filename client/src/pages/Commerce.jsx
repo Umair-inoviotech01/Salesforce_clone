@@ -160,7 +160,18 @@ export default function Commerce() {
                     <h4 className="font-display text-lg font-semibold text-sf-navy">{item.name}</h4>
                     <p className="mt-2 text-sm leading-6 text-sf-text/80">{item.body}</p>
                     <Link
-                      to={`/preview/products/commerce/${item.id}`}
+                      to={
+                        {
+                          b2c: '/products/commerce/b2c',
+                          orders: '/products/commerce/order-management',
+                          pos: '/products/commerce/point-of-sale',
+                          'b2b-commerce': '/products/commerce/b2b',
+                          'b2b-orders': '/products/commerce/order-management',
+                          revenue: '/products/sales/revenue-lifecycle-management',
+                          payments: '/products/commerce/payments',
+                          guided: '/products/commerce/agents',
+                        }[item.id] || `/preview/products/commerce/${item.id}`
+                      }
                       className="mt-4 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
                     >
                       Learn more
@@ -182,7 +193,7 @@ export default function Commerce() {
             <p className="mt-4 text-base leading-7 text-sf-text/85">
               Sign up for the monthly commerce newsletter for research, industry insights, and product news.
             </p>
-            <Link to="/preview/newsletter" className="mt-4 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline">
+            <Link to="/learning/newsletter" className="mt-4 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline">
               Sign up now
             </Link>
           </div>

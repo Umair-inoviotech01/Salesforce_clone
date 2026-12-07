@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button.jsx';
+import { api } from '../lib/api.js';
 import {
   industryPricing,
   pricingFaq,
@@ -67,7 +68,40 @@ function PricingCard({ item }) {
 }
 
 export default function Pricing() {
+  const [rolePlans, setRolePlans] = useState(rolePricing);
+  const [industryPlans, setIndustryPlans] = useState(industryPricing);
+  const [faqs, setFaqs] = useState(pricingFaq);
   const [openFaq, setOpenFaq] = useState(pricingFaq[0].id);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get('/api/pricing')
+      .then((res) => {
+        if (!active || !res?.data) return;
+        if (Array.isArray(res.data.rolePricing) && res.data.rolePricing.length > 0) {
+          setRolePlans(res.data.rolePricing.map((p) => ({ ...p, id: p.slug || p._id })));
+        }
+        if (Array.isArray(res.data.industryPricing) && res.data.industryPricing.length > 0) {
+          setIndustryPlans(res.data.industryPricing.map((p) => ({ ...p, id: p.slug || p._id })));
+        }
+      })
+      .catch(() => {});
+
+    api
+      .get('/api/faqs?page=pricing')
+      .then((res) => {
+        if (active && Array.isArray(res?.data?.items) && res.data.items.length > 0) {
+          const mapped = res.data.items.map((item) => ({ ...item, id: item.slug || item._id }));
+          setFaqs(mapped);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="bg-white">
@@ -135,7 +169,7 @@ export default function Pricing() {
             </p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {rolePricing.map((item) => (
+            {rolePlans.map((item) => (
               <PricingCard key={item.id} item={item} />
             ))}
           </div>
@@ -153,7 +187,7 @@ export default function Pricing() {
             </h2>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {industryPricing.map((item) => (
+            {industryPlans.map((item) => (
               <PricingCard key={item.id} item={item} />
             ))}
           </div>
@@ -198,7 +232,7 @@ export default function Pricing() {
             Frequently asked questions
           </h2>
           <div className="mt-8 divide-y divide-sf-navy/10 rounded-2xl border border-sf-navy/10 bg-white">
-            {pricingFaq.map((item) => {
+            {faqs.map((item) => {
               const isOpen = openFaq === item.id;
               const answerId = `pricing-faq-${item.id}`;
 

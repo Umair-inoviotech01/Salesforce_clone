@@ -1,11 +1,5 @@
 /**
- * Homepage / site footer (Phase 4K).
- * Verified from salesforce.com <hgf-footer> shadow DOM after FAQ.
- * Educational clone — not affiliated with Salesforce, Inc.
- *
- * Internal destinations use /preview/... placeholders.
- * Social, login, careers, trust, and similar public destinations
- * keep real external URLs.
+ * Global site footer link data synced with live Salesforce.com routes.
  */
 
 export const footerBrand = {
@@ -13,8 +7,8 @@ export const footerBrand = {
     'https://a.sfdcstatic.com/shared/images/c360-nav/salesforce-with-type-logo.svg',
   logoAlt: 'Salesforce Home',
   homeHref: '/',
-  phoneLabel: 'Call us at 1-800-664-9073',
-  phoneHref: 'tel:18006649073',
+  phoneLabel: 'Call us at 1800-420-7332',
+  phoneHref: 'tel:18004207332',
 };
 
 export const footerSocial = [
@@ -54,96 +48,56 @@ export const footerColumns = [
   {
     title: 'New to Salesforce?',
     links: [
-      { label: 'What is CRM?', href: '/crm' },
-      {
-        label: 'Agentic Enterprise',
-        href: '/preview/agentforce/agentic-enterprise',
-      },
-      {
-        label: 'Digital Marketing',
-        href: '/preview/marketing/what-is-digital-marketing',
-      },
-      {
-        label: 'Customer Service Software',
-        href: '/preview/service/what-is-customer-service-software',
-      },
-      { label: 'Email Marketing', href: '/preview/marketing/email' },
-      { label: 'Ecommerce', href: '/preview/commerce/what-is-ecommerce' },
-      {
-        label: 'Artificial Intelligence',
-        href: '/preview/artificial-intelligence/what-is-ai',
-      },
-      { label: 'AI Agents', href: '/preview/agentforce/what-are-ai-agents' },
-      { label: 'SaaS', href: '/preview/saas' },
+      { label: 'What is CRM?', href: '/crm/what-is-crm' },
+      { label: 'Agentic Enterprise', href: '/products/agentforce' },
+      { label: 'Digital Marketing', href: '/products/marketing' },
+      { label: 'Customer Service Software', href: '/products/service' },
+      { label: 'Email Marketing', href: '/products/marketing/b2c' },
+      { label: 'Ecommerce', href: '/products/commerce' },
+      { label: 'Artificial Intelligence', href: '/products/agentforce/why' },
+      { label: 'AI Agents', href: '/learning/ai-agents' },
+      { label: 'SaaS', href: '/crm/cloud' },
     ],
   },
   {
     title: 'About Salesforce',
     links: [
-      {
-        label: 'What is Salesforce?',
-        href: '/preview/products/what-is-salesforce',
-      },
-      { label: 'Newsroom', href: '/preview/news' },
-      { label: 'Customer Success', href: '/preview/customers' },
+      { label: 'What is Salesforce?', href: '/learning/what-is-salesforce' },
+      { label: 'Our Story', href: '/company/our-story' },
+      { label: 'Newsroom', href: '/company/newsroom' },
+      { label: 'Customer Success', href: '/customer-success' },
       { label: 'Customer Stories', href: '/customer-stories' },
-      { label: 'Blog', href: '/preview/blog' },
-      {
-        label: 'Careers',
-        href: 'https://careers.salesforce.com/en/',
-        external: true,
-      },
-      {
-        label: 'Trust',
-        href: 'https://trust.salesforce.com/en/',
-        external: true,
-      },
-      {
-        label: 'Sustainability',
-        href: '/net-zero',
-      },
-      {
-        label: 'Investors',
-        href: 'https://investor.salesforce.com/overview/default.aspx',
-        external: true,
-      },
+      { label: 'Blog', href: '/learning/blogs' },
+      { label: 'Careers', href: '/company/careers' },
+      { label: 'Trust', href: '/company/trust' },
+      { label: 'Sustainability', href: '/company/sustainability' },
+      { label: 'Investors', href: '/company/investors' },
     ],
   },
   {
     title: 'Popular Links',
     links: [
-      {
-        label: 'Salesforce Login',
-        href: 'https://login.salesforce.com/',
-        external: true,
-      },
-      { label: 'New Release Features', href: '/preview/releases' },
-      { label: 'Find or Become a Partner', href: '/preview/partners' },
-      { label: 'Dreamforce', href: '/events' },
-      { label: 'Salesforce+', href: '/preview/plus' },
-      { label: 'CRM Software', href: '/crm' },
+      { label: 'Salesforce Login', href: '/login' },
+      { label: 'New Release Features', href: '/products' },
+      { label: 'Find or Become a Partner', href: '/partners' },
+      { label: 'Dreamforce', href: '/events/dreamforce' },
+      { label: 'Salesforce+', href: '/events/salesforce-plus' },
+      { label: 'CRM Software', href: '/crm/software' },
       { label: 'All Cloud Products', href: '/products' },
       { label: 'Product Pricing', href: '/pricing' },
-      {
-        label: 'Newsletter Sign-Up',
-        href: 'https://www.salesforce.com/company/newsletter-subscribe/',
-        external: true,
-        showIcon: true,
-      },
+      { label: 'Newsletter Sign-Up', href: '/learning/newsletter' },
     ],
   },
 ];
 
 export const footerLegal = [
-  { label: 'Legal', href: '/preview/company/legal' },
-  {
-    label: 'Terms of Service',
-    href: '/preview/company/legal/terms-of-service',
-  },
-  { label: 'Privacy Information', href: '/preview/company/privacy' },
+  { label: 'Legal', href: '/company/legal' },
+  { label: 'Terms of Service', href: '/company/terms' },
+  { label: 'Privacy Information', href: '/company/privacy' },
   {
     label: 'Responsible Disclosure',
-    href: '/preview/company/disclosure',
+    href: 'https://www.salesforce.com/company/disclosure/',
+    external: true,
   },
   {
     label: 'Trust',
@@ -151,59 +105,17 @@ export const footerLegal = [
     external: true,
   },
   { label: 'Contact', href: '/contact' },
-  {
-    label: 'Cookie Preferences',
-    href: '/preview/cookie-preferences',
-  },
+  { label: 'Cookie Preferences', href: '/company/privacy' },
   {
     label: 'Your Privacy Choices',
-    href: '/preview/privacy-request',
+    href: 'https://www.salesforce.com/form/other/privacy-request/',
+    external: true,
     showPrivacyIcon: true,
   },
 ];
 
-/** Simplified Worldwide region list (visual + basic links). */
-export const footerRegions = [
-  {
-    heading: 'Americas',
-    links: [
-      { label: 'América Latina (Español)', href: '/preview/region/latam' },
-      { label: 'Brasil (Português)', href: '/preview/region/br' },
-      { label: 'Canada (English)', href: '/preview/region/ca-en' },
-      { label: 'Canada (Français)', href: '/preview/region/ca-fr' },
-      { label: 'United States (English)', href: '/' },
-    ],
-  },
-  {
-    heading: 'Europe, Middle East, and Africa',
-    links: [
-      { label: 'España (Español)', href: '/preview/region/es' },
-      { label: 'Deutschland (Deutsch)', href: '/preview/region/de' },
-      { label: 'France (Français)', href: '/preview/region/fr' },
-      { label: 'Italia (Italiano)', href: '/preview/region/it' },
-      { label: 'Nederland (Nederlands)', href: '/preview/region/nl' },
-      { label: 'Sverige (Svenska)', href: '/preview/region/se' },
-      { label: 'United Kingdom (English)', href: '/preview/region/uk' },
-      { label: 'All other countries (English)', href: '/preview/region/emea' },
-    ],
-  },
-  {
-    heading: 'Asia Pacific',
-    links: [
-      { label: 'Australia (English)', href: '/preview/region/au' },
-      { label: 'India (English)', href: '/preview/region/in' },
-      { label: '日本 (日本語)', href: '/preview/region/jp' },
-      { label: '中国 (简体中文)', href: '/preview/region/cn' },
-      { label: '台灣 (繁體中文)', href: '/preview/region/tw' },
-      { label: '한국 (한국어)', href: '/preview/region/kr' },
-      { label: 'ประเทศไทย (ไทย)', href: '/preview/region/th' },
-      { label: 'All other countries (English)', href: '/preview/region/apac' },
-    ],
-  },
-];
-
 export const footerCopyright = {
-  rightsHref: '/preview/company/legal/tmcusageguidelines',
+  rightsHref: '/company/tmcu',
   textBeforeRights: '© Copyright 2026 Salesforce, Inc. All rights reserved',
   textAfterRights:
     '. Various trademarks held by their respective owners. Salesforce, Inc. Salesforce Tower, 415 Mission Street, 3rd Floor, San Francisco, CA 94105, United States.',

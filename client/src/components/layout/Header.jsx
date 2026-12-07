@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { languageMenu, loginMenu } from '../../data/headerMenus.js';
 import { headerUtility, primaryNav } from '../../data/navigation.js';
+import { clearSession, useLocale, useSession } from '../../lib/session.js';
+import { api } from '../../lib/api.js';
 import Button from '../ui/Button.jsx';
 import DesktopNav from './DesktopNav.jsx';
 import Logo from './Logo.jsx';
@@ -8,15 +11,27 @@ import MegaMenuPanel from './MegaMenuPanel.jsx';
 import MobileNav from './MobileNav.jsx';
 import ProductsMenu from './ProductsMenu.jsx';
 
+function Chevron() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
+      <path d="M4 6.2 8 10l4-3.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Header() {
   const [openMenuId, setOpenMenuId] = useState(null);
+  const [utilityMenu, setUtilityMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef(null);
+  const session = useSession();
+  const [locale, setLocale] = useLocale();
 
   const openItem = primaryNav.find((item) => item.id === openMenuId) ?? null;
 
   function closeMenus() {
     setOpenMenuId(null);
+    setUtilityMenu(null);
   }
 
   function closeMobile() {
@@ -25,7 +40,13 @@ function Header() {
 
   function openMenu(id) {
     setMobileOpen(false);
+    setUtilityMenu(null);
     setOpenMenuId(id);
+  }
+
+  function openUtility(id) {
+    setOpenMenuId(null);
+    setUtilityMenu(id);
   }
 
   useEffect(() => {
@@ -62,7 +83,7 @@ function Header() {
   return (
     <header
       ref={headerRef}
-      className="site-header relative"
+      className="site-header sticky top-0"
       onMouseLeave={closeMenus}
     >
       <div className="container-page flex h-14 items-center justify-between gap-3 lg:h-16">
@@ -100,39 +121,137 @@ function Header() {
           >
             {headerUtility.contact.label}
           </Link>
-          <Link
-            to={headerUtility.region.href}
-            className="nav-link hidden items-center justify-center p-2 no-underline lg:inline-flex"
-            aria-label={headerUtility.region.label}
-            onClick={closeMenus}
+          <div
+            className="relative hidden lg:block"
+            onMouseEnter={() => openUtility('locale')}
           >
-            <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.6" />
-              <path
-                d="M3.75 12h16.5M12 3.75c2.2 2.4 3.3 5.2 3.3 8.25s-1.1 5.85-3.3 8.25c-2.2-2.4-3.3-5.2-3.3-8.25s1.1-5.85 3.3-8.25Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-            </svg>
-          </Link>
-          <a
-            href={headerUtility.login.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link inline-flex items-center gap-1.5 no-underline"
-            onClick={closeMenus}
+            <button
+              type="button"
+              className="nav-link inline-flex items-center gap-1 p-2"
+              aria-label={headerUtility.region.label}
+              aria-expanded={utilityMenu === 'locale'}
+              aria-haspopup="true"
+              onClick={() => openUtility('locale')}
+            >
+              <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.6" />
+                <path
+                  d="M3.75 12h16.5M12 3.75c2.2 2.4 3.3 5.2 3.3 8.25s-1.1 5.85-3.3 8.25c-2.2-2.4-3.3-5.2-3.3-8.25s1.1-5.85 3.3-8.25Z"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              <Chevron />
+            </button>
+            {utilityMenu === 'locale' ? (
+              <div className="absolute top-full right-0 z-50 w-[min(46rem,calc(100vw-2rem))] pt-2">
+              <div className="rounded-xl border border-[#e5e5e5] bg-white p-4 shadow-xl">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {languageMenu.map((group) => (
+                    <div key={group.id}>
+                      <p className="mb-2 text-xs font-semibold tracking-wide text-[#706e6b] uppercase">{group.label}</p>
+                      <ul className="m-0 list-none p-0">
+                        {group.items.map((item) => {
+                          const selected = item.id === locale;
+                          return (
+                            <li key={item.id}>
+                              <button
+                                type="button"
+                                className="flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-[#f3f6f9]"
+                                aria-current={selected ? 'true' : undefined}
+                                onClick={() => {
+                                  setLocale(item.id);
+                                  setUtilityMenu(null);
+                                }}
+                              >
+                                <span style={{ color: '#032d60' }}>
+                                  {item.label}
+                                  <span className="text-[#706e6b]"> · {item.language}</span>
+                                </span>
+                                {selected ? <span aria-hidden="true">✓</span> : null}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              </div>
+            ) : null}
+          </div>
+          <div
+            className="relative"
+            onMouseEnter={() => openUtility('login')}
           >
-            <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
-              <path
-                d="M5 19.25a7 7 0 0 1 14 0"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.6"
-              />
-            </svg>
-            <span className="hidden md:inline">{headerUtility.login.label}</span>
-          </a>
+            <button
+              type="button"
+              className="nav-link inline-flex items-center gap-1.5"
+              aria-expanded={utilityMenu === 'login'}
+              aria-haspopup="true"
+              onClick={() => openUtility('login')}
+            >
+              <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
+                <path
+                  d="M5 19.25a7 7 0 0 1 14 0"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              <span className="hidden max-w-36 truncate md:inline">{session?.email || headerUtility.login.label}</span>
+              <Chevron />
+            </button>
+            {utilityMenu === 'login' ? (
+              <div className="absolute top-full right-0 z-50 w-64 pt-2">
+              <div className="rounded-xl border border-[#e5e5e5] bg-white p-2 shadow-xl">
+                {session ? (
+                  <div className="px-3 py-2">
+                    <p className="text-xs text-[#706e6b]">Signed in with {session.method}</p>
+                    <p className="truncate text-sm font-semibold" style={{ color: '#032d60' }}>{session.email}</p>
+                    <Link
+                      to="/account"
+                      onClick={closeMenus}
+                      className="mt-3 block w-full rounded-full bg-[#066afe] px-3 py-2 text-center text-sm font-semibold text-white no-underline hover:bg-[#0155cc]"
+                      style={{ color: '#ffffff' }}
+                    >
+                      My Account
+                    </Link>
+                    <button
+                      type="button"
+                      className="mt-2 w-full rounded-full border border-[#032d60] px-3 py-2 text-sm font-semibold hover:bg-[#f3f6f9]"
+                      style={{ color: '#032d60' }}
+                      onClick={() => {
+                        api.post('/api/auth/logout').catch(() => {});
+                        clearSession();
+                        setUtilityMenu(null);
+                      }}
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <ul className="m-0 list-none p-0">
+                    {loginMenu.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          to={item.href}
+                          className="block rounded px-3 py-2 text-sm no-underline hover:bg-[#f3f6f9]"
+                          style={{ color: '#032d60' }}
+                          onClick={closeMenus}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              </div>
+            ) : null}
+          </div>
           <Button
             as={Link}
             to={headerUtility.cta.href}

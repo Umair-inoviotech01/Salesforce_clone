@@ -40,6 +40,14 @@ function StoryCard({ story, playing }) {
         <img src={story.poster.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
       )}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
+      <span
+        className="pointer-events-none absolute top-[38%] left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7">
+          <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#032d60" />
+        </svg>
+      </span>
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-left md:p-8">
         <img src={story.logo.src} alt={story.logo.alt} className="h-8 w-auto max-w-[55%] object-contain object-left" />
         <h3

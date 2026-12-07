@@ -1,39 +1,94 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { earningsBanner } from '../../data/homeHero.js';
+import { api } from '../../lib/api.js';
+
+const PIPER_SESSION_KEY = 'sf-clone-piper-session';
+
+const PROACTIVE_CALLOUT =
+  'Salesforce unifies data across sales, service, and marketing to automate workflows and deliver smarter experiences. What’s your biggest integration challenge?';
 
 const OPENING =
-  'I see you’ve checked out pricing, how can I help you understand the value Salesforce brings to unify your data and boost team productivity?';
+  'Salesforce unifies data across sales, service, and marketing to automate workflows and deliver smarter experiences. What’s your biggest integration challenge?';
 
 function AskPiper() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [calloutVisible, setCalloutVisible] = useState(true);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState([{ from: 'piper', text: OPENING }]);
+  const [sending, setSending] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [sessionId, setSessionId] = useState(() => {
+    try {
+      return localStorage.getItem(PIPER_SESSION_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
 
-  function sendMessage(event) {
+  useEffect(() => {
+    if (!open || !sessionId) return undefined;
+    let active = true;
+    api
+      .get(`/api/chat/${encodeURIComponent(sessionId)}`)
+      .then((res) => {
+        if (active && Array.isArray(res?.data?.messages) && res.data.messages.length > 0) {
+          setMessages(res.data.messages);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [open, sessionId]);
+
+  async function sendMessage(event) {
     event.preventDefault();
     const text = draft.trim();
-    if (!text) return;
+    if (!text || sending) return;
     setDraft('');
-    setMessages((current) => [
-      ...current,
-      { from: 'visitor', text },
-      {
-        from: 'piper',
-        text: 'I can walk you through how Salesforce brings your agents, data, and teams together. A sales specialist can also pick this up with you.',
-      },
-    ]);
+    setMessages((current) => [...current, { from: 'visitor', text }]);
+    setSending(true);
+
+    try {
+      const res = await api.post('/api/chat/message', {
+        sessionId: sessionId || undefined,
+        message: text,
+        pagePath: pathname,
+      });
+      if (res?.data?.sessionId) {
+        setSessionId(res.data.sessionId);
+        try {
+          localStorage.setItem(PIPER_SESSION_KEY, res.data.sessionId);
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+      if (Array.isArray(res?.data?.messages)) {
+        setMessages(res.data.messages);
+      } else if (res?.data?.reply) {
+        setMessages((current) => [...current, res.data.reply]);
+      }
+    } catch {
+      setMessages((current) => [
+        ...current,
+        {
+          from: 'piper',
+          text: 'I can walk you through how Salesforce brings your agents, data, and teams together. A sales specialist can also pick this up with you at /contact.',
+        },
+      ]);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
     <>
       {open ? null : (
-        <button
-          type="button"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0b5fff] px-4 py-2.5 font-display text-sm font-semibold shadow-lg hover:bg-[#084ed4]"
+        <div
+          className="flex flex-col items-end gap-3"
           style={{
-            color: '#ffffff',
             position: 'fixed',
             top: 'auto',
             right: '1.5rem',
@@ -41,11 +96,53 @@ function AskPiper() {
             left: 'auto',
             zIndex: 40,
           }}
-          onClick={() => setOpen(true)}
         >
-          <span aria-hidden="true">✦</span>
-          {earningsBanner.askPiper.label}
-        </button>
+          {calloutVisible ? (
+            <div className="piper-bubble-in relative max-w-[260px] rounded-xl bg-white p-3.5 text-left shadow-[0_8px_28px_rgba(3,45,96,0.22)] ring-1 ring-[#032D60]/10">
+              <button
+                type="button"
+                aria-label="Dismiss Piper prompt"
+                onClick={() => setCalloutVisible(false)}
+                className="absolute -top-2 -right-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-white text-[#5c6b73] shadow ring-1 ring-[#d8dee6] hover:bg-[#f4f6f9] hover:text-[#032D60]"
+              >
+                <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
+                  <path
+                    d="M4 4l8 8M12 4l-8 8"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCalloutVisible(false);
+                  setOpen(true);
+                }}
+                className="block w-full cursor-pointer text-left text-[13px] leading-[1.45] text-[#181818]"
+              >
+                {PROACTIVE_CALLOUT}
+              </button>
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-[#0540D4] px-5 py-2.5 font-display text-sm font-medium shadow-[0_8px_24px_rgba(2,42,192,0.35)] backdrop-blur-md transition-colors duration-200 hover:bg-[#066AFE]"
+            style={{ color: '#ffffff' }}
+            onClick={() => {
+              setCalloutVisible(false);
+              setOpen(true);
+            }}
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#04E1CB]" fill="currentColor" aria-hidden="true">
+              <path d="M10.5 3L12.6 8.4L18 10.5L12.6 12.6L10.5 18L8.4 12.6L3 10.5L8.4 8.4L10.5 3Z" />
+              <path d="M18.5 14L19.6 16.9L22.5 18L19.6 19.1L18.5 22L17.4 19.1L14.5 18L17.4 16.9L18.5 14Z" />
+            </svg>
+            {earningsBanner.askPiper.label}
+          </button>
+        </div>
       )}
 
       {open ? (
@@ -113,6 +210,11 @@ function AskPiper() {
                   {message.text}
                 </p>
               ))}
+              {sending ? (
+                <p className="text-xs text-[#5c6b73]" role="status">
+                  Thinking...
+                </p>
+              ) : null}
             </div>
 
             <Link
@@ -153,7 +255,7 @@ function AskPiper() {
             </label>
             <p className="mt-2 text-[11px] leading-4 text-[#5c6b73]">
               Piper is an AI and can make mistakes. Please note, by continuing, you agree to the terms of our{' '}
-              <Link to="/preview/company" className="underline" style={{ color: '#0b5fff' }}>
+              <Link to="/company/our-story" className="underline" style={{ color: '#0b5fff' }}>
                 privacy policy
               </Link>
               . This conversation will be recorded.

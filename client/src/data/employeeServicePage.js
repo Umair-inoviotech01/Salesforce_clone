@@ -731,7 +731,7 @@ export const employeeRelated = [
     name: 'HR Service',
     body: 'Deliver instant HR resolutions right where employees work.',
     label: 'Learn more',
-    href: '/preview/products/it-hr-service/hr',
+    href: '/products/it-hr-service',
   },
   {
     id: 'service',

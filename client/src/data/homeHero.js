@@ -71,13 +71,15 @@ export const homeChapterStage = {
 export const homeHero = {
   announcement: 'Hear Marc discuss FY27 financial results and the Agentic Enterprise',
   title: 'Get started with the',
-  highlight: '#1 AI CRM',
+  highlight: '#1 Agentic CRM',
   body:
     'Your agents, your team, your data — working together so every customer interaction reflects your business at its best.',
   primaryLabel: 'Start for free',
-  primaryHref: 'https://www.salesforce.com/small-business/free-trial/starter-suite-v2/?d=pb',
+  primaryAriaLabel: 'Start for free: Starter Suite trial',
+  primaryHref: '/get-started',
   secondaryLabel: 'Watch demo',
-  secondaryHref: 'https://www.salesforce.com/small-business/demos/smb-overview/?d=pb',
+  secondaryAriaLabel: 'Watch SMB Overview demo',
+  secondaryHref: 'https://www.salesforce.com/in/small-business/demos/smb-overview/?d=pb&pr=',
 };
 
 export const homepagePartnership = {

@@ -5,9 +5,13 @@ import {
   footerColumns,
   footerCopyright,
   footerLegal,
-  footerRegions,
   footerSocial,
 } from '../../data/footer.js';
+import { languageMenu } from '../../data/headerMenus.js';
+import { useLocale } from '../../lib/session.js';
+
+const CPRA_ICON =
+  'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/icon-cpra.svg';
 
 function FooterLink({ item, className = '' }) {
   const classes = `text-sm no-underline transition-colors ${className}`;
@@ -22,8 +26,18 @@ function FooterLink({ item, className = '' }) {
       >
         {item.label}
         {item.showIcon ? (
-          <svg viewBox="0 0 16 16" aria-hidden="true" className="ml-1 inline h-3.5 w-3.5 align-text-bottom">
-            <path d="M4 4h8v8M12 4 4 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            className="ml-1 inline h-3.5 w-3.5 align-text-bottom"
+          >
+            <path
+              d="M4 4h8v8M12 4 4 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
           </svg>
         ) : null}
       </a>
@@ -105,35 +119,6 @@ function GlobeIcon() {
   );
 }
 
-function PrivacyChoicesIcon() {
-  return (
-    <svg
-      width="18"
-      height="14"
-      viewBox="0 0 30 14"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="30" height="14" rx="7" fill="#066AFE" />
-      <circle cx="8" cy="7" r="5" fill="#fff" />
-      <path
-        d="M6.2 7.1 7.4 8.3 9.8 5.7"
-        fill="none"
-        stroke="#066AFE"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20.5 4.5 24 9.5M24 4.5 20.5 9.5"
-        stroke="#fff"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function ChevronIcon({ open }) {
   return (
     <svg
@@ -152,6 +137,7 @@ function ChevronIcon({ open }) {
 function Footer() {
   const regionId = useId();
   const [regionsOpen, setRegionsOpen] = useState(false);
+  const [locale, setLocale] = useLocale();
 
   return (
     <footer className="w-full bg-white" aria-label="Site footer">
@@ -244,29 +230,41 @@ function Footer() {
             {regionsOpen ? (
               <div
                 id={regionId}
-                className="border-sf-border absolute bottom-full z-20 mb-3 max-h-72 w-[min(100%,22rem)] overflow-y-auto rounded-lg border bg-white p-4 text-left shadow-lg md:w-[28rem]"
+                className="border-sf-border absolute bottom-full z-20 mb-3 max-h-80 w-[min(100%,24rem)] overflow-y-auto rounded-lg border bg-white p-4 text-left shadow-xl md:w-[34rem]"
               >
                 <p className="text-sf-navy m-0 mb-3 text-sm font-bold">
                   Worldwide
                 </p>
-                <div className="space-y-4">
-                  {footerRegions.map((group) => (
-                    <div key={group.heading}>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {languageMenu.map((group) => (
+                    <div key={group.id}>
                       <h3 className="text-sf-navy m-0 mb-2 text-xs font-bold tracking-wide uppercase">
-                        {group.heading}
+                        {group.label}
                       </h3>
-                      <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-                        {group.links.map((link) => (
-                          <li key={`${group.heading}-${link.label}`}>
-                            <Link
-                              to={link.href}
-                              className="text-sf-text-secondary hover:text-sf-navy text-sm no-underline"
-                              onClick={() => setRegionsOpen(false)}
-                            >
-                              {link.label}
-                            </Link>
-                          </li>
-                        ))}
+                      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                        {group.items.map((item) => {
+                          const selected = item.id === locale;
+                          return (
+                            <li key={item.id}>
+                              <button
+                                type="button"
+                                aria-current={selected ? 'true' : undefined}
+                                onClick={() => {
+                                  setLocale(item.id);
+                                  setRegionsOpen(false);
+                                }}
+                                className="flex w-full items-center justify-between gap-1 rounded px-1.5 py-1 text-left text-xs hover:bg-[#f3f6f9]"
+                                style={{ color: '#032d60' }}
+                              >
+                                <span>
+                                  {item.label}
+                                  <span className="text-[#706e6b]"> ({item.language})</span>
+                                </span>
+                                {selected ? <span aria-hidden="true">✓</span> : null}
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   ))}
@@ -278,7 +276,9 @@ function Footer() {
           <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-4 gap-y-2 p-0">
             {footerLegal.map((item) => (
               <li key={item.label} className="inline-flex items-center gap-1.5">
-                {item.showPrivacyIcon ? <PrivacyChoicesIcon /> : null}
+                {item.showPrivacyIcon ? (
+                  <img src={CPRA_ICON} alt="" className="h-3.5 w-auto shrink-0" />
+                ) : null}
                 <FooterLink
                   item={item}
                   className="text-white underline underline-offset-2 hover:text-white/90"
@@ -296,11 +296,6 @@ function Footer() {
               All rights reserved
             </Link>
             {footerCopyright.textAfterRights}
-          </p>
-
-          <p className="text-white/70 mt-3 text-center text-[11px] leading-snug">
-            Educational recreation of the public Salesforce marketing website.
-            Not affiliated with Salesforce, Inc.
           </p>
         </div>
       </div>

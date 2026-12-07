@@ -47,8 +47,14 @@ export default function Sales() {
   const path = salesPaths.find((item) => item.id === pathId) ?? salesPaths[0];
 
   return (
-    <div className="bg-white">
-      <section className="bg-sf-wash">
+    <div className="sales-page bg-white">
+      <section
+        className="bg-sf-wash bg-cover bg-center"
+        style={{
+          backgroundImage:
+            'url(https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/test-marquee-background-sales.webp)',
+        }}
+      >
         <div className="container-page grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-sf-blue-deep">{salesHero.eyebrow}</p>
@@ -156,7 +162,7 @@ export default function Sales() {
               <h3 className="mt-3 font-display text-2xl font-semibold md:text-3xl">{path.title}</h3>
               <p className="mt-4 max-w-2xl text-base leading-7 text-sf-text/85">{path.body}</p>
               <Link
-                to={`/preview/products/sales/${path.id}`}
+                to={path.href}
                 className="mt-6 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
               >
                 Learn more

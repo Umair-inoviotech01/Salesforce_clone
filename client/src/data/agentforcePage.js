@@ -8,7 +8,7 @@ export const agentforceHero = {
   eyebrow: 'Agentforce',
   titleLead: 'Drive outcomes',
   titleRest: 'with Agentforce',
-  body: 'Agentforce is the AI agent platform that delivers 24/7 autonomous support at enterprise scale. Lose the rigid chatbots and hold times. Extend agents anywhere customers are: on the web, on the phone, or in apps.',
+  body: 'Agentforce is the AI agent platform that delivers 24/7 autonomous support at enterprise scale. Lose the rigid chatbots and hold times. Extend agents anywhere customers are: On the web, on the phone, or in apps. Let humans do what they do best, and let Agentforce do the rest.',
   primary: {
     label: 'Access all demos',
     href: 'https://www.salesforce.com/agentforce/demos/overview/',
@@ -16,7 +16,7 @@ export const agentforceHero = {
   },
   secondary: {
     label: "Check out what's new",
-    href: '/preview/agentforce/whats-new',
+    href: '/products/agentforce',
   },
   image: {
     src: 'https://images.ctfassets.net/ct4bxoykjwgb/bvTqvVa1DulPKsWFX8lJi/712c822119e965728895b446ef9a3881/q2ckohp__agentforce-product-screen.png',
@@ -57,33 +57,98 @@ export const agentforceWays = [
   },
 ];
 
+export const agentforceSubnav = [
+  { id: 'overview', label: 'Overview', href: '/products/agentforce' },
+  {
+    id: 'how-menu',
+    label: 'How it works',
+    href: '/products/agentforce/how-it-works',
+    links: [
+      { label: 'Why Agentforce', href: '/products/agentforce/why' },
+      { label: 'How Agentforce works', href: '/products/agentforce/how-it-works' },
+      { label: 'Agentforce Builder', href: '/products/agentforce/builder' },
+      { label: 'Agentforce Voice', href: '/products/agentforce/voice' },
+      { label: 'Agentforce Dev Tools', href: '/products/agentforce/dev-tools' },
+      { label: 'AgentExchange', href: '/products/agentforce/agentexchange' },
+      { label: 'Regrello', href: '/products/agentforce/regrello' },
+      { label: 'Agentforce platform', href: '/products/agentforce#platform' },
+      { label: 'Salesforce Platform', href: '/products/platform' },
+      { label: 'Data 360', href: '/products/data' },
+      { label: 'Slack', href: '/products/slack' },
+    ],
+  },
+  {
+    id: 'uses',
+    label: 'Industry Use Cases',
+    links: [
+      { label: 'Use cases', href: '/products/agentforce/use-cases' },
+      { label: 'All industries', href: '/industries' },
+      { label: 'Automotive', href: '/industries/automotive' },
+      { label: 'Sales', href: '/products/sales' },
+      { label: 'Service', href: '/products/service' },
+      { label: 'Field Service', href: '/products/field-service' },
+      { label: 'Marketing', href: '/products/marketing' },
+      { label: 'Commerce', href: '/products/commerce' },
+    ],
+  },
+  { id: 'stories', label: 'Customer Stories', href: '/customer-stories' },
+  {
+    id: 'resources-menu',
+    label: 'Resources',
+    links: [
+      { label: 'Guides', href: '/products/agentforce#resources' },
+      { label: 'Customer stories', href: '/customer-stories' },
+      { label: 'Events', href: '/events' },
+      { label: 'What is CRM?', href: '/crm' },
+      { label: 'Demos', href: 'https://www.salesforce.com/agentforce/demos/overview/', external: true },
+    ],
+  },
+  {
+    id: 'pricing-menu',
+    label: 'Pricing',
+    links: [
+      { label: 'See pricing', href: '/pricing' },
+      { label: 'Small business', href: '/small-business' },
+      { label: 'Contact us', href: '/contact' },
+    ],
+  },
+];
+
+export const agentforceWatchDemos = {
+  label: 'Watch demos',
+  href: 'https://www.salesforce.com/agentforce/demos/overview/',
+  external: true,
+};
+
+export const agentforceLogos = ['Indeed', 'Heathrow', 'Equinox', 'Bionic', 'Pearson', 'Siemens'];
+
 export const agentforcePillars = [
   {
     id: 'why',
     title: 'Why Agentforce',
     body: 'The best customer experiences start with service. So does Agentforce. On the phone. Online. In apps. Humans and agents help customers better together.',
-    href: '/preview/agentforce/why',
+    href: '/products/agentforce/why',
     cta: 'Learn more',
   },
   {
     id: 'how',
     title: 'How Agentforce Works',
     body: 'Data. Reasoning. Actions. See what really makes Agentforce work.',
-    href: '/preview/agentforce/how-it-works',
+    href: '/products/agentforce/how-it-works',
     cta: 'Learn more',
   },
   {
     id: 'experience',
     title: 'Experience Agentforce',
     body: 'Explore real AI agents driving live results for global brands, and see how they were configured.',
-    href: '/preview/agentforce/experience',
+    href: '/products/agentforce/how-it-works',
     cta: 'Learn more',
   },
   {
     id: 'proof',
     title: 'Explore Customer Proof',
     body: 'Hear how customers across industries use Agentforce to transform their business.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'Learn more',
   },
 ];
@@ -96,7 +161,7 @@ export const agentforceOutcomesIntro = {
 export const agentforceOutcomes = [
   {
     id: 'service',
-    title: 'Customer Service',
+    title: 'Customer service',
     body: 'Provide always-on support for answering questions, resolving cases, managing orders, and troubleshooting issues.',
     benefit: 'Reduced response times, always-on service, cost savings.',
   },
@@ -176,7 +241,7 @@ export const agentforceResources = [
     kind: 'Partner',
     title: 'Find the right consulting partner for Agentforce',
     cta: 'Learn more',
-    href: '/preview/partners',
+    href: '/partners',
   },
   {
     id: 'grown-ups',
@@ -191,7 +256,7 @@ export const agentforceResources = [
     kind: 'Guide',
     title: 'A Practical Guide to Reliable AI Agents That Work',
     cta: 'Learn more',
-    href: '/preview/agentforce/guides/reliable-agents',
+    href: '/products/agentforce/how-it-works',
   },
   {
     id: 'voice-demo',
@@ -206,7 +271,7 @@ export const agentforceResources = [
     kind: 'Blog',
     title: 'How Indeed builds, tests, and deploys agents without opening a browser',
     cta: 'Learn more',
-    href: '/preview/agentforce/stories/indeed',
+    href: '/customer-stories',
   },
 ];
 
@@ -215,7 +280,7 @@ export const agentforceNextSteps = [
     id: 'build',
     title: 'Build agents fast.',
     body: 'Take a closer look at how agent building works in the demo library.',
-    cta: 'Watch demos',
+    cta: 'Watch Demo',
     href: 'https://www.salesforce.com/agentforce/demos/overview/',
     external: true,
   },
@@ -224,14 +289,14 @@ export const agentforceNextSteps = [
     title: 'Get expert guidance.',
     body: 'Launch Agentforce with speed, confidence, and results you can measure.',
     cta: 'See how',
-    href: '/preview/agentforce/guidance',
+    href: '/products/agentforce#how',
   },
   {
     id: 'rep',
     title: 'Talk to a rep.',
     body: 'Tell us about your business needs, and we’ll point you to the right next step.',
     cta: 'Contact us',
-    href: '/preview/contact',
+    href: '/contact',
   },
 ];
 

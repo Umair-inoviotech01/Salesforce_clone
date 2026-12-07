@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button.jsx';
 import IndustryImage from '../components/industries/IndustryImage.jsx';
@@ -77,20 +77,57 @@ function ContentCard({ item }) {
   );
 }
 
+function AutomotiveFilm() {
+  const [playing, setPlaying] = useState(false);
+  const uuid = '1PyyVwPWgzmA7zNpUf2BZ2';
+  return (
+    <section className="container-page py-12">
+      <h2 className="max-w-3xl text-3xl" style={{ color: '#032d60' }}>
+        Drive success with the #1 Agentic CRM for automotive
+      </h2>
+      <div className="mt-6 max-w-4xl">
+        {playing ? (
+          <iframe
+            title="Automotive Cloud film"
+            src={`https://play.vidyard.com/${uuid}.html?autoplay=1`}
+            className="aspect-video w-full rounded-2xl bg-[#032d60]"
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button type="button" className="relative block w-full" aria-label="Play the Automotive film" onClick={() => setPlaying(true)}>
+            <img src={`https://play.vidyard.com/${uuid}.jpg`} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-black/70 text-2xl text-white">▶</span>
+            </span>
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Automotive() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <main>
-      <section className="bg-sf-wash">
+    <main className="product-page">
+      <section
+        className="overflow-hidden bg-[#eaf5fe]"
+        style={{
+          backgroundImage: `url(${automotiveHero.background})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div className="container-page grid items-center gap-8 py-12 md:py-16 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-sf-blue-deep">
               {automotiveHero.eyebrow}
             </p>
-            <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-sf-navy md:text-5xl">
+            <h1 className="mt-3 max-w-2xl text-4xl leading-tight tracking-tight md:text-5xl" style={{ color: '#001e5b' }}>
               {automotiveHero.title}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-sf-text/85">
@@ -104,16 +141,12 @@ export default function Automotive() {
                 rel="noreferrer"
                 variant="primary"
               >
-                Try Automotive Cloud
+                Try for free
               </Button>
               <Button as={Link} to="/contact" variant="outline">
                 Request a call
               </Button>
             </div>
-            <p className="mt-4 text-sm text-sf-text/70">
-              Salesforce reports that 12 of the 15 top global automotive OEMs
-              trust its platform.
-            </p>
           </div>
           <IndustryImage
             src={automotiveHero.image}
@@ -125,9 +158,11 @@ export default function Automotive() {
         </div>
       </section>
 
+      <AutomotiveFilm />
+
       <section className="container-page py-12 md:py-16">
         <h2 className="text-center font-display text-2xl font-semibold text-sf-navy md:text-3xl">
-          Automotive customer stories
+          See how automotive leaders drive real results with Salesforce
         </h2>
         <p className="mt-2 text-center text-sm text-sf-text/75">
           Explore verified customer stories from Salesforce.

@@ -67,11 +67,19 @@ function ProductsMenu({ item, onNavigate }) {
 
                 if (!entry.links) {
                   return (
-                    <li key={entry.id} onMouseEnter={() => setActiveId(null)}>
+                    <li
+                      key={entry.id}
+                      className={entry.isFooterLink ? 'mt-2 border-t border-[#d8dee6] pt-2' : undefined}
+                      onMouseEnter={() => setActiveId(null)}
+                    >
                       <MenuAnchor
                         item={entry}
-                        className={rowClass}
-                        style={rowStyle}
+                        className={
+                          entry.isFooterLink
+                            ? 'flex w-full cursor-pointer items-center justify-between gap-3 px-6 py-2.5 text-left text-[0.95rem] font-semibold underline underline-offset-2'
+                            : rowClass
+                        }
+                        style={entry.isFooterLink ? { color: '#0b5cab' } : rowStyle}
                         onNavigate={onNavigate}
                       >
                         {entry.label}
@@ -101,42 +109,94 @@ function ProductsMenu({ item, onNavigate }) {
 
           {active ? (
             <div
-              className="w-[22.5rem] max-h-[min(38rem,calc(100vh-4.5rem))] self-stretch overflow-y-auto px-8 py-8"
+              className="flex w-[22.5rem] max-h-[min(38rem,calc(100vh-4.5rem))] flex-col justify-between self-stretch overflow-y-auto"
               style={{ backgroundColor: '#eef6fc' }}
               onMouseEnter={() => setActiveId(active.id)}
             >
-              {active.icon ? (
-                <img src={active.icon} alt="" className="mb-4 h-10 w-10 object-contain" />
+              <div className="px-8 py-8">
+                {active.icon ? (
+                  <img src={active.icon} alt="" className="mb-4 h-10 w-10 object-contain" />
+                ) : null}
+                <h3 className="m-0 text-xl font-semibold" style={{ color: '#032d60' }}>
+                  {active.title}
+                </h3>
+                <p className="mt-2 mb-4 text-sm leading-6" style={{ color: '#032d60' }}>
+                  {active.description}
+                </p>
+                <MenuAnchor
+                  item={active}
+                  className="text-sm font-semibold underline underline-offset-2"
+                  style={{ color: '#0b5fff' }}
+                  onNavigate={onNavigate}
+                >
+                  {active.cta}
+                </MenuAnchor>
+                {active.links.length ? (
+                  <ul className="m-0 mt-6 list-none space-y-3.5 p-0">
+                    {active.links.map((link) => (
+                      <li key={`${active.id}-${link.label}`}>
+                        <MenuAnchor
+                          item={link}
+                          className="block text-[0.95rem] font-semibold no-underline hover:underline"
+                          style={{ color: '#032d60' }}
+                          onNavigate={onNavigate}
+                        >
+                          {link.label}
+                        </MenuAnchor>
+                        {link.description ? (
+                          <p className="mt-1 text-xs leading-5 text-[#444]">
+                            {link.description}
+                          </p>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+              {active.bottomImage ? (
+                <img
+                  src={active.bottomImage}
+                  alt=""
+                  className="mt-2 w-full shrink-0 object-cover"
+                  loading="lazy"
+                />
               ) : null}
-              <h3 className="m-0 text-xl font-semibold" style={{ color: '#032d60' }}>
-                {active.title}
-              </h3>
-              <p className="mt-2 mb-4 text-sm leading-6" style={{ color: '#032d60' }}>
-                {active.description}
-              </p>
-              <MenuAnchor
-                item={active}
-                className="text-sm font-semibold underline underline-offset-2"
-                style={{ color: '#0b5fff' }}
-                onNavigate={onNavigate}
-              >
-                {active.cta}
-              </MenuAnchor>
-              {active.links.length ? (
-                <ul className="m-0 mt-6 list-none space-y-3 p-0">
-                  {active.links.map((link) => (
-                    <li key={`${active.id}-${link.label}`}>
-                      <MenuAnchor
-                        item={link}
-                        className="block text-[0.95rem] font-semibold no-underline"
-                        style={{ color: '#032d60' }}
-                        onNavigate={onNavigate}
-                      >
-                        {link.label}
-                      </MenuAnchor>
-                    </li>
-                  ))}
-                </ul>
+            </div>
+          ) : item.promo ? (
+            <div
+              className={`flex w-[22.5rem] max-h-[min(38rem,calc(100vh-4.5rem))] flex-col self-stretch overflow-hidden ${
+                item.promo.centered ? 'items-center justify-center text-center' : 'justify-between'
+              }`}
+              style={{ backgroundColor: '#EAF5FE' }}
+            >
+              {item.promo.topImage ? (
+                <img src={item.promo.topImage} alt="" className="w-full object-cover" />
+              ) : null}
+              <div className={item.promo.centered ? 'px-8 py-10' : 'px-8 py-4'}>
+                <h3
+                  className="font-display m-0 text-2xl leading-tight font-medium"
+                  style={{ color: '#032d60' }}
+                >
+                  {item.promo.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6" style={{ color: '#181818' }}>
+                  {item.promo.body}
+                </p>
+                <Link
+                  to={item.promo.ctaHref}
+                  onClick={onNavigate}
+                  className={
+                    item.promo.centered
+                      ? 'mt-5 inline-flex items-center justify-center rounded-full bg-[#0176D3] px-6 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-[#032D60]'
+                      : 'mt-4 inline-flex text-sm font-semibold underline underline-offset-2'
+                  }
+                  style={item.promo.centered ? { color: '#ffffff' } : { color: '#0b5cab' }}
+                >
+                  {item.promo.ctaLabel}
+                </Link>
+              </div>
+              {item.promo.bottomImage ? (
+                <img src={item.promo.bottomImage} alt="" className="w-full object-cover" />
               ) : null}
             </div>
           ) : null}

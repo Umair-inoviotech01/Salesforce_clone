@@ -52,21 +52,21 @@ export const serviceStories = [
     id: 'f1',
     title: "Formula 1 resolves fans' race-day issues 50% faster with Service Cloud",
     body: 'Powered by unified data, AI-generated service replies personalized for each support case help fans get back to the race in less time.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'See their story',
   },
   {
     id: 'crocs',
     title: 'Crocs guides shoppers from discovery to support with Service Cloud',
     body: 'Grounded in Data 360, a retail superagent recommends products, answers questions, resolves order issues, and knows when to involve a service rep.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'See their story',
   },
   {
     id: 'bloomerang',
     title: 'Bloomerang transformed support with Fin on Service Cloud',
     body: 'The public page features Bloomerang as a Service Cloud customer using Fin for support.',
-    href: '/preview/customers',
+    href: '/customer-stories',
     cta: 'See their story',
   },
 ];
@@ -216,17 +216,17 @@ export const serviceNews = [
   {
     id: 'center',
     title: 'Introducing the agentic contact center: AI, channels, and CRM in one',
-    href: '/preview/products/service/contact-center',
+    href: '/products/service/contact-center',
   },
   {
     id: 'it',
     title: 'IT Service Cloud',
-    href: '/preview/products/service/it',
+    href: '/products/it-hr-service',
   },
   {
     id: 'state',
     title: 'The State of Service: AI Agents edition',
-    href: '/preview/products/service/state-of-service',
+    href: '/learning/analyst-reports',
   },
   {
     id: 'tour',
@@ -237,7 +237,7 @@ export const serviceNews = [
   {
     id: 'field',
     title: '57% of field service leaders say AI drives higher revenue',
-    href: '/preview/products/service/field',
+    href: '/products/field-service',
   },
 ];
 
@@ -255,14 +255,14 @@ export const serviceNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out.',
     cta: 'Request a call',
-    href: '/preview/contact',
+    href: '/contact',
   },
   {
     id: 'news',
     title: 'Stay up to date.',
     body: 'Get research, industry insights, and product news.',
     cta: 'Sign up for newsletter',
-    href: '/preview/newsletter',
+    href: '/learning/newsletter',
   },
 ];
 
