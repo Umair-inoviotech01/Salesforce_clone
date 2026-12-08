@@ -2,57 +2,32 @@
   "name": "salesforce-website-clone",
   "version": "1.0.0",
   "private": true,
-  "description": "Educational Salesforce.com marketing website clone (MERN)",
+  "description": "Salesforce.com full-stack MERN clone",
   "scripts": {
     "dev": "concurrently -n client,server -c cyan,magenta \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
     "dev:client": "npm run dev --prefix client",
     "dev:server": "npm run dev --prefix server",
+    "seed": "npm run seed --prefix server",
     "install:all": "npm install && npm install --prefix client && npm install --prefix server",
     "build": "npm run build --prefix client"
   },
   "keywords": [
     "salesforce",
     "mern",
-    "educational-clone"
+    "react",
+    "express",
+    "mongodb"
   ],
   "license": "UNLICENSED",
   "devDependencies": {
     "concurrently": "^9.2.1"
   },
-  "main": "capture.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "dependencies": {
-    "ansi-regex": "^6.6.0",
-    "ansi-styles": "^6.2.3",
-    "chalk": "^5.6.2",
-    "cliui": "^9.0.1",
-    "csv-parse": "^7.0.3",
-    "emoji-regex": "^10.6.0",
-    "escalade": "^3.2.0",
-    "get-caller-file": "^2.0.5",
-    "get-east-asian-width": "^1.7.0",
-    "playwright": "^1.65.2",
-    "rxjs": "^7.8.2",
-    "shell-quote": "^1.12.0",
-    "string-width": "^7.2.0",
-    "strip-ansi": "^7.2.0",
-    "supports-color": "^10.2.2",
-    "tree-kill": "^1.2.2",
-    "tslib": "^2.9.1",
-    "wrap-ansi": "^9.0.2",
-    "y18n": "^5.0.8",
-    "yargs": "^18.0.0",
-    "yargs-parser": "^22.0.0"
-  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Umair-inoviotech01/Salesforce_clone.git"
+    "url": "git+https://github.com/Umair01-code/salesforce_clone.git"
   },
-  "author": "",
   "bugs": {
-    "url": "https://github.com/Umair-inoviotech01/Salesforce_clone/issues"
+    "url": "https://github.com/Umair01-code/salesforce_clone/issues"
   },
-  "homepage": "https://github.com/Umair-inoviotech01/Salesforce_clone#readme"
+  "homepage": "https://github.com/Umair01-code/salesforce_clone#readme"
 }

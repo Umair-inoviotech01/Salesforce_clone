@@ -96,20 +96,20 @@ export const footerLegal = [
   { label: 'Privacy Information', href: '/company/privacy' },
   {
     label: 'Responsible Disclosure',
-    href: 'https://www.salesforce.com/company/disclosure/',
-    external: true,
+    href: '/company/legal',
+    external: false,
   },
   {
     label: 'Trust',
-    href: 'https://trust.salesforce.com/en/',
-    external: true,
+    href: '/company/trust',
+    external: false,
   },
   { label: 'Contact', href: '/contact' },
   { label: 'Cookie Preferences', href: '/company/privacy' },
   {
     label: 'Your Privacy Choices',
-    href: 'https://www.salesforce.com/form/other/privacy-request/',
-    external: true,
+    href: '/form/other/privacy-request',
+    external: false,
     showPrivacyIcon: true,
   },
 ];

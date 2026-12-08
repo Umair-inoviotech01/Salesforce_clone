@@ -107,7 +107,7 @@ export const industriesContact = {
   phoneHref: 'tel:18004207332',
   privacyPrefix: 'We value your privacy. To learn more, visit our ',
   privacyLabel: 'Privacy Statement',
-  privacyHref: 'https://www.salesforce.com/company/legal/privacy/',
+  privacyHref: '/company/privacy',
   submitLabel: 'Submit',
   confirmationHeading: 'Your request has been sent.',
   confirmationBody: 'One of our team members will reach out to you shortly.',

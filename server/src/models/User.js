@@ -72,6 +72,17 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: 'en-in',
     },
+    avatar: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    googleId: {
+      type: String,
+      trim: true,
+      sparse: true,
+      default: undefined,
+    },
     isEmailVerified: {
       type: Boolean,
       default: false,
@@ -128,6 +139,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     provider: this.provider,
     customDomain: this.customDomain,
     locale: this.locale,
+    avatar: this.avatar || '',
     isEmailVerified: Boolean(this.isEmailVerified),
     lastLoginAt: this.lastLoginAt,
     createdAt: this.createdAt,

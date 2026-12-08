@@ -15,8 +15,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/service/demos/crm-overview/",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -45,8 +45,8 @@ export const productFamilies = {
         "video": "NE2J71Tzd467DdmBsigrHD",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/service/demos/platform/?d=pb&pr=",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -75,8 +75,8 @@ export const productFamilies = {
         "video": "hTqcu7bb5CsZJRsGC5dgLU",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/service/demos/contact-center-demo/?d=pb&pr=",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -105,8 +105,8 @@ export const productFamilies = {
         "video": "bkH3n5t6p3gto9T1JdTJCA",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/service/demos/self-service/?d=pb&pr=",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -135,8 +135,8 @@ export const productFamilies = {
         "video": "sDwVL5pyETN4E1yFnur4wL",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/service/demos/customer-service-demo/?d=pb&pr=",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -174,8 +174,8 @@ export const productFamilies = {
         "video": "9mCWzGoikmLjwB1mxoo9Ku",
         "primary": {
           "label": "Take a tour",
-          "href": "https://www.salesforce.com/marketing/demos/10-click-demo-agentforce-marketing/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -204,8 +204,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/personalization-mc-next/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -234,8 +234,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/cross-channel-b2b/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -264,8 +264,8 @@ export const productFamilies = {
         "video": "MVFzrvxmCWwbsBa6MenVoE",
         "primary": {
           "label": "Watch now",
-          "href": "https://www.salesforce.com/marketing/demos/df26-marketing-keynote/?d=pb",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -294,8 +294,8 @@ export const productFamilies = {
         "video": "mQAidX7U3PLAWxiSqgfzJx",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/contentful-from-salesforce/?source_req=pb",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": []
       },
@@ -308,8 +308,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/two-way-conversations/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -338,8 +338,8 @@ export const productFamilies = {
         "video": "4UbPdmwpoQgMFc8X44TccF",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/adaptive-web-experience/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -368,8 +368,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/conf/demos/loyalty-management/?d=pb",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -398,8 +398,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/marketing/demos/intelligence/?d=pb&pr=",
-          "external": true
+          "href": "/products/marketing",
+          "external": false
         },
         "blocks": [
           {
@@ -437,8 +437,8 @@ export const productFamilies = {
         "video": "L7FwXirC3Pedta4HrkQtxe",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/commerce/demos/b2c-commerce/?d=pb&pr=",
-          "external": true
+          "href": "/products/commerce",
+          "external": false
         },
         "blocks": [
           {
@@ -457,8 +457,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/commerce/demos/b2b-commerce/?d=pb&pr=",
-          "external": true
+          "href": "/products/commerce",
+          "external": false
         },
         "blocks": [
           {
@@ -477,8 +477,8 @@ export const productFamilies = {
         "video": "EboCeNQ2HsQws9AxtyQtaS",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/commerce/demos/agentic-commerce-search/?d=pb&pr=",
-          "external": true
+          "href": "/products/commerce",
+          "external": false
         },
         "blocks": [
           {
@@ -497,8 +497,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/commerce/demos/order-management/?d=pb&pr=",
-          "external": true
+          "href": "/products/commerce",
+          "external": false
         },
         "blocks": [
           {
@@ -522,8 +522,8 @@ export const productFamilies = {
         "video": "XvLsvAvDoCEXve5Nck8iXR",
         "primary": {
           "label": "Request a call",
-          "href": "https://www.salesforce.com/form/contact/contactme-commerce/?d=pb",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -552,8 +552,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Request a call",
-          "href": "https://www.salesforce.com/form/contact/contactme-commerce/?d=pb",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -577,8 +577,8 @@ export const productFamilies = {
         "video": "XvLsvAvDoCEXve5Nck8iXR",
         "primary": {
           "label": "Request a call",
-          "href": "https://www.salesforce.com/form/contact/contactme-commerce/?d=pb",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -602,8 +602,8 @@ export const productFamilies = {
         "video": "a3nQqr8A7foMCxMqTo8NCE",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/commerce/demos/point-of-sale/?d=pb&pr=",
-          "external": true
+          "href": "/products/commerce",
+          "external": false
         },
         "blocks": [
           {
@@ -631,8 +631,8 @@ export const productFamilies = {
         "video": "f9Dv7WM56vyVVZhUuF54xh",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/analytics/demos/tableau-next/",
-          "external": true
+          "href": "/products/analytics",
+          "external": false
         },
         "blocks": [
           {
@@ -661,8 +661,8 @@ export const productFamilies = {
         "video": "RqhMkgxdhZVzJWzvGifzcZ",
         "primary": {
           "label": "Watch now",
-          "href": "https://www.salesforce.com/events/webinars/accurate-ai-needs-a-semantic-layer/",
-          "external": true
+          "href": "/events",
+          "external": false
         },
         "blocks": [
           {
@@ -691,8 +691,8 @@ export const productFamilies = {
         "video": "yDTavSWtX8m2fBC2ASSSyY",
         "primary": {
           "label": "Try for free",
-          "href": "https://www.salesforce.com/form/signup/freetrial-crm-analytics/?d=pb",
-          "external": true
+          "href": "/form/signup/freetrial-crm-analytics",
+          "external": false
         },
         "blocks": [
           {
@@ -716,8 +716,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/analytics/demos/introducing-crm-analytics/?d=pb&pr=",
-          "external": true
+          "href": "/products/analytics",
+          "external": false
         },
         "blocks": [
           {
@@ -746,8 +746,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch now",
-          "href": "https://www.salesforce.com/events/webinars/building-data-culture-3-steps-advance/?d=pb",
-          "external": true
+          "href": "/events",
+          "external": false
         },
         "blocks": [
           {
@@ -780,8 +780,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/slack/demos/overview/?d=pb",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -810,8 +810,8 @@ export const productFamilies = {
         "video": "Tv2DJMob5d4oR1HCq1o7KA",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/slack/demos/demo-slackbot/?d=pb",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -840,8 +840,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/slack/demos/overview/?d=pb",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -870,8 +870,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/slack/demos/overview/?d=pb",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -900,8 +900,8 @@ export const productFamilies = {
         "video": "E9CUG3eLLUdfRVhq7JEJ5o",
         "primary": {
           "label": "Watch demos",
-          "href": "https://www.salesforce.com/slack/demos/agentforce/?d=pb",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -930,8 +930,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/slack/demos/salesforce-channels/",
-          "external": true
+          "href": "/products/slack",
+          "external": false
         },
         "blocks": [
           {
@@ -969,8 +969,8 @@ export const productFamilies = {
         "video": "CKE2DPPqQQd1NwCFtzoFxU",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -994,8 +994,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=pb",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1024,8 +1024,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1054,8 +1054,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=pb&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1079,8 +1079,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1109,8 +1109,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1139,8 +1139,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=pb&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1164,8 +1164,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1194,8 +1194,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1224,8 +1224,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1249,8 +1249,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1279,8 +1279,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch the video",
-          "href": "https://www.salesforce.com/plus",
-          "external": true
+          "href": "/events/salesforce-plus",
+          "external": false
         },
         "blocks": [
           {
@@ -1309,8 +1309,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Start for free",
-          "href": "https://www.salesforce.com/crm/free-trial/?d=sh",
-          "external": true
+          "href": "/get-started",
+          "external": false
         },
         "blocks": [
           {
@@ -1339,8 +1339,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1369,8 +1369,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1389,8 +1389,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1419,8 +1419,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1449,8 +1449,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1479,8 +1479,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1509,8 +1509,8 @@ export const productFamilies = {
         "video": "nAnmJY8PuyQuB18sbysC5B",
         "primary": {
           "label": "Start for free",
-          "href": "https://www.salesforce.com/crm/free-crm/sign-up-v2/?d=pb&pr=",
-          "external": true
+          "href": "/get-started",
+          "external": false
         },
         "blocks": [
           {
@@ -1534,8 +1534,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1564,8 +1564,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1589,8 +1589,8 @@ export const productFamilies = {
         "video": "roTi6oKLSbxbS2kf61xbpb",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=sh&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1614,8 +1614,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/products/demos/interactive-portfolio/?d=pb&pr=",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -1653,8 +1653,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Start for free",
-          "href": "https://iis.digital.salesforce.com/services/auth/login?client_id=BbJrTZE7ZEre8FIZJt1gWkJ8x5ps6wNWheOWdV1qKsaM6rlrygniAO2KQp0yZiwi0YebkVaRnS3fvJvY1nqKH&offerId=free-trial-00148786&offerType=free-trial&locale=EN_US&offerStatus=PUBLISHED",
-          "external": true
+          "href": "/products/service",
+          "external": false
         },
         "blocks": [
           {
@@ -1678,8 +1678,8 @@ export const productFamilies = {
         "video": "fFSikkstiBpVyqy1oDRAJ7",
         "primary": {
           "label": "Get started free",
-          "href": "https://www.salesforce.com/small-business/free-trial/prosuite/?d=pb&pr=",
-          "external": true
+          "href": "/get-started",
+          "external": false
         },
         "blocks": [
           {
@@ -1707,8 +1707,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Get started now",
-          "href": "https://trailhead.salesforce.com/content/learn/trailhead-journey/data-360",
-          "external": true
+          "href": "/learning/trails",
+          "external": false
         },
         "blocks": [
           {
@@ -1737,8 +1737,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Explore Unstructured Data",
-          "href": "https://www.salesforce.com/data/what-is-unstructured-data/",
-          "external": true
+          "href": "/products/data",
+          "external": false
         },
         "blocks": [
           {
@@ -1762,8 +1762,8 @@ export const productFamilies = {
         "video": "vC75WgHrDn9f5396xQhrX2",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/platform/demos/trusted-services-demo/?d=pb&pr=",
-          "external": true
+          "href": "/products/platform",
+          "external": false
         },
         "blocks": [
           {
@@ -1787,8 +1787,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Learn more",
-          "href": "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-thirdparty-connectors.html",
-          "external": true
+          "href": "/learning/developer-docs",
+          "external": false
         },
         "blocks": []
       }
@@ -1810,8 +1810,8 @@ export const productFamilies = {
         "video": "zhGDsnr8pTAe2t5fTyuc9Q",
         "primary": {
           "label": "Get started",
-          "href": "https://help.salesforce.com/s/articleView?id=platform.aif_welcome.htm&type=5",
-          "external": true
+          "href": "/support",
+          "external": false
         },
         "blocks": []
       },
@@ -1824,8 +1824,8 @@ export const productFamilies = {
         "video": "RsB4Du6LA129ne8CNvcF6Z",
         "primary": {
           "label": "Watch the keynote",
-          "href": "https://www.salesforce.com/plus/experience/dreamforce_2026/dreamforce-main-keynote-2026",
-          "external": true
+          "href": "/events/dreamforce",
+          "external": false
         },
         "blocks": [
           {
@@ -1854,8 +1854,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Learn more",
-          "href": "https://www.salesforce.com/agentforce/developers/vibe-coding/",
-          "external": true
+          "href": "/products/agentforce/dev-tools",
+          "external": false
         },
         "blocks": [
           {
@@ -1993,8 +1993,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Contact us",
-          "href": "https://www.salesforce.com/industries/contact/contact-us/?d=pb",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -2018,8 +2018,8 @@ export const productFamilies = {
         "video": "DPSTSk1MvnuEVdb5tZ9Xpq",
         "primary": {
           "label": "Watch demo",
-          "href": "https://www.salesforce.com/net-zero/demos/sustainability-agentforce-main-demo/?d=pb&pr=",
-          "external": true
+          "href": "/net-zero",
+          "external": false
         },
         "blocks": [
           {
@@ -2048,8 +2048,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Explore the marketplace",
-          "href": "https://netzero.salesforce.com/s/",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": []
       }
@@ -2071,8 +2071,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Contact us",
-          "href": "https://www.salesforce.com/company/contact-us/?d=pb&pr=",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -2097,8 +2097,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Contact us",
-          "href": "https://www.salesforce.com/company/contact-us/?d=cta-body-promo-3&pr=",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -2127,8 +2127,8 @@ export const productFamilies = {
         "video": "1dXR9ixbbcsZm47Fj4uebc",
         "primary": {
           "label": "Contact us",
-          "href": "https://www.salesforce.com/company/contact-us/?d=pb&pr=",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -2152,8 +2152,8 @@ export const productFamilies = {
         "video": "pfUhXfqUnA4XWM6ebqNRzB",
         "primary": {
           "label": "Learn more",
-          "href": "https://www.salesforce.com/news/stories/customer-success-award-winners-2026/",
-          "external": true
+          "href": "/company/newsroom",
+          "external": false
         },
         "blocks": [
           {
@@ -2197,8 +2197,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Learn more",
-          "href": "https://agentexchange.salesforce.com/",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": [
           {
@@ -2228,8 +2228,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Explore agents",
-          "href": "https://agentexchange.salesforce.com/explore/agentforce",
-          "external": true
+          "href": "/products",
+          "external": false
         },
         "blocks": []
       },
@@ -2242,8 +2242,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Explore apps",
-          "href": "https://appexchange.salesforce.com/explore/business-needs",
-          "external": true
+          "href": "/products/agentforce/agentexchange",
+          "external": false
         },
         "blocks": []
       },
@@ -2270,8 +2270,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Find a consultant",
-          "href": "https://appexchange.salesforce.com/consulting",
-          "external": true
+          "href": "/products/agentforce/agentexchange",
+          "external": false
         },
         "blocks": []
       },
@@ -2284,8 +2284,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Get started",
-          "href": "https://www.salesforce.com/partners/isv-onboarding-guide/",
-          "external": true
+          "href": "/partners",
+          "external": false
         },
         "blocks": [
           {
@@ -2318,8 +2318,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Start for free",
-          "href": "https://www.salesforce.com/crm/free-crm/sign-up-v2/?d=pb&pr=",
-          "external": true
+          "href": "/get-started",
+          "external": false
         },
         "blocks": []
       },
@@ -2332,8 +2332,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Contact us",
-          "href": "https://www.salesforce.com/company/contact-us/?d=pb&pr=",
-          "external": true
+          "href": "/contact",
+          "external": false
         },
         "blocks": [
           {
@@ -2345,6 +2345,26 @@ export const productFamilies = {
             "title": "Get started for free",
             "body": "Designed for companies wanting to experiment before they buy, Salesforce Foundations provides a free starting point for Agentforce and Data 360.",
             "image": "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/06/buying-models-story-precommit.webp"
+          }
+        ]
+      },
+      "digital-wallet": {
+        "eyebrow": "Digital Wallet",
+        "title": "Salesforce Digital Wallet",
+        "body": "Review near real-time usage, consumption trends, and entitlement alerts across Data 360 and Agentforce in one account management hub.",
+        "image": "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/07/marquee-flex-credits.webp",
+        "background": "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/06/buying-models-background.webp",
+        "video": "",
+        "primary": {
+          "label": "Talk to sales",
+          "href": "/contact",
+          "external": false
+        },
+        "blocks": [
+          {
+            "title": "Track consumption in real time",
+            "body": "Monitor credit utilization across Agentforce conversations, Data 360 pipelines, and connected products with transparent dashboards.",
+            "image": "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/06/buying-models-story-pay-as-you-go.webp"
           }
         ]
       }
@@ -2367,8 +2387,8 @@ export const productFamilies = {
         "video": "",
         "primary": {
           "label": "Ask Agentforce on Salesforce Help",
-          "href": "https://help.salesforce.com/s/",
-          "external": true
+          "href": "/support",
+          "external": false
         },
         "blocks": [],
         "href": "/support"

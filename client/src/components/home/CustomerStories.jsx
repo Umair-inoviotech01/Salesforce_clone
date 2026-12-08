@@ -5,19 +5,32 @@ import { customerStories } from '../../data/homeCustomerStories.js';
 const AUTOPLAY_MS = 5000;
 const GAP = 20;
 
-function StoryCard({ story, playing }) {
+function StoryCard({ story, playing, onInteract }) {
   const videoRef = useRef(null);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return undefined;
+    if (!video || expanded) return undefined;
     if (playing) {
       video.play().catch(() => {});
     } else {
       video.pause();
     }
     return undefined;
-  }, [playing]);
+  }, [playing, expanded]);
+
+  function handlePlayClick() {
+    onInteract?.();
+    if (!story.video) return;
+    setExpanded(true);
+    const video = videoRef.current;
+    if (video) {
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  }
 
   return (
     <article
@@ -29,8 +42,9 @@ function StoryCard({ story, playing }) {
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
           poster={story.poster.src}
-          muted
-          loop
+          muted={!expanded}
+          controls={expanded}
+          loop={!expanded}
           playsInline
           preload="metadata"
         >
@@ -39,32 +53,59 @@ function StoryCard({ story, playing }) {
       ) : (
         <img src={story.poster.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
       )}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
-      <span
-        className="pointer-events-none absolute top-[38%] left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7">
-          <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#032d60" />
-        </svg>
-      </span>
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-left md:p-8">
-        <img src={story.logo.src} alt={story.logo.alt} className="h-8 w-auto max-w-[55%] object-contain object-left" />
-        <h3
-          className="m-0 max-w-[420px] font-display text-lg leading-tight font-medium tracking-tight lg:text-2xl"
-          style={{ color: '#ffffff' }}
+      {!expanded ? (
+        <>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
+          {story.video ? (
+            <button
+              type="button"
+              onClick={handlePlayClick}
+              aria-label={`Play ${story.title}`}
+              className="absolute top-[38%] left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-white/95 shadow-lg transition-transform hover:scale-105"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7">
+                <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#032d60" />
+              </svg>
+            </button>
+          ) : (
+            <Link
+              to={story.href}
+              aria-label={`Read ${story.title}`}
+              className="absolute top-[38%] left-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 shadow-lg transition-transform hover:scale-105"
+            >
+              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7">
+                <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#032d60" />
+              </svg>
+            </Link>
+          )}
+          <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-5 text-left md:p-8">
+            <img src={story.logo.src} alt={story.logo.alt} className="h-8 w-auto max-w-[55%] object-contain object-left" />
+            <h3
+              className="m-0 max-w-[420px] font-display text-lg leading-tight font-medium tracking-tight lg:text-2xl"
+              style={{ color: '#ffffff' }}
+            >
+              {story.title}
+            </h3>
+            <Link
+              to={story.href}
+              className="mt-1 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-display text-sm no-underline hover:bg-white/90 sm:text-base"
+              style={{ color: '#032d60' }}
+            >
+              {story.ctaLabel}
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setExpanded(false)}
+          aria-label="Close video player controls"
+          className="absolute top-4 right-4 z-10 cursor-pointer rounded-full bg-black/75 px-3 py-1.5 text-xs font-semibold text-white hover:bg-black"
         >
-          {story.title}
-        </h3>
-        <Link
-          to={story.href}
-          className="mt-1 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-display text-sm no-underline hover:bg-white/90 sm:text-base"
-          style={{ color: '#032d60' }}
-        >
-          {story.ctaLabel}
-          <span aria-hidden="true">↗</span>
-        </Link>
-      </div>
+          Close
+        </button>
+      )}
     </article>
   );
 }
@@ -170,6 +211,7 @@ function CustomerStories() {
               key={story.id}
               story={story}
               playing={!paused && Math.abs(storyIndex - index) <= 1}
+              onInteract={() => setPaused(true)}
             />
           ))}
         </div>

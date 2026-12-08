@@ -117,7 +117,7 @@ export default function Platform() {
                 ))}
               </div>
               <a
-                href="https://developer.salesforce.com/"
+                href="/learning/developer-docs"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-3 inline-flex px-3 text-sm font-semibold text-sf-blue-bright hover:underline"
@@ -259,7 +259,7 @@ export default function Platform() {
               Get started with Salesforce Development in a secure, non-production environment. Experience the full power of the Salesforce Platform to build apps, connect data, and create AI agents—all on one trusted, open foundation.
             </p>
           </div>
-          <ActionLink href="https://www.salesforce.com/products/free-trial/developer/" className="inline-flex shrink-0 rounded-full bg-white px-6 py-3 font-semibold text-sf-navy hover:bg-sf-wash">
+          <ActionLink href="/get-started" className="inline-flex shrink-0 rounded-full bg-white px-6 py-3 font-semibold text-sf-navy hover:bg-sf-wash">
             Start your free trial
           </ActionLink>
         </div>

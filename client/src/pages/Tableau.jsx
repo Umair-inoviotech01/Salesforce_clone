@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button.jsx';
 import {
   tableauAnnouncement,
@@ -160,7 +161,7 @@ export default function Tableau() {
                 <ul className="mt-5 flex-1 space-y-2 text-sm text-sf-text/80">
                   {item.features.map((feature) => <li key={feature}>• {feature}</li>)}
                 </ul>
-                <Button as="a" variant="outline" className="mt-6" href="https://www.tableau.com/pricing/teams-orgs" target="_blank" rel="noreferrer">Contact us</Button>
+                <Button as={Link} variant="outline" className="mt-6" to="/pricing/plans/analytics">Contact us</Button>
               </article>
             ))}
           </div>
@@ -214,8 +215,8 @@ export default function Tableau() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             { title: 'Start your Tableau trial.', body: 'Try Tableau for free—a fully-hosted solution for deep data exploration.', label: 'Try for free', href: 'https://www.tableau.com/products/trial' },
-            { title: 'Start your CRM Analytics trial.', body: 'Try contextual analytics inside your existing Salesforce workflows.', label: 'Try for free', href: 'https://www.salesforce.com/form/signup/freetrial-crm-analytics/' },
-            { title: 'Talk to an expert.', body: 'Tell us a bit more so the right person can reach out faster.', label: 'Contact us', href: 'https://www.salesforce.com/form/contact/analytics_contactme/' },
+            { title: 'Start your CRM Analytics trial.', body: 'Try contextual analytics inside your existing Salesforce workflows.', label: 'Try for free', href: '/form/signup/freetrial-crm-analytics' },
+            { title: 'Talk to an expert.', body: 'Tell us a bit more so the right person can reach out faster.', label: 'Contact us', href: '/contact' },
           ].map((item) => (
             <article key={item.title} className="rounded-2xl border border-sf-navy/10 p-6">
               <h3 className="font-display text-xl font-semibold text-sf-navy">{item.title}</h3>

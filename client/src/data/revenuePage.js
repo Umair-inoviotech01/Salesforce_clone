@@ -10,8 +10,8 @@ const shot = (file) =>
 export const revenueBanner = {
   text: 'Dreamforce Revenue Cloud Keynote: See the power of a single revenue engine in action.',
   label: 'Watch Now',
-  href: 'https://www.salesforce.com/plus/experience/dreamforce_2026/series/sales_at_dreamforce_2026/episode/episode-s1e5',
-  external: true,
+  href: '/events/dreamforce',
+  external: false,
 };
 
 export const revenueHero = {
@@ -24,13 +24,13 @@ export const revenueHero = {
   body: 'Agents embedded in revenue workflows enforce the rules behind every deal — so what you sell is exactly what you invoice. Agents handle the busy work. Humans make the decisions.',
   primary: {
     label: 'Watch demo',
-    href: 'https://www.salesforce.com/sales/demos/revenue-cloud-demo/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   secondary: {
     label: 'Watch AI demos',
-    href: 'https://www.salesforce.com/sales/demos/ai-powered-revenue-management/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
 };
 
@@ -46,13 +46,13 @@ export const revenueGroups = [
     links: [
       {
         label: 'Watch quoting demo',
-        href: 'https://www.salesforce.com/sales/demos/agentforce-for-quoting-demo/',
-        external: true,
+        href: '/products/sales',
+        external: false,
       },
       {
         label: 'Watch configurator demo',
-        href: 'https://www.salesforce.com/sales/demos/agentforce-revenue-management-configurator/',
-        external: true,
+        href: '/products/sales',
+        external: false,
       },
     ],
     items: [
@@ -263,8 +263,8 @@ export const revenuePricing = {
   title: 'Get started with Revenue Cloud.',
   body: 'Find the right Revenue Cloud edition for your business needs.',
   label: 'View detailed pricing',
-  href: 'https://www.salesforce.com/sales/revenue-lifecycle-management/pricing/',
-  external: true,
+  href: '/pricing/plans/sales',
+  external: false,
 };
 
 export const revenueStories = [
@@ -280,8 +280,8 @@ export const revenueStories = [
       alt: 'Genius Sports customer story',
     },
     label: 'Read the story',
-    href: 'https://www.salesforce.com/customer-stories/genius-sports/',
-    external: true,
+    href: '/customer-stories/genius-sports',
+    external: false,
   },
   {
     id: 'admed',
@@ -295,8 +295,8 @@ export const revenueStories = [
       alt: 'Bill Francy, President of Client Services, AdMed, Inc.',
     },
     label: 'Read the story',
-    href: 'https://www.salesforce.com/news/stories/agentforce-for-revenue-announcement/',
-    external: true,
+    href: '/company/newsroom',
+    external: false,
   },
 ];
 
@@ -304,8 +304,8 @@ export const revenuePartners = {
   title: 'Get the most out of your Revenue Lifecycle Management software with partner apps and experts.',
   body: 'Accelerate revenue growth with thousands of prebuilt and consultant offerings on AgentExchange.',
   label: 'Check them out today',
-  href: 'https://www.salesforce.com/agentforce/agentexchange/',
-  external: true,
+  href: '/products/agentforce/agentexchange',
+  external: false,
   logos: [
     {
       name: 'Cognizant',
@@ -334,30 +334,30 @@ export const revenueCommunity = {
   title: 'Join the Salesblazer Community',
   body: 'Looking to meet and learn from fellow sales professionals? The Salesblazer Community is the place for that.',
   label: 'Sign up on Slack',
-  href: 'https://www.salesforce.com/joinsalesblazer',
-  external: true,
+  href: '/products',
+  external: false,
 };
 
 export const revenueLearning = [
   {
     id: 'foundations',
     title: 'Revenue Lifecycle Management Foundations',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/revenue-lifecycle-management-foundations',
-    external: true,
+    href: '/learning/trailhead',
+    external: false,
     label: 'Start the module',
   },
   {
     id: 'pricing',
     title: 'Salesforce Pricing: Quick Look',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/salesforce-pricing-quick-look',
-    external: true,
+    href: '/learning/trailhead',
+    external: false,
     label: 'Start the module',
   },
   {
     id: 'configuration',
     title: 'Product Configuration with Revenue Cloud',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/product-configuration-with-revenue-cloud',
-    external: true,
+    href: '/learning/trailhead',
+    external: false,
     label: 'Start the module',
   },
 ];
@@ -368,32 +368,32 @@ export const revenueResources = [
     eyebrow: 'Playbook',
     title: 'Learn 6 Ways to Speed Up Quote-to-Cash',
     label: 'Download the e-book',
-    href: 'https://www.salesforce.com/sales/resources/quote-to-cash-playbook/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   {
     id: 'cpq',
     eyebrow: 'E-book',
     title: '4 Steps to Your Best-Fit CPQ Solution',
     label: 'Get the report',
-    href: 'https://www.salesforce.com/sales/resources/find-the-right-cpq-solution/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   {
     id: 'finance',
     eyebrow: 'Report',
     title: 'Discover the Latest Trends in Finance',
     label: 'Get the report',
-    href: 'https://www.salesforce.com/sales/resources/cfo-priorities-report/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   {
     id: 'gartner',
     eyebrow: 'Report',
     title: 'See why Salesforce is a Leader',
     label: 'Get the report',
-    href: 'https://www.salesforce.com/sales/resources/gartner-magic-quadrant-cpq/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
 ];
 
@@ -403,24 +403,24 @@ export const revenueNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out faster.',
     label: 'Request a call',
-    href: 'https://www.salesforce.com/sales/contact/sales-revenue-contact/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   {
     id: 'learning',
     title: 'Start your learning.',
     body: 'Complete free Trailhead modules to get hands-on with Revenue Cloud.',
     label: 'Explore our trails',
-    href: 'https://trailhead.salesforce.com/content/learn/trails/explore-revenue-cloud-fundamentals/',
-    external: true,
+    href: '/learning/trails',
+    external: false,
   },
   {
     id: 'newsletter',
     title: 'Stay up to date.',
     body: 'Get the latest research, industry insights, and product news delivered to your inbox.',
     label: 'Sign up for newsletter',
-    href: 'https://www.salesforce.com/form/other/salesblazer-newsletter/',
-    external: true,
+    href: '/form/other/salesblazer-newsletter',
+    external: false,
   },
 ];
 

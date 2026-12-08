@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { customerLogos, logoSection } from '../../data/homeLogos.js';
+import { customerLogos } from '../../data/homeLogos.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 function CustomerLogos() {
+  const { t } = useTranslation();
   const [paused, setPaused] = useState(false);
 
   return (
@@ -16,7 +18,7 @@ function CustomerLogos() {
           className="font-display mx-auto w-full px-4 text-center text-2xl leading-tight font-normal text-white sm:max-w-4xl sm:px-0 md:text-[2.625rem] md:leading-[3.28rem]"
           style={{ color: '#ffffff' }}
         >
-          {logoSection.heading}
+          {t.home.logosHeading}
         </h2>
 
         <div className="relative my-14 sm:my-16">

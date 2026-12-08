@@ -22,7 +22,7 @@ export const customerTopics = {
     image: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/og-salesforce-on-salesforce.webp',
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/marquee-background-salesforce-on-salesforce-desktop.jpg',
     video: 't6EQ7YowZqbW8ZbzvPC3hp',
-    primary: { label: 'See Agentic Playbook', href: 'https://www.salesforce.com/blog/playbook/agentic-ai/' },
+    primary: { label: 'See Agentic Playbook', href: '/learning/blogs' },
     blocks: [
       {
         title: 'See how our top Agentic Enterprise use cases drive business value.',
@@ -48,7 +48,7 @@ export const customerTopics = {
     image: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/feature-image-trailblazer-stories.png',
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/background-area-blue-x2.png',
     video: '',
-    primary: { label: 'Be a Trailblazer', href: 'https://www.salesforce.com/company/be-a-trailblazer/' },
+    primary: { label: 'Be a Trailblazer', href: '/company/our-story' },
     blocks: [
       {
         title: 'Trailblazers don’t wait for the future. They build it.',
@@ -109,7 +109,7 @@ export const customerTopics = {
     image: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/feature-image-trailblazer-stories.png',
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/background-area-blue-x2.png',
     video: '',
-    primary: { label: 'Watch the series', href: 'https://www.salesforce.com/plus/series/trailblazer' },
+    primary: { label: 'Watch the series', href: '/events/salesforce-plus' },
     blocks: [],
   },
   blog: {
@@ -119,7 +119,7 @@ export const customerTopics = {
     image: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/promo-blade-trailblazer-stories.png',
     background: bg,
     video: '',
-    primary: { label: 'Read the blog', href: 'https://www.salesforce.com/blog/category/trailblazer/' },
+    primary: { label: 'Read the blog', href: '/learning/blogs' },
     blocks: [
       { title: 'What Is a Trailblazer?', body: '', image: '' },
       { title: 'How to become a Trailblazer Community Forum Ambassador', body: '', image: '' },
@@ -134,7 +134,7 @@ export const customerTopics = {
     image: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2023/06/hero_btb_hero_circle.png',
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2023/06/hero-btb-swoop-bg.jpg',
     video: 'YHdf9CpDDGkuuuDr458yvk',
-    primary: { label: 'Sign up now', href: 'https://www.salesforce.com/company/be-a-trailblazer/' },
+    primary: { label: 'Sign up now', href: '/company/our-story' },
     blocks: [
       {
         title: 'Join millions in our growing ecosystem.',

@@ -6,8 +6,8 @@
 
 const cdn = (path) => `https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/${path}`;
 
-const demo = 'https://www.salesforce.com/service/demos/agentforce-it-service-demo/';
-const contact = 'https://www.salesforce.com/form/service-cloud/introducing-agentforce-it-service/';
+const demo = '/products/service';
+const contact = '/form/service-cloud/introducing-agentforce-it-service';
 
 export const employeeHero = {
   eyebrow: 'IT Service Cloud',
@@ -20,7 +20,7 @@ export const employeeHero = {
   primary: { label: 'Watch demo', href: demo },
   secondary: {
     label: 'Talk to an IT Specialist',
-    href: 'https://www.salesforce.com/service/resources/introducing-agentforce-it-service/',
+    href: '/products/service',
   },
 };
 
@@ -29,8 +29,8 @@ export const employeeIntro = {
   body: 'IT Service Cloud is built for the way IT teams actually work, not bolted onto a legacy platform hoping something sticks. Orchestrated AI agents resolve incidents autonomously, using secure real-time data, so your team stops managing tickets and starts delivering outcomes. Agentforce delivers fast time-to-value on the world’s most trusted service platform. Native. Intelligent. Built to scale with your workforce from day one.',
   link: {
     label: 'Get the guide to Agentic IT Service',
-    href: 'https://www.salesforce.com/service/resources/it-service-guide/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
 };
 
@@ -80,8 +80,8 @@ export const employeeHelp = [
 
 export const employeeKeynote = {
   label: 'Watch the full Dreamforce keynote',
-  href: 'https://www.salesforce.com/plus/experience/dreamforce_2026/agentforce-it-service-keynote%3A-headless-it-_-agent-led-itsm-2',
-  external: true,
+  href: '/events/dreamforce',
+  external: false,
 };
 
 export const employeeGroups = [
@@ -91,8 +91,8 @@ export const employeeGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/service/it-service-management/ai-agents/',
-        external: true,
+        href: '/products/it-hr-service',
+        external: false,
       },
     ],
     items: [
@@ -140,8 +140,8 @@ export const employeeGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/service/it-service-management/it-service-desk/',
-        external: true,
+        href: '/products/it-hr-service',
+        external: false,
       },
     ],
     items: [
@@ -222,8 +222,8 @@ export const employeeGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/service/it-service-management/hardware-asset-management/',
-        external: true,
+        href: '/products/it-hr-service',
+        external: false,
       },
       {
         label: 'Read the datasheet',
@@ -267,8 +267,8 @@ export const employeeGroups = [
     links: [
       {
         label: 'Learn more about IT Compliance',
-        href: 'https://www.salesforce.com/service/it-service-management/it-compliance/',
-        external: true,
+        href: '/products/it-hr-service',
+        external: false,
       },
       {
         label: 'Read the datasheet',
@@ -415,8 +415,8 @@ export const employeePricingNote =
 
 export const employeePricingLink = {
   label: 'View detailed pricing',
-  href: 'https://www.salesforce.com/service/it-service-management/pricing/',
-  external: true,
+  href: '/pricing/plans/service',
+  external: false,
 };
 
 export const employeePartners = {
@@ -469,8 +469,8 @@ export const employeeResources = [
     eyebrow: 'Guide',
     title: 'Is your legacy ITSM holding you back?',
     label: 'Get the guide',
-    href: 'https://www.salesforce.com/service/resources/it-service-guide/',
-    external: true,
+    href: '/products/service',
+    external: false,
     image: cdn('2026/02/svc-fs-guide-white-paper-og-img-1200x675-1.jpg'),
   },
   {
@@ -479,8 +479,8 @@ export const employeeResources = [
     eyebrow: 'Webinar',
     title: 'How Salesforce Transformed Employee Experiences with HR Service',
     label: 'Watch now',
-    href: 'https://www.salesforce.com/service/resources/how-salesforce-transformed-employee-experiences/',
-    external: true,
+    href: '/products/service',
+    external: false,
     image: cdn('2026/08/svc-hr-exec-webinar-resource-card-1200x675-1.jpg'),
   },
   {
@@ -569,8 +569,8 @@ export const employeeResources = [
     eyebrow: 'Report',
     title: 'Salesforce Named a Leader in the 2026 Gartner® Magic Quadrant™ for AI Applications in IT Service Management',
     label: 'Get the report',
-    href: 'https://www.salesforce.com/service/resources/gartner-mq-it-service/',
-    external: true,
+    href: '/products/service',
+    external: false,
     image: cdn('2026/08/svc-gartner-it-mq-report-resource-card-1200x675-1.jpg'),
   },
   {
@@ -579,8 +579,8 @@ export const employeeResources = [
     eyebrow: 'Report',
     title: 'IT Service Cloud ranked as #2 global ITSM platform',
     label: 'Get the guide',
-    href: 'https://www.salesforce.com/service/resources/isg-buyers-guide/',
-    external: true,
+    href: '/products/service',
+    external: false,
     image: cdn('2026/08/svc-isg-buyers-guide-resource-card-1200x675-1.jpg'),
   },
   {
@@ -619,8 +619,8 @@ export const employeeResources = [
     eyebrow: 'Report',
     title: 'Drive employee productivity and IT speed with agentic AI.',
     label: 'Get the Report',
-    href: 'https://www.salesforce.com/service/resources/omdia-itsm-report/',
-    external: true,
+    href: '/products/service',
+    external: false,
     image: cdn('2026/03/1200x67-Resource-img-V3-Agent-Astro.jpg'),
   },
   {
@@ -689,8 +689,8 @@ export const employeeResources = [
     eyebrow: 'Video',
     title: 'Dreamforce 2026: IT and HR Service Cloud',
     label: 'Watch now',
-    href: 'https://www.salesforce.com/plus/experience/dreamforce_2026/agentforce-it-service-keynote%3A-headless-it-_-agent-led-itsm-2',
-    external: true,
+    href: '/events/dreamforce',
+    external: false,
     image: cdn('2026/10/IT-Service-Keynote-1200x675-1.jpg'),
   },
   {
@@ -699,8 +699,8 @@ export const employeeResources = [
     eyebrow: 'Article',
     title: 'Go Beyond ITSM with IT Service Cloud',
     label: 'Watch now',
-    href: 'https://www.salesforce.com/plus/experience/go_beyond_itsm_with_agentforce_it_service',
-    external: true,
+    href: '/events/salesforce-plus',
+    external: false,
     image: cdn('2026/06/go-beyond-itsm.jpg'),
   },
   {
@@ -719,8 +719,8 @@ export const employeeResources = [
     eyebrow: 'Webinar',
     title: 'Where IT Service is Headed Next — and How to Get Ahead',
     label: 'Watch now',
-    href: 'https://www.salesforce.com/ap/events/webinars/itserviceisheadednext/',
-    external: true,
+    href: '/events',
+    external: false,
     image: cdn('2026/03/1200x67-Resource-img-V3-Agent-Astro.jpg'),
   },
 ];
@@ -762,24 +762,24 @@ export const employeeNextSteps = [
     title: 'Start your trial.',
     body: 'Try Service Cloud free for 30 days. No credit card, no installations.',
     label: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/freetrial-service-ee/',
-    external: true,
+    href: '/form/signup/freetrial-service-ee',
+    external: false,
   },
   {
     id: 'expert',
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out faster.',
     label: 'Request a call',
-    href: 'https://www.salesforce.com/form/service-cloud/contact-me/',
-    external: true,
+    href: '/contact',
+    external: false,
   },
   {
     id: 'news',
     title: 'Stay up to date.',
     body: 'Get the latest research, industry insights, and product news delivered straight to your inbox.',
     label: 'Sign up for newsletter',
-    href: 'https://www.salesforce.com/form/other/role-based-newsletter/',
-    external: true,
+    href: '/form/other/role-based-newsletter',
+    external: false,
   },
 ];
 

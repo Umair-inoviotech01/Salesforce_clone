@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 /**
  * Reusable pill CTA button.
  * Variants map to design-system classes in index.css.
@@ -35,6 +37,24 @@ function Button({
   ]
     .filter(Boolean)
     .join(' ');
+
+  if (Component === 'a' && typeof props.href === 'string') {
+    const { href, target: _t, rel: _r, ...rest } = props;
+    if (href.startsWith('/')) {
+      return (
+        <Link to={href} className={classes} aria-disabled={disabled || undefined} {...rest}>
+          {children}
+        </Link>
+      );
+    }
+    if (href.startsWith('#')) {
+      return (
+        <a href={href} className={classes} aria-disabled={disabled || undefined} {...rest}>
+          {children}
+        </a>
+      );
+    }
+  }
 
   const sharedProps = {
     className: classes,

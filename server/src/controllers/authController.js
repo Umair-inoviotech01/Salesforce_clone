@@ -307,6 +307,114 @@ export async function login(req, res, next) {
   }
 }
 
+export async function googleLogin(req, res, next) {
+  try {
+    const credential = String(req.body?.credential ?? '').trim();
+    const accessToken = String(req.body?.accessToken ?? '').trim();
+    const method = String(req.body?.method ?? 'Trailblazer').trim();
+
+    if (!credential && !accessToken) {
+      return res.status(400).json({
+        success: false,
+        message: 'Google authentication token is required.',
+      });
+    }
+
+    let googleProfile = null;
+    if (credential) {
+      const verifyRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
+      );
+      if (!verifyRes.ok) {
+        return res.status(401).json({
+          success: false,
+          message: 'Invalid or expired Google credential.',
+        });
+      }
+      const payload = await verifyRes.json();
+      const expectedClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+      if (expectedClientId && payload.aud !== expectedClientId) {
+        return res.status(401).json({
+          success: false,
+          message: 'Google token audience mismatch.',
+        });
+      }
+      googleProfile = {
+        sub: payload.sub,
+        email: payload.email,
+        firstName: payload.given_name || '',
+        lastName: payload.family_name || '',
+        avatar: payload.picture || '',
+      };
+    } else {
+      const infoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!infoRes.ok) {
+        return res.status(401).json({
+          success: false,
+          message: 'Unable to verify Google access token.',
+        });
+      }
+      const payload = await infoRes.json();
+      googleProfile = {
+        sub: payload.sub,
+        email: payload.email,
+        firstName: payload.given_name || '',
+        lastName: payload.family_name || '',
+        avatar: payload.picture || '',
+      };
+    }
+
+    if (!googleProfile?.email || !isValidEmail(googleProfile.email)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Google account did not provide a valid email address.',
+      });
+    }
+
+    const normalizedEmail = googleProfile.email.trim().toLowerCase();
+    let user = await User.findOne({ email: normalizedEmail });
+
+    if (!user) {
+      user = await User.create({
+        email: normalizedEmail,
+        username: normalizedEmail,
+        firstName: googleProfile.firstName,
+        lastName: googleProfile.lastName,
+        avatar: googleProfile.avatar,
+        googleId: googleProfile.sub,
+        authMethod: method,
+        provider: 'Google',
+        isEmailVerified: true,
+        lastLoginAt: new Date(),
+      });
+    } else {
+      if (googleProfile.firstName && !user.firstName) user.firstName = googleProfile.firstName;
+      if (googleProfile.lastName && !user.lastName) user.lastName = googleProfile.lastName;
+      if (googleProfile.avatar) user.avatar = googleProfile.avatar;
+      if (googleProfile.sub) user.googleId = googleProfile.sub;
+      user.authMethod = method;
+      user.provider = 'Google';
+      user.isEmailVerified = true;
+      user.lastLoginAt = new Date();
+      await user.save();
+    }
+
+    const token = signToken(user);
+    return res.status(200).json({
+      success: true,
+      message: 'Signed in with Google.',
+      data: {
+        token,
+        user: user.toPublicJSON(),
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 export async function ssoLogin(req, res, next) {
   try {
     const {

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { homeHero } from '../../data/homeHero.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 function Hero() {
+  const { t } = useTranslation();
   const isPrimaryInternal = homeHero.primaryHref.startsWith('/');
   const isSecondaryInternal = homeHero.secondaryHref.startsWith('/');
   const primaryClasses =
@@ -20,13 +22,13 @@ function Hero() {
           className="font-display m-0 mb-8 text-[clamp(40px,5.5vw,56px)] leading-[1.08] font-normal tracking-[-0.025em] text-white md:text-[5rem] md:leading-[5.5rem]"
           style={{ color: '#ffffff' }}
         >
-          {homeHero.title}
+          {t.hero.title}
           <br />
-          <strong className="font-normal text-[#04E1CB]">{homeHero.highlight}</strong>
+          <strong className="font-normal text-[#04E1CB]">{t.hero.highlight}</strong>
         </h1>
 
         <p className="font-display mb-8 max-w-[760px] text-lg leading-[1.5] font-normal tracking-[-0.01em] text-balance text-white sm:text-pretty md:text-xl">
-          {homeHero.body}
+          {t.hero.body}
         </p>
 
         <div className="flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
@@ -37,7 +39,7 @@ function Hero() {
               className={primaryClasses}
               style={{ color: '#023248' }}
             >
-              {homeHero.primaryLabel}
+              {t.hero.primary}
             </Link>
           ) : (
             <a
@@ -48,7 +50,7 @@ function Hero() {
               className={primaryClasses}
               style={{ color: '#023248' }}
             >
-              {homeHero.primaryLabel}
+              {t.hero.primary}
             </a>
           )}
 
@@ -59,8 +61,17 @@ function Hero() {
               className={secondaryClasses}
               style={{ color: '#ffffff' }}
             >
-              {homeHero.secondaryLabel}
+              {t.hero.secondary}
             </Link>
+          ) : homeHero.secondaryHref.startsWith('#') ? (
+            <a
+              href={homeHero.secondaryHref}
+              aria-label={homeHero.secondaryAriaLabel}
+              className={secondaryClasses}
+              style={{ color: '#ffffff' }}
+            >
+              {t.hero.secondary}
+            </a>
           ) : (
             <a
               href={homeHero.secondaryHref}
@@ -70,7 +81,7 @@ function Hero() {
               className={secondaryClasses}
               style={{ color: '#ffffff' }}
             >
-              {homeHero.secondaryLabel}
+              {t.hero.secondary}
             </a>
           )}
         </div>

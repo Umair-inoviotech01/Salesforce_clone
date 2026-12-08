@@ -10,13 +10,13 @@ export const marketingHero = {
   body: 'Customers now discover and decide in AI answers, often before they reach your site. Marketing Cloud gives every marketer agents that act: shaping what AI says about your brand, running campaigns that improve themselves, and turning buying signals into revenue.',
   primary: {
     label: 'Watch demo',
-    href: 'https://www.salesforce.com/marketing/demos/personalization-mc-next/',
-    external: true,
+    href: '/products/marketing',
+    external: false,
   },
   secondary: {
     label: 'Take a tour',
-    href: 'https://www.salesforce.com/marketing/demos/10-click-demo-agentforce-marketing/',
-    external: true,
+    href: '/products/marketing',
+    external: false,
   },
   image: {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/05/marquee-background-1600x500-1.webp',
@@ -88,8 +88,8 @@ export const marketingAgent = {
   primary: { label: 'Learn more', href: '/products/marketing/cloud-next' },
   secondary: {
     label: 'See a demo',
-    href: 'https://www.salesforce.com/marketing/demos/personalization-mc-next/',
-    external: true,
+    href: '/products/marketing',
+    external: false,
   },
 };
 
@@ -106,8 +106,8 @@ export const marketingPiper = {
   primary: { label: 'Learn more', href: '/products/agentforce' },
   secondary: {
     label: 'See her in action',
-    href: 'https://www.salesforce.com/marketing/demos/10-click-demo-agentforce-marketing/',
-    external: true,
+    href: '/products/marketing',
+    external: false,
   },
 };
 
@@ -216,8 +216,8 @@ export const marketingNews = [
         eyebrow: 'Demo',
         title: 'Meet Campaign Agent',
         body: 'While you focus on strategy, Campaign Agent creates assets, prioritizes sends, and optimizes budgets from your team’s direction.',
-        href: 'https://www.salesforce.com/marketing/demos/personalization-mc-next/',
-        external: true,
+        href: '/products/marketing',
+        external: false,
         cta: 'See how it works',
       },
       {
@@ -310,8 +310,8 @@ export const marketingCommunity = {
 export const marketingTrailhead = {
   title: 'Discover more about Marketing Cloud with free learning on Trailhead.',
   cta: 'Start learning',
-  href: 'https://trailhead.salesforce.com/',
-  external: true,
+  href: '/learning/trailhead',
+  external: false,
 };
 
 export const marketingNextSteps = [

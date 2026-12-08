@@ -79,7 +79,7 @@ export const customerVideoTabs = {
       authorName: 'Kevin Quigley',
       authorRole: 'Senior Manager, CT Technology & Solutions, Wiley',
       ctaLabel: 'See the Wiley story',
-      ctaHref: 'https://www.salesforce.com/in/customer-stories/wiley/',
+      ctaHref: '/customer-stories/wiley',
       video: {
         uuid: 'DW8w9ZPQWqNP1CnpJ5tDLn',
         title: 'Wiley Agentforce customer story',
@@ -95,7 +95,7 @@ export const customerVideoTabs = {
       authorName: 'George Pokorny',
       authorRole: 'Senior Vice President of Global Customer Success, OpenTable',
       ctaLabel: 'See the OpenTable story',
-      ctaHref: 'https://www.salesforce.com/in/customer-stories/opentable/',
+      ctaHref: '/customer-stories/opentable',
       video: {
         uuid: 'qsadcEetBdRfHk2hbsLCu4',
         title: 'OpenTable Service Cloud and Agentforce customer story',
@@ -111,7 +111,7 @@ export const customerVideoTabs = {
       authorName: 'Mark Metrick',
       authorRole: 'CEO, Saks Global',
       ctaLabel: 'See the Saks story',
-      ctaHref: 'https://www.salesforce.com/in/customer-stories/saks/',
+      ctaHref: '/customer-stories/saks',
       video: {
         uuid: 'nwHMabmxihL7GMTY7h6dsn',
         title: 'Saks Agentforce customer story',
@@ -125,7 +125,7 @@ export const customerVideoTabs = {
       quote: 'FedEx grows delivering revenue with unified B2B data in one view.',
       body: 'Data 360 brings web, delivery and account data together for more effective sales follow-up.',
       ctaLabel: 'See the FedEx story',
-      ctaHref: 'https://www.salesforce.com/in/customer-stories/fedex/',
+      ctaHref: '/customer-stories/fedex',
       video: {
         uuid: 'aDeSiy4p5JYrsMSDXPZbq5',
         title: 'FedEx Data 360 customer story',

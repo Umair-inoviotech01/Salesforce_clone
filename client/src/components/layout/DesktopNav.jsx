@@ -1,4 +1,8 @@
+import { useTranslation } from '../../lib/i18n.js';
+
 function DesktopNav({ items, openMenuId, onOpen }) {
+  const { t } = useTranslation();
+
   return (
     <nav className="hidden lg:block" aria-label="Primary">
       <ul className="m-0 flex list-none items-center gap-0.5 p-0 xl:gap-1">
@@ -17,7 +21,7 @@ function DesktopNav({ items, openMenuId, onOpen }) {
                 onClick={() => onOpen(item.id)}
                 onMouseEnter={() => onOpen(item.id)}
               >
-                {item.label}
+                {t.nav[item.id] || item.label}
               </button>
             </li>
           );

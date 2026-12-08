@@ -4,10 +4,6 @@
  * Educational clone — trademarks belong to their respective owners.
  */
 
-export const logoSection = {
-  heading: 'Customers of every size, business, and industry succeed with Salesforce',
-};
-
 const logoCdn = 'https://wp.sfdcdigital.com/en-in/wp-content/uploads/sites/21/2026/11';
 
 export const customerLogos = [

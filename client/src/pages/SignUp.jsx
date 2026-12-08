@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
 
@@ -87,7 +88,22 @@ export default function SignUp() {
             Create your account and verify your email with a single-use code.
           </p>
 
-          <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit}>
+          <div className="mt-6">
+            <GoogleSignInButton
+              label="Sign up with Google"
+              method="Trailblazer"
+              redirectTo="/account"
+              onError={(msg) => setApiError(msg)}
+            />
+          </div>
+
+          <div className="my-5 flex items-center gap-3 text-xs text-[#706e6b]">
+            <span className="h-px flex-1 bg-[#e5e5e5]" />
+            <span>Or</span>
+            <span className="h-px flex-1 bg-[#e5e5e5]" />
+          </div>
+
+          <form className="space-y-4" noValidate onSubmit={handleSubmit}>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="su-firstName" className="block text-sm font-medium text-[#181818]">

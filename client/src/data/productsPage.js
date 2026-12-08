@@ -44,7 +44,7 @@ export const productsSubnav = {
     },
   ],
   ctaLabel: 'Take guided tour',
-  ctaHref: 'https://www.salesforce.com/in/products/demos/interactive-portfolio/?d=pb',
+  ctaHref: '/products',
 };
 
 export const productsHero = {
@@ -52,7 +52,7 @@ export const productsHero = {
   titleAccent: '25+ years of customer success',
   body: 'Every agent you deploy on Salesforce runs on your data, your workflows, and your customer history — not standalone AI. Bring together humans, agents, apps, and data on one platform, so agents don’t sit on top of your business. They work alongside your people.',
   tourLabel: 'Take guided tour',
-  tourHref: 'https://www.salesforce.com/in/products/demos/interactive-portfolio/?d=pb',
+  tourHref: '/products',
   jumpLabel: 'Jump to products',
   jumpHref: '#products-list',
   desktopBg: `${wpCdn}/2026/04/Group-2147232153-3.png?resize=1536,481`,
@@ -73,22 +73,22 @@ export const audienceSection = {
       logos: [
         {
           name: 'Engine',
-          href: 'https://www.salesforce.com/in/customer-stories/engine/',
+          href: '/customer-stories/engine',
           src: `${wpCdn}/2026/02/hp__earnings-engine-logo.webp`,
         },
         {
           name: 'Good360',
-          href: 'https://www.salesforce.com/in/customer-stories/good360/',
+          href: '/customer-stories/good360',
           src: `${wpCdn}/2025/09/good360-logo-eyebrow.png`,
         },
         {
           name: 'Precina',
-          href: 'https://www.salesforce.com/in/customer-stories/precina/',
+          href: '/customer-stories/precina',
           src: `${wpCdn}/2024/12/Precina@3x.png`,
         },
         {
           name: 'reMarkable',
-          href: 'https://www.salesforce.com/in/customer-stories/remarkable/',
+          href: '/customer-stories/remarkable',
           src: `${wpCdn}/2025/08/Logo-320x180-reMarkable.png`,
         },
       ],
@@ -102,22 +102,22 @@ export const audienceSection = {
       logos: [
         {
           name: 'PepsiCo',
-          href: 'https://www.salesforce.com/in/customer-stories/pepsico/',
+          href: '/customer-stories/pepsico',
           src: `${wpCdn}/2025/09/PepsiCo-eyebrow.svg`,
         },
         {
           name: 'Pandora',
-          href: 'https://www.salesforce.com/in/customer-stories/pandora/',
+          href: '/customer-stories/pandora',
           src: `${wpCdn}/2026/04/Pandora-logo.png`,
         },
         {
           name: 'Williams Sonoma',
-          href: 'https://www.salesforce.com/in/news/press-releases/2025/10/14/williams-sonoma-inc-agentforce-customer-support/',
+          href: '/company/newsroom',
           src: `${wpCdn}/2026/04/ckohp__logo-williamssonoma.png`,
         },
         {
           name: 'MrBeast',
-          href: 'https://www.salesforce.com/in/customer-stories/mrbeast/',
+          href: '/customer-stories/mrbeast',
           src: `${wpCdn}/2026/04/ckohp__logo-mrbeast.png`,
         },
       ],
@@ -143,8 +143,8 @@ export const systemPillars = [
     primary: { label: 'Dive into Slack', href: '/products/slack' },
     secondary: {
       label: 'Watch demo',
-      href: 'https://www.salesforce.com/in/form/demo/slack/?d=pb',
-      external: true,
+      href: '/form/demo/slack',
+      external: false,
     },
   },
   {
@@ -158,8 +158,8 @@ export const systemPillars = [
     primary: { label: 'Build with Agentforce', href: '/products/agentforce' },
     secondary: {
       label: 'Watch demo',
-      href: 'https://www.salesforce.com/in/agentforce/demos/overview/?d=pb',
-      external: true,
+      href: '/products/agentforce',
+      external: false,
     },
   },
   {
@@ -173,8 +173,8 @@ export const systemPillars = [
     primary: { label: 'Discover Customer 360', href: '/crm' },
     secondary: {
       label: 'Take guided tour',
-      href: 'https://www.salesforce.com/in/products/demos/interactive-portfolio/?d=pb',
-      external: true,
+      href: '/products',
+      external: false,
     },
   },
   {
@@ -191,8 +191,8 @@ export const systemPillars = [
     primary: { label: 'Explore Data 360', href: '/products/data' },
     secondary: {
       label: 'Watch demo',
-      href: 'https://www.salesforce.com/in/form/data/data-cloud-explainer/?d=pb',
-      external: true,
+      href: '/form/data/data-cloud-explainer',
+      external: false,
     },
   },
 ];
@@ -201,7 +201,7 @@ export const catalogSection = {
   headingLead: 'All Salesforce products. ',
   headingAccent: 'One deeply unified platform.',
   ctaLabel: 'Watch product demos',
-  ctaHref: 'https://www.salesforce.com/in/products/demos/',
+  ctaHref: '/products',
   products: [
     {
       name: 'Agentforce',
@@ -507,8 +507,8 @@ export const productsFaq = [
         'If you haven’t already, be sure to watch ',
         {
           text: 'our latest demos',
-          href: 'https://www.salesforce.com/in/products/demos/',
-          external: true,
+          href: '/products',
+          external: false,
         },
         ' of Salesforce in action. Continue learning about all the incredible solutions that help companies become an Agentic Enterprise by exploring ',
         { text: 'the product pages', href: '#products-list', anchor: true },

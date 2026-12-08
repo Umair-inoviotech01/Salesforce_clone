@@ -107,15 +107,25 @@ function FeaturedResourceCard({ card }) {
         <p className="mt-3 flex-1 font-sans text-base leading-6 text-[#181818]">
           {card.description}
         </p>
-        <a
-          href={card.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex w-fit font-sans text-base leading-6 font-bold text-[#022ac0] underline decoration-1 underline-offset-4 transition-colors hover:text-[#066afe]"
-          style={{ color: '#022ac0' }}
-        >
-          {card.ctaLabel}
-        </a>
+        {card.href?.startsWith('/') ? (
+          <Link
+            to={card.href}
+            className="mt-5 inline-flex w-fit font-sans text-base leading-6 font-bold text-[#022ac0] underline decoration-1 underline-offset-4 transition-colors hover:text-[#066afe]"
+            style={{ color: '#022ac0' }}
+          >
+            {card.ctaLabel}
+          </Link>
+        ) : (
+          <a
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex w-fit font-sans text-base leading-6 font-bold text-[#022ac0] underline decoration-1 underline-offset-4 transition-colors hover:text-[#066afe]"
+            style={{ color: '#022ac0' }}
+          >
+            {card.ctaLabel}
+          </a>
+        )}
       </div>
     </article>
   );
@@ -148,15 +158,13 @@ function DirectoryCard({ story }) {
         <p className="mt-2.5 flex-1 font-sans text-sm leading-6 text-[#181818]">
           {story.description}
         </p>
-        <a
-          href={story.href}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to={story.href?.startsWith('/') ? story.href : `/customer-stories/${story.id}`}
           className="mt-4 inline-flex w-fit font-sans text-sm font-bold text-[#022ac0] underline decoration-1 underline-offset-4 transition-colors hover:text-[#066afe]"
           style={{ color: '#022ac0' }}
         >
           Read story
-        </a>
+        </Link>
       </div>
     </article>
   );
@@ -628,7 +636,15 @@ export default function CustomerStories() {
                 <p className="mt-3 flex-1 font-sans text-base leading-6 text-[#181818]">
                   {card.description}
                 </p>
-                {card.external ? (
+                {card.href?.startsWith('/') ? (
+                  <Link
+                    to={card.href}
+                    className="mt-6 inline-flex w-fit font-sans text-base leading-6 font-bold text-[#022ac0] underline decoration-1 underline-offset-4 hover:text-[#066afe]"
+                    style={{ color: '#022ac0' }}
+                  >
+                    {card.ctaLabel}
+                  </Link>
+                ) : (
                   <a
                     href={card.href}
                     target="_blank"
@@ -638,14 +654,6 @@ export default function CustomerStories() {
                   >
                     {card.ctaLabel}
                   </a>
-                ) : (
-                  <Link
-                    to={card.href}
-                    className="mt-6 inline-flex w-fit font-sans text-base leading-6 font-bold text-[#022ac0] underline decoration-1 underline-offset-4 hover:text-[#066afe]"
-                    style={{ color: '#022ac0' }}
-                  >
-                    {card.ctaLabel}
-                  </Link>
                 )}
               </article>
             ))}

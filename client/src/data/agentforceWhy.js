@@ -68,8 +68,8 @@ export const whyLibrary = {
   title: 'Get started with code samples from our agent library.',
   body: 'Use a collection of easy-to-digest code examples demonstrating Agentforce Script best practices. Each recipe shows you how to code a specific agent while adhering to best practices.',
   cta: 'Find out more',
-  href: 'https://developer.salesforce.com/sample-apps/agent-script-recipes',
-  external: true,
+  href: '/learning/developer-docs',
+  external: false,
 };
 
 export const whyNextSteps = [
@@ -78,8 +78,8 @@ export const whyNextSteps = [
     title: 'Build agents fast.',
     body: 'Take a closer look at how agent building works in our library.',
     cta: 'Watch Demo',
-    href: 'https://www.salesforce.com/agentforce/demos/overview/',
-    external: true,
+    href: '/products/agentforce',
+    external: false,
     icon: whyMedia.play,
   },
   {

@@ -10,7 +10,7 @@ export const crmHero = {
   primaryHref: '#crm-products',
   secondaryLabel: 'Watch Salesforce demo',
   secondaryHref:
-    'https://www.salesforce.com/products/demos/interactive-portfolio/',
+    '/products',
 };
 
 export const crmBenefits = [
@@ -109,7 +109,7 @@ export const crmStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/02/hp__earnings-engine-logo.webp',
     imageAlt: 'Engine logo',
-    href: 'https://www.salesforce.com/customer-stories/engine/',
+    href: '/customer-stories/engine',
   },
   {
     id: 'good360',
@@ -117,7 +117,7 @@ export const crmStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/09/good360-logo-eyebrow.png',
     imageAlt: 'Good360 logo',
-    href: 'https://www.salesforce.com/customer-stories/good360/',
+    href: '/customer-stories/good360',
   },
   {
     id: 'remarkable',
@@ -125,6 +125,6 @@ export const crmStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/08/Logo-320x180-reMarkable.png',
     imageAlt: 'reMarkable logo',
-    href: 'https://www.salesforce.com/customer-stories/remarkable/',
+    href: '/customer-stories/remarkable',
   },
 ];

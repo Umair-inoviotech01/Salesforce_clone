@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { languageMenu, loginMenu } from '../../data/headerMenus.js';
 import { headerUtility, primaryNav } from '../../data/navigation.js';
-import { clearSession, useLocale, useSession } from '../../lib/session.js';
+import { clearSession, saveSession, useSession } from '../../lib/session.js';
 import { api } from '../../lib/api.js';
+import { useTranslation } from '../../lib/i18n.js';
 import Button from '../ui/Button.jsx';
 import DesktopNav from './DesktopNav.jsx';
 import Logo from './Logo.jsx';
@@ -25,7 +26,34 @@ function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef(null);
   const session = useSession();
-  const [locale, setLocale] = useLocale();
+  const { t, locale, setLocale } = useTranslation();
+
+  const hasSession = Boolean(session);
+  const sessionToken = session?.token || '';
+
+  useEffect(() => {
+    if (!hasSession) return undefined;
+    if (!sessionToken) {
+      clearSession();
+      return undefined;
+    }
+    let active = true;
+    api
+      .get('/api/auth/me')
+      .then((res) => {
+        if (active && res?.data?.user) {
+          saveSession({ ...res.data.user, token: sessionToken }, true);
+        }
+      })
+      .catch((err) => {
+        if (active && err?.status === 401) {
+          clearSession();
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [hasSession, sessionToken]);
 
   const openItem = primaryNav.find((item) => item.id === openMenuId) ?? null;
 
@@ -119,7 +147,7 @@ function Header() {
             className="nav-link hidden no-underline xl:inline"
             onClick={closeMenus}
           >
-            {headerUtility.contact.label}
+            {t.nav.contactUs}
           </Link>
           <div
             className="relative hidden lg:block"
@@ -192,16 +220,27 @@ function Header() {
               aria-haspopup="true"
               onClick={() => openUtility('login')}
             >
-              <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
-                <path
-                  d="M5 19.25a7 7 0 0 1 14 0"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="1.6"
+              {session?.avatar ? (
+                <img
+                  src={session.avatar}
+                  alt=""
+                  className="h-6 w-6 rounded-full object-cover"
+                  referrerPolicy="no-referrer"
                 />
-              </svg>
-              <span className="hidden max-w-36 truncate md:inline">{session?.email || headerUtility.login.label}</span>
+              ) : (
+                <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.6" />
+                  <path
+                    d="M5 19.25a7 7 0 0 1 14 0"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeWidth="1.6"
+                  />
+                </svg>
+              )}
+              <span className="hidden max-w-36 truncate md:inline">
+                {session?.firstName || session?.email || t.nav.login}
+              </span>
               <Chevron />
             </button>
             {utilityMenu === 'login' ? (
@@ -217,7 +256,7 @@ function Header() {
                       className="mt-3 block w-full rounded-full bg-[#066afe] px-3 py-2 text-center text-sm font-semibold text-white no-underline hover:bg-[#0155cc]"
                       style={{ color: '#ffffff' }}
                     >
-                      My Account
+                      {t.nav.myAccount}
                     </Link>
                     <button
                       type="button"
@@ -229,7 +268,7 @@ function Header() {
                         setUtilityMenu(null);
                       }}
                     >
-                      Sign out
+                      {t.nav.signOut}
                     </button>
                   </div>
                 ) : (
@@ -260,7 +299,7 @@ function Header() {
             className="!rounded-full !px-4 !py-2 text-sm"
             onClick={closeMenus}
           >
-            {headerUtility.cta.label}
+            {t.nav.getStarted}
           </Button>
         </div>
       </div>

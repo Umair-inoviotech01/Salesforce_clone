@@ -10,7 +10,7 @@ const usAsset = (path) =>
 export const resourcesAnnouncement = {
   text: 'G2 names Salesforce the best CRM for small business.',
   ctaLabel: 'Read the report',
-  ctaHref: 'https://www.salesforce.com/in/form/sales/g2-crm-leader-grid-report/?d=pb',
+  ctaHref: '/form/sales/g2-crm-leader-grid-report',
 };
 
 export const resourcesHero = {

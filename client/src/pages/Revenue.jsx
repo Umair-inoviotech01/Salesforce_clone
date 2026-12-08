@@ -302,7 +302,7 @@ export default function Revenue() {
             ))}
           </div>
           <a
-            href="https://www.salesforce.com/blog/sales/"
+            href="/learning/blogs"
             className="mt-6 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
             target="_blank"
             rel="noreferrer"

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { demoSection, demoSparks, demoTabs } from '../../data/homeDemo.js';
 
 function DemoExperience() {
@@ -223,15 +224,13 @@ function DemoExperience() {
                     </svg>
                   )}
                 </button>
-                <a
-                  href={demoSection.watchAllHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={demoSection.watchAllHref}
                   className="font-display hidden h-12 items-center justify-center rounded-full border border-white/15 bg-[#066AFE] px-5 py-3 text-base whitespace-nowrap tracking-[-0.4px] text-white no-underline backdrop-blur-[8px] transition-colors duration-200 hover:bg-[#022AC0] hover:text-white md:inline-flex"
                   style={{ color: '#ffffff' }}
                 >
                   {demoSection.watchAllLabel}
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -333,15 +332,13 @@ function DemoExperience() {
                       {active.headline}
                     </h3>
 
-                    <a
-                      href={active.fullDemoHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to={active.fullDemoHref}
                       className="glassframe-details-slide-y font-display mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-4 text-base tracking-[-0.4px] text-[#023248] no-underline transition-colors duration-200 hover:bg-[#ECEFF3] hover:text-[#023248]"
                       style={{ color: '#023248', animationDelay: '130ms' }}
                     >
                       Watch full demo
-                    </a>
+                    </Link>
                   </div>
                 ) : null}
               </div>
@@ -359,29 +356,25 @@ function DemoExperience() {
                 <p className="font-display mt-3 text-xl leading-snug text-white">
                   {active.headline}
                 </p>
-                <a
-                  href={active.fullDemoHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to={active.fullDemoHref}
                   className="font-display mt-4 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm text-[#023248] no-underline hover:bg-[#ECEFF3]"
                   style={{ color: '#023248' }}
                 >
                   Watch full demo
-                </a>
+                </Link>
               </div>
             </div>
           </div>
 
           <div className="mt-5 flex justify-center md:hidden">
-            <a
-              href={demoSection.watchAllHref}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={demoSection.watchAllHref}
               className="font-display inline-flex items-center justify-center rounded-full border border-white/15 bg-white/20 px-6 py-3.5 text-base tracking-[-0.4px] text-white no-underline backdrop-blur-[8px] transition-colors hover:bg-white/30"
               style={{ color: '#ffffff' }}
             >
               {demoSection.watchAllLabel}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

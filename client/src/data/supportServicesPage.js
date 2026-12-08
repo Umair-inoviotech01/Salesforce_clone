@@ -40,7 +40,7 @@ export const supportSubnav = {
 export const supportAnnouncement = {
   text: 'Launch an AI agent in weeks, not months. See how Salesforce did it on 9 December.',
   ctaLabel: 'Register now',
-  ctaHref: 'https://www.salesforce.com/events/webinars/ai-agents-and-humans-solve-complex-cases/',
+  ctaHref: '/events',
 };
 
 export const supportHero = {
@@ -62,13 +62,13 @@ export const supportLogoWall = {
       name: 'Equinox',
       src: usAsset('2026/10/Equinox_logo.png?resize=1536,291'),
       alt: 'Equinox logo',
-      href: 'https://www.salesforce.com/in/customer-stories/equinox/building-agents/',
+      href: '/customer-stories/building-agents',
     },
     {
       name: 'Fisher & Paykel',
       src: usAsset('2026/10/Fisherpaykel-logo.png?resize=768,68'),
       alt: 'Fisher & Paykel logo',
-      href: 'https://www.salesforce.com/in/customer-stories/fisher-and-paykel/',
+      href: '/customer-stories/fisher-and-paykel',
     },
     {
       name: 'Formula 1 & Salesforce',
@@ -76,25 +76,25 @@ export const supportLogoWall = {
         '2026/10/PNG-RGB-72-DPI-F1_Salesforce_GlobalPartner_Lockup1_Hzn_Positive_Micro_RGB-1.png',
       ),
       alt: 'Formula 1 and Salesforce logos',
-      href: 'https://www.salesforce.com/in/customer-stories/formula-one/agentic-fan-marketing/',
+      href: '/customer-stories/agentic-fan-marketing',
     },
     {
       name: 'Live Nation',
       src: usAsset('2026/10/LYV_BIG.png?resize=1536,340'),
       alt: 'Live Nation logo',
-      href: 'https://www.salesforce.com/in/customer-stories/live-nation/',
+      href: '/customer-stories/live-nation',
     },
     {
       name: 'Xero',
       src: usAsset('2026/10/Xero-Wordmark-Blue.png?resize=768,218'),
       alt: 'Xero logo',
-      href: 'https://www.salesforce.com/au/customer-stories/xero/',
+      href: '/customer-stories/xero',
     },
     {
       name: 'Vivint',
       src: usAsset('2026/10/Vivint.png?resize=1536,366'),
       alt: 'Vivint logo',
-      href: 'https://www.salesforce.com/in/customer-stories/vivint/',
+      href: '/customer-stories/vivint',
     },
   ],
 };
@@ -210,7 +210,7 @@ export const supportPromoBlades = [
       'See why Agentforce on Help was ranked the #1 Agentic help solution by Futurum Research.',
     ctaLabel: 'Read the report',
     ctaHref:
-      'https://www.salesforce.com/in/agentforce/resources/futurum-agentic-help-solution/?d=pb',
+      '/products/agentforce',
     external: true,
     footnote:
       '*Source: Agentic Support Services: Benchmarking Enterprise Software Customer Help, a commissioned study by Futurum on behalf of Salesforce, August 2025',
@@ -247,7 +247,7 @@ export const equinoxTestimonial = {
   authorName: 'Eswar Veluri',
   authorTitle: 'EVP and Chief Technology Officer, Equinox',
   ctaLabel: 'Read the story',
-  ctaHref: 'https://www.salesforce.com/in/customer-stories/equinox/building-agents/',
+  ctaHref: '/customer-stories/building-agents',
 };
 
 export const trailheadModulesSection = {
@@ -260,7 +260,7 @@ export const trailheadModulesSection = {
       title: 'Salesforce Success Plans',
       description: 'Get more value from Salesforce with Success Plans.',
       ctaLabel: 'Start learning',
-      href: 'https://trailhead.salesforce.com/content/learn/modules/premier-success-plans',
+      href: '/learning/trailhead',
       badge:
         'https://res.cloudinary.com/hy4kyit2a/f_auto/fl_lossy/q_70/learn/modules/premier-success-plans/5f81e2ec1959a2413f52ab474945ca95_badge.png',
     },
@@ -271,7 +271,7 @@ export const trailheadModulesSection = {
       description:
         'Learn how AI agents use LLMs and context to assist customers and human agents.',
       ctaLabel: 'Start learning',
-      href: 'https://trailhead.salesforce.com/content/learn/modules/agentforce-agents-quick-look',
+      href: '/learning/trailhead',
       badge:
         'https://res.cloudinary.com/hy4kyit2a/f_auto/fl_lossy/q_70/learn/modules/agentforce-agents-quick-look/4cf356491cf8efec76413b315449019f_badge.png',
     },
@@ -287,8 +287,8 @@ export const supportTrendsSection = {
       tag: 'Webinar',
       title: 'Behind the Build: Deploying Agentforce on Help.Salesforce',
       ctaLabel: 'Watch the webinar',
-      href: 'https://www.salesforce.com/events/webinars/behind-build-deploying-agentforce-helpsalesforce/?d=pb',
-      external: true,
+      href: '/events',
+      external: false,
       image: usAsset(
         '2025/04/Resource-Card-Behind-the-Build_-Deploying-Agentforce-on-Help.Salesforce-1.png?resize=1024,576',
       ),
@@ -299,8 +299,8 @@ export const supportTrendsSection = {
       tag: 'Blog',
       title: '8 Questions to Build Your First Agentforce Use Case',
       ctaLabel: 'Read the blog',
-      href: 'https://www.salesforce.com/in/blog/agentforce-use-case/',
-      external: true,
+      href: '/learning/blogs',
+      external: false,
       image: usAsset(
         '2025/04/Resource-Card_-Build-Your-First-AgF-Use-Case.png?resize=1024,576',
       ),
@@ -321,8 +321,8 @@ export const supportTrendsSection = {
       tag: 'Webinar',
       title: 'AI and the Future of Work: What’s Changing and How to Prepare',
       ctaLabel: 'Watch the webinar',
-      href: 'https://www.salesforce.com/events/webinars/ai-future-work-whats-changing-how/?d=pb',
-      external: true,
+      href: '/events',
+      external: false,
       image: usAsset(
         '2026/02/08_resource-card_AI-Future-of-Work-webinar.webp?resize=1024,576',
       ),

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { languageMenu, loginMenu } from '../../data/headerMenus.js';
 import Button from '../ui/Button.jsx';
 import { headerUtility } from '../../data/navigation.js';
-import { clearSession, useLocale, useSession } from '../../lib/session.js';
+import { clearSession, useSession } from '../../lib/session.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 function MobileLink({ item, onNavigate }) {
   if (item.external) {
@@ -32,6 +33,7 @@ function MobileLink({ item, onNavigate }) {
 }
 
 function MobileGroup({ item, onNavigate }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const panelId = `mobile-panel-${item.id}`;
 
@@ -64,7 +66,7 @@ function MobileGroup({ item, onNavigate }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        {item.label}
+        {t.nav[item.id] || item.label}
         <span aria-hidden="true" className="text-sf-text-secondary">
           {open ? '−' : '+'}
         </span>
@@ -96,12 +98,12 @@ function MobileGroup({ item, onNavigate }) {
 function MobileUtility({ onClose }) {
   const [openId, setOpenId] = useState(null);
   const session = useSession();
-  const [locale, setLocale] = useLocale();
+  const { t, locale, setLocale } = useTranslation();
 
   return (
     <div className="mt-4 space-y-2 pb-6">
       <Link to={headerUtility.contact.href} className="text-sf-navy block py-2 no-underline" onClick={onClose}>
-        {headerUtility.contact.label}
+        {t.nav.contactUs}
       </Link>
       <button
         type="button"
@@ -109,7 +111,7 @@ function MobileUtility({ onClose }) {
         aria-expanded={openId === 'locale'}
         onClick={() => setOpenId((current) => (current === 'locale' ? null : 'locale'))}
       >
-        {headerUtility.region.label}
+        {t.nav.chooseLanguage}
         <span aria-hidden="true">{openId === 'locale' ? '▾' : '▸'}</span>
       </button>
       {openId === 'locale' ? (
@@ -142,23 +144,33 @@ function MobileUtility({ onClose }) {
         aria-expanded={openId === 'login'}
         onClick={() => setOpenId((current) => (current === 'login' ? null : 'login'))}
       >
-        {session?.email || headerUtility.login.label}
+        {session?.firstName || session?.email || t.nav.login}
         <span aria-hidden="true">{openId === 'login' ? '▾' : '▸'}</span>
       </button>
       {openId === 'login' ? (
         <div className="pl-2">
           {session ? (
-            <button
-              type="button"
-              className="block py-2 text-sm"
-              style={{ color: '#032d60' }}
-              onClick={() => {
-                clearSession();
-                onClose();
-              }}
-            >
-              Sign out
-            </button>
+            <>
+              <Link
+                to="/account"
+                className="block py-2 text-sm font-semibold no-underline"
+                style={{ color: '#032d60' }}
+                onClick={onClose}
+              >
+                {t.nav.myAccount}
+              </Link>
+              <button
+                type="button"
+                className="block py-2 text-sm"
+                style={{ color: '#032d60' }}
+                onClick={() => {
+                  clearSession();
+                  onClose();
+                }}
+              >
+                {t.nav.signOut}
+              </button>
+            </>
           ) : (
             loginMenu.map((item) => (
               <Link key={item.href} to={item.href} className="block py-2 text-sm no-underline" style={{ color: '#032d60' }} onClick={onClose}>
@@ -169,7 +181,7 @@ function MobileUtility({ onClose }) {
         </div>
       ) : null}
       <Button as={Link} to={headerUtility.cta.href} variant="secondary" size="sm" className="mt-2 w-full" onClick={onClose}>
-        {headerUtility.cta.label}
+        {t.nav.getStarted}
       </Button>
     </div>
   );

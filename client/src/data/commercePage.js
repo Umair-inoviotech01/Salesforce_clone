@@ -10,13 +10,13 @@ export const commerceHero = {
   body: 'Give shoppers and buyers the same seamless experience they get with AI agents and social channels, right on your own site, from discovery to conversion. Launch fast, drive revenue, and run the business with agents across shopping, merchandising, order management, and point of sale.',
   primary: {
     label: 'Watch demo',
-    href: 'https://www.salesforce.com/commerce/demos/commerce-cloud-overview-demo/',
-    external: true,
+    href: '/products/commerce',
+    external: false,
   },
   secondary: {
     label: "See what's new",
-    href: 'https://www.salesforce.com/commerce/innovations/',
-    external: true,
+    href: '/products/commerce',
+    external: false,
   },
   image: {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/09/background-commerce-ai-1600x500-1.webp',
@@ -174,8 +174,8 @@ export const commerceQuote = {
 export const commerceTrailhead = {
   title: 'Learn new ecommerce skills with free, guided learning on Trailhead',
   cta: 'Start learning',
-  href: 'https://trailhead.salesforce.com/',
-  external: true,
+  href: '/learning/trailhead',
+  external: false,
 };
 
 export const commerceResources = [

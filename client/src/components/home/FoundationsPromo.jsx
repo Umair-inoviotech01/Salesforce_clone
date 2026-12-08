@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { foundationsPromo } from '../../data/homeFoundations.js';
 
 function FoundationsPromo() {
@@ -16,14 +17,12 @@ function FoundationsPromo() {
             <p className="mt-5 max-w-md text-sm leading-6 text-[#3e3e3c] md:text-base md:leading-7">
               {foundationsPromo.body}
             </p>
-            <a
-              href={foundationsPromo.href}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to={foundationsPromo.href}
               className="btn btn-primary mt-8 inline-flex"
             >
               {foundationsPromo.cta}
-            </a>
+            </Link>
           </div>
           <div className="relative min-h-[240px] md:min-h-[320px]">
             <img

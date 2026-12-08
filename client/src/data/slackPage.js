@@ -10,10 +10,10 @@ export const slackHero = {
   eyebrow: 'Slack',
   title: 'The most innovative companies run on Slack and Salesforce',
   body: 'Slack is now included with every new Salesforce org. No setup required.',
-  learnHref: 'https://www.salesforce.com/blog/connect-slack-to-salesforce/',
+  learnHref: '/learning/blogs',
   primary: {
     label: 'Watch demo',
-    href: 'https://www.salesforce.com/slack/demos/overview/',
+    href: '/products/slack',
   },
   secondary: {
     label: 'Get started',
@@ -86,23 +86,23 @@ export const slackUpdates = [
     title: 'One work OS, from headquarters to the floor',
     body: 'Slack Frontline gives deskless teams a secure way to manage tasks and stay connected.',
     image: cdn('2026/10/Hero_1920x1080.jpg'),
-    href: 'https://www.salesforce.com/slack/slack-frontline',
+    href: '/products/slack',
   },
 ];
 
 export const slackClouds = [
-  { id: 'agentforce', title: 'Agentforce', body: 'Put AI agents to work directly in your channels.', icon: cdn('2024/09/icon-agentforce.svg'), href: 'https://www.salesforce.com/slack/agentforce' },
-  { id: 'sales', title: 'Sales Cloud', body: 'Close deals faster with Agentforce and your CRM in Slack.', icon: cdn('2024/06/icon-sales.svg'), href: 'https://www.salesforce.com/slack/solutions/sales' },
-  { id: 'service', title: 'Service Cloud', body: 'Resolve cases without leaving the flow of work.', icon: cdn('2024/06/icon-service.svg'), href: 'https://www.salesforce.com/slack/solutions/service' },
-  { id: 'marketing', title: 'Marketing Cloud', body: 'Run campaigns and see audience trends without switching tabs.', icon: cdn('2024/06/icon-marketing.svg'), href: 'https://www.salesforce.com/slack/solutions/marketing' },
-  { id: 'tableau', title: 'Tableau Next', body: 'See data, discuss it, and act on it from the same place.', icon: cdn('2024/06/icon-tableau.svg'), href: 'https://www.salesforce.com/slack/solutions/tableau' },
+  { id: 'agentforce', title: 'Agentforce', body: 'Put AI agents to work directly in your channels.', icon: cdn('2024/09/icon-agentforce.svg'), href: '/products/slack' },
+  { id: 'sales', title: 'Sales Cloud', body: 'Close deals faster with Agentforce and your CRM in Slack.', icon: cdn('2024/06/icon-sales.svg'), href: '/products/slack' },
+  { id: 'service', title: 'Service Cloud', body: 'Resolve cases without leaving the flow of work.', icon: cdn('2024/06/icon-service.svg'), href: '/products/slack' },
+  { id: 'marketing', title: 'Marketing Cloud', body: 'Run campaigns and see audience trends without switching tabs.', icon: cdn('2024/06/icon-marketing.svg'), href: '/products/slack' },
+  { id: 'tableau', title: 'Tableau Next', body: 'See data, discuss it, and act on it from the same place.', icon: cdn('2024/06/icon-tableau.svg'), href: '/products/slack' },
 ];
 
 export const slackWays = [
-  { id: 'teamwork', title: 'AI-powered Teamwork', body: 'Close deals and move projects forward with people and AI agents together.', image: cdn('2026/09/overview-teamwork.webp'), href: 'https://www.salesforce.com/slack/ai-powered-teamwork/' },
-  { id: 'slackbot', title: 'Slackbot', body: 'Meet your AI teammate that already knows your business.', image: cdn('2026/09/overview-slackbot.webp'), href: 'https://www.salesforce.com/slack/slackbot/' },
-  { id: 'platform', title: 'Platform', body: 'Build, deploy, and securely scale apps and trusted partner tools.', image: cdn('2026/09/overview-platform.webp'), href: 'https://www.salesforce.com/slack/platform/' },
-  { id: 'crm', title: 'CRM in Slack', body: 'Everything your growing team needs is here, right out of the box.', image: cdn('2026/09/overiew-crm.webp'), href: 'https://www.salesforce.com/slack/crm/' },
+  { id: 'teamwork', title: 'AI-powered Teamwork', body: 'Close deals and move projects forward with people and AI agents together.', image: cdn('2026/09/overview-teamwork.webp'), href: '/products/slack' },
+  { id: 'slackbot', title: 'Slackbot', body: 'Meet your AI teammate that already knows your business.', image: cdn('2026/09/overview-slackbot.webp'), href: '/products/slack' },
+  { id: 'platform', title: 'Platform', body: 'Build, deploy, and securely scale apps and trusted partner tools.', image: cdn('2026/09/overview-platform.webp'), href: '/products/slack' },
+  { id: 'crm', title: 'CRM in Slack', body: 'Everything your growing team needs is here, right out of the box.', image: cdn('2026/09/overiew-crm.webp'), href: '/products/slack' },
 ];
 
 export const slackStats = [
@@ -117,7 +117,7 @@ export const slackTeams = {
   highlight: '76% of Slack customers do too!',
   body: 'Teams is a solid tool for meetings, calls, and calendars. Slack brings people, data, apps, and agents together in one place, so everything works better for you.',
   label: 'Compare Slack and Microsoft Teams',
-  href: 'https://www.salesforce.com/slack/slack-and-teams/',
+  href: '/products/slack',
   image: cdn('2026/09/promo-slack-teams.webp'),
 };
 
@@ -129,8 +129,8 @@ export const slackResources = [
 
 export const slackNext = [
   { id: 'free', title: 'Get started with Slack for free.', body: 'Fast setup, zero commitment.', label: 'Get Slack', href: 'https://www.slack.com/get-started' },
-  { id: 'salesforce', title: 'Already using Salesforce?', body: 'Connect a free Slack workspace to your Salesforce instance.', label: 'Learn how', href: 'https://help.salesforce.com/s/articleView?id=slack.slack_salesforce_setup.htm&type=5' },
-  { id: 'sales', title: 'Talk to a sales rep', body: 'Schedule a custom demo and get answers to your questions.', label: 'Get in touch', href: 'https://www.salesforce.com/form/contact/slack/' },
+  { id: 'salesforce', title: 'Already using Salesforce?', body: 'Connect a free Slack workspace to your Salesforce instance.', label: 'Learn how', href: '/support' },
+  { id: 'sales', title: 'Talk to a sales rep', body: 'Schedule a custom demo and get answers to your questions.', label: 'Get in touch', href: '/contact' },
 ];
 
 export const slackFaq = [

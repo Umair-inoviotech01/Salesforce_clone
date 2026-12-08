@@ -234,7 +234,7 @@ export default function FieldService() {
             Unleash human expertise and create capacity in every corner of your operations.
           </p>
           <a
-            href="https://www.salesforce.com/form/service-cloud/agentforce-for-field-service-demo/"
+            href="/form/service-cloud/agentforce-for-field-service-demo"
             className="mt-3 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
             target="_blank"
             rel="noreferrer"
@@ -416,7 +416,7 @@ export default function FieldService() {
           ))}
         </div>
         <a
-          href="https://www.salesforce.com/blog/service/"
+          href="/learning/blogs"
           className="mt-6 inline-flex text-sm font-semibold text-sf-blue-bright hover:underline"
           target="_blank"
           rel="noreferrer"

@@ -6,7 +6,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/communications_category_marquee_with_stat_2160x1215_v2.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/communications/demos/salesforce-for-communications/?pr=" },
+    primary: { label: "Watch demo", href: "/industries/communications" },
     blocks: [
       { title: "AT&T aims to take the hassle out of in-store phone upgrades with Agentforce", body: "Salesforce is the #1 Agentic CRM for telecom — trusted by the world's leading communications providers to unite humans and AI agents across sales, service, and operations. From concept to cash to care, Salesforce helps telecoms grow revenue, cut costs, and resolve issues faster with autonomous AI built on trusted data.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/tm-forum-catalysts-card.png" },
       { title: "See how communications companies power connections with Salesforce", body: "Salesforce is the #1 Agentic CRM for telecom — trusted by the world's leading communications providers to unite humans and AI agents across sales, service, and operations. From concept to cash to care, Salesforce helps telecoms grow revenue, cut costs, and resolve issues faster with autonomous AI built on trusted data.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/02/gartner-mq-cpq-form.png" },
@@ -20,7 +20,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/engineering_construction_real_estate_category_marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Contact us", href: "https://www.salesforce.com/industries/contact/contact-us/?d=pb&pr=" },
+    primary: { label: "Contact us", href: "/contact" },
     blocks: [
       { title: "See how engineering, construction, and real estate leaders win in the agentic era", body: "Unify project and asset data, put AI agents to work, and act on real-time insights with the #1 Agentic CRM for construction and real estate. Win the right bids, abstract leases in minutes, and speed up field service.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/07/Erie-Home-1.png" },
       { title: "Salesforce helps engineering, construction, and real estate firms accelerate growth", body: "Companies see a positive return on their Salesforce investment.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/10/salesforce-platform-fan-graphic-product-portfolio-build-1.png" },
@@ -34,7 +34,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/consumer-goods-category-marquee-2160x1215-with-stat-v2.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "HVkJzFrLtCqAQh5qriKWaP",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/consumer-goods/demos/agentforce-for-consumer-goods/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/consumer-goods" },
     blocks: [
       { title: "PepsiCo builds an Agentic Enterprise with the Salesforce Platform.", body: "A deeply unified solution for apps, data, and AI make distribution and support seamless.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/12/compressed-production-resource-card-PepsiCo-Agentforce-720x405-1.png" },
       { title: "POI recognises Consumer Goods Cloud as an award winning solution 6 years in a row", body: "Salesforce is the #1 agentic CRM that delivers profitable growth from warehouse to checkout. Bring together integrated planning and execution, enriched data, and industry-specific AI on one open platform.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/CG-PDF-370x350-1.png" },
@@ -48,7 +48,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/Education-Category-Marquee_2160x1215_with-stat_v3.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "12R7ygZXpstK2dWVETAr46",
-    primary: { label: "Get research report", href: "https://www.salesforce.com/education/resources/connected-education-report-fourth-edition/?d=pb&pr=" },
+    primary: { label: "Get research report", href: "/industries/education" },
     blocks: [
       { title: "Students thrive. Staff lead. Institutions succeed with Salesforce.", body: "Salesforce is the #1 Agentic CRM for education — uniting trusted data, humans, and AI agents so you can elevate the student and staff experience at scale. Exceed enrollment goals, boost student success, grow fundraising, and maximize outcomes for every education journey.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/02/UNLV-320x180-1.png" },
       { title: "Unity Environmental University transforms student experiences and streamlines enrollment", body: "Salesforce is the #1 Agentic CRM for education — uniting trusted data, humans, and AI agents so you can elevate the student and staff experience at scale. Exceed enrollment goals, boost student success, grow fundraising, and maximize outcomes for every education journey.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/04/oakland-unified-school-district.png" },
@@ -62,7 +62,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/energy_utilities_category_marquee_2160x1215_with_stat_v3.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/energy-utilities/demos/energy-utilities-agentforce/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/energy" },
     blocks: [
       { title: "Energy and utility companies choose the #1 Agentic CRM to lead the energy transition", body: "Bring your customer and asset data together, put AI agents to work across service, field, and sales, and act on real-time insight — with the #1 agentic CRM for energy & utilities", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/03/sunnova-360x180-1.png" },
       { title: "And the proof is in the numbers", body: "Deploy agents and apps faster and easier with pre-built agent skills and industry-specific tools.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/Vector.png" },
@@ -76,7 +76,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/financial_services_category_marquee_2160x1215_with_stat_v2.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "w6JzQtme7Gq4hfgPj4s74C",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/financial-services/demos/salesforce-for-financial-services/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/financial-services" },
     blocks: [
       { title: "Put AI to work in financial services at World Tour NYC. See live demos, learn from experts.", body: "Trust in banking, wealth, and insurance means getting every detail right, every time. Our financial services software pairs humans with agentic AI so your team can focus on revenue growth, service, and compliance.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/fy27_fins_web_rc_g2.webp" },
       { title: "Customers voted us #1 2026 financial services product on G2", body: "Trust in banking, wealth, and insurance means getting every detail right, every time. Our financial services software pairs humans with agentic AI so your team can focus on revenue growth, service, and compliance.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/fy27_fins_web_rc_idc.webp" },
@@ -90,7 +90,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/healthcare_category_marquee_with_stat_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Try for free", href: "https://www.salesforce.com/healthcare/free-trial/health-cloud/?d=pb&pr=" },
+    primary: { label: "Try for free", href: "/get-started" },
     blocks: [
       { title: "Put AI to work in healthcare at World Tour NYC. See live demos, learn from experts.", body: "Orchestrate trusted health experiences and eliminate friction with AI agents embedded into your teams and workflows. Free care teams to focus on what matters while running operations on a compliant, extensible platform and the world’s #1 Agentic CRM.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/fy27-q2-hls-2026-gartner-magic-quadrant-1758x989-form-2.png" },
       { title: "Global analysts recognize Salesforce as a leader", body: "Orchestrate trusted health experiences and eliminate friction with AI agents embedded into your teams and workflows. Free care teams to focus on what matters while running operations on a compliant, extensible platform and the world’s #1 Agentic CRM.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/06/IDC.jpg" },
@@ -104,7 +104,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/life_sciences_category_marquee_with_stat_2160x1215_v2.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/life-sciences/demos/form-life-sciences-demo-playlist/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/healthcare" },
     blocks: [
       { title: "Put AI to work in life sciences at World Tour NYC. See live demos, learn from experts.", body: "The #1 agentic CRM and trusted operating system for life sciences, orchestrating every patient, provider, and partner journey from discovery to delivery.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/Pfizer_2021.png" },
       { title: "Leading life sciences organizations rely on Salesforce", body: "The #1 agentic CRM and trusted operating system for life sciences, orchestrating every patient, provider, and partner journey from discovery to delivery.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/09/Abbvie-1.png" },
@@ -118,7 +118,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/manufacturing_category_marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/manufacturing/demos/agentforce-manufacturing-cloud-demo/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/manufacturing" },
     blocks: [
       { title: "See how manufacturing companies build stronger with Salesforce", body: "Salesforce is the #1 Agentic CRM for manufacturing. Build a smarter value chain and harness trusted data and autonomous AI agents to seamlessly connect sales, service, and channel partners.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/endresshauser-eyebrow.webp" },
       { title: "Companies drive remarkable results with Salesforce for Manufacturing, built on the world's #1 Agentic CRM", body: "Salesforce helps manufacturers reduce time-to-close services cases.*", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/06/Manufacturing-Modernize-Commercial-Operations-Marquee.png" },
@@ -132,7 +132,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/media-category-marquee-2160x1215-with-stat-v2.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/media/demos/agentforce-360-for-media/?d=pb" },
+    primary: { label: "Watch demo", href: "/industries/media" },
     blocks: [
       { title: "Put AI to work in media at World Tour NYC. See live demos, learn from experts.", body: "The #1 agentic CRM for media and entertainment, trusted by leading global brands to grow subscriber relationships, maximize audience engagement, and accelerate advertising sales.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/media_cat_page_resource_card_spark_matrix.webp" },
       { title: "Live Nation’s Agentic Enterprise delivers unforgettable fan experiences from planning to showtime", body: "Discover how Live Nation uses Agentforce for tour planning, venue support, and festivals to help teams work faster and serve fans better.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/04/homepage__video-eyebrow-livgolf-white-bg.png" },
@@ -146,7 +146,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/nonprofit_category_marquee_2160x1215_with_stat_v2_alt.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/nonprofit/demos/overview/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/nonprofit" },
     blocks: [
       { title: "Put AI to work in nonprofit at World Tour NYC. See live demos, learn from experts.", body: "The #1 Agentic CRM for nonprofits unites teams, data, and AI agents to support operations at scale. Connect fundraising to outcomes and prove the value of every donation.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/07/Non-profit-Category.png" },
       { title: "Fund your mission. Deliver your programs. Measure your impact.", body: "The #1 Agentic CRM for nonprofits unites teams, data, and AI agents to support operations at scale. Connect fundraising to outcomes and prove the value of every donation.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/07/production-resource-card-Make-a-Wish-720x405-1.png" },
@@ -160,7 +160,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/professional_services_category_marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Contact us", href: "https://www.salesforce.com/company/contact-us/?d=pb&pr=" },
+    primary: { label: "Contact us", href: "/contact" },
     blocks: [
       { title: "See how legal, consulting, and staffing firms win in the agentic era", body: "Unify client and talent data, put AI agents to work, and act on real-time insights with the #1 Agentic CRM for professional services. Draft proposals faster and free billable hours from admin.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/Indeed.png" },
       { title: "Salesforce helps legal, consulting, and staffing firms accelerate growth", body: "Companies see a positive return on their Salesforce investment.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/07/pwc-1.png" },
@@ -174,7 +174,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/11/missionforce-marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demos", href: "https://www.salesforce.com/government/demos/overview/?d=pb" },
+    primary: { label: "Watch demos", href: "/industries/public-sector" },
     blocks: [
       { title: "Salesforce Launches Missionforce Foundry: A Sovereign Platform for Governments to Build and Control Their Own AI", body: "Missionforce is the agentic government platform from Salesforce, empowering federal, state, and local, agencies worldwide with the agility to respond, adapt, and continuously deliver mission objectives at scale.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/04/marquee-MCE.png" },
       { title: "Discover why 50 of 50 states use Missionforce", body: "Missionforce is the agentic government platform from Salesforce, empowering federal, state, and local, agencies worldwide with the agility to respond, adapt, and continuously deliver mission objectives at scale.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/04/marquee-Modernize-Case-Management.png" },
@@ -188,7 +188,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/retail_category_marquee_2160x1215_with_stat.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/retail/demos/salesforce-retail/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/industries/retail" },
     blocks: [
       { title: "Williams-Sonoma grows to 21M subscribers with Data 360 across 9 retail brands", body: "Salesforce is named a Leader in the IDC MarketScape for Customer Data Platforms two years running across both B2C and B2B evaluations", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/gartner25-blogheader-1500x855-1.png" },
       { title: "IDC Names Salesforce an AI-enabled CDP Leader", body: "Salesforce is named a Leader in the IDC MarketScape for Customer Data Platforms two years running across both B2C and B2B evaluations", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/07/B2B.png" },
@@ -202,7 +202,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/tech_category_marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Watch demo", href: "https://www.salesforce.com/high-tech/demos/tech-overview-demo/?d=pb&pr=" },
+    primary: { label: "Watch demo", href: "/products" },
     blocks: [
       { title: "Leaders in technology power their success with Salesforce", body: "Deploy trusted AI agents across every team — product, sales, and customer success — built on open architecture that integrates with any system your developers already use, with built-in governance at every layer.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/07/Increase-conversions-with-product-led-growth.png" },
       { title: "Technology companies grow faster with Salesforce", body: "Power profitable growth with Salesforce.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/06/Diversify-revenue-on-any-channel.png" },
@@ -216,7 +216,7 @@ export const industryTopics = {
     image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/travel_transport_hospitality_category_marquee_2160x1215.webp",
     background: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/08/industries_category_marquee_background_desktop.webp',
     video: "",
-    primary: { label: "Contact us", href: "https://www.salesforce.com/company/contact-us/?d=pb&pr=" },
+    primary: { label: "Contact us", href: "/contact" },
     blocks: [
       { title: "See how travel, transportation, and hospitality leaders win in the agentic era", body: "Unify traveler and shipment data, put AI agents to work, and act on real-time insights with the #1 Agentic CRM for travel, transportation, and hospitality. Rebook trips, personalize loyalty, and cut wait times.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/07/THT-Category.png" },
       { title: "Salesforce helps travel, transportation, and hospitality companies accelerate growth", body: "Companies see a positive return on their Salesforce investment.", image: "https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/10/Heathrow-eyebrow.webp" },

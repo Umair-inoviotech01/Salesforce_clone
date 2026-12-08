@@ -291,7 +291,7 @@ export default function Agentforce() {
                 Discover Salesforce&apos;s position in the IDC MarketScape: Worldwide Agentic AI Platforms 2025 Vendor Assessment.
               </p>
               <a
-                href="https://www.salesforce.com/news/stories/idc-marketscape-agentic-ai/"
+                href="/company/newsroom"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-5 inline-flex rounded-full border border-white/50 px-4 py-2 text-sm font-semibold no-underline"

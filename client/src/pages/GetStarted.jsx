@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
-import { saveSession } from '../lib/session.js';
 
 const LOGO_SRC =
   'https://c.salesforce.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg';
 const CLOUD_SRC =
   'https://c.salesforce.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/cloud.svg';
-const GOOGLE_ICON =
-  'https://a.sfdcstatic.com/digital/@sfdc-www-emu/idx-assets/v1-stable/icons/google.svg';
 
 function SalesforceOrgSkeleton() {
   return (
@@ -93,33 +91,6 @@ export default function GetStarted() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  async function continueWith(email, provider) {
-    setSubmitting(true);
-    setError('');
-    try {
-      const authRes = await api.post('/api/auth/sso', {
-        email,
-        method: 'Starter Free Trial',
-        provider,
-      });
-      await api
-        .post('/api/leads', {
-          source: 'starter-trial',
-          email,
-          productInterest: 'Starter Suite',
-        })
-        .catch(() => {});
-
-      const { token, user } = authRes.data;
-      saveSession({ ...user, token, method: 'Starter Free Trial', provider }, true);
-      navigate('/');
-    } catch (err) {
-      setError(err?.message || 'Unable to start your trial right now.');
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
   async function handleNext(event) {
     event.preventDefault();
     const email = String(new FormData(event.currentTarget).get('email') ?? '').trim();
@@ -180,15 +151,14 @@ export default function GetStarted() {
             No credit card required, no software to install. Just takes a few minutes.
           </p>
 
-          <button
-            type="button"
-            disabled={submitting}
-            className="mt-6 flex h-11 w-full items-center justify-center gap-2.5 rounded border border-[#c9c9c9] bg-white text-[15px] font-medium text-[#181818] transition-colors hover:border-[#0176d3]/50 hover:bg-[#eaf5fe] disabled:cursor-not-allowed disabled:opacity-65"
-            onClick={() => continueWith('trailblazer@example.com', 'Google')}
-          >
-            <img src={GOOGLE_ICON} alt="" className="h-[18px] w-[18px]" />
-            <span>Continue with Google</span>
-          </button>
+          <div className="mt-6">
+            <GoogleSignInButton
+              label="Continue with Google"
+              method="Starter Free Trial"
+              redirectTo="/account"
+              onError={(msg) => setError(msg)}
+            />
+          </div>
 
           <div className="my-5 flex items-center gap-3 text-xs text-[#706e6b]">
             <span className="h-px flex-1 bg-[#e5e5e5]" />

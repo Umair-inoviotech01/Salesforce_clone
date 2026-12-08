@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout.jsx';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
 import Home from './pages/Home.jsx';
@@ -22,6 +22,7 @@ import Tableau from './pages/Tableau.jsx';
 import Slack from './pages/Slack.jsx';
 import Platform from './pages/Platform.jsx';
 import Pricing from './pages/Pricing.jsx';
+import PricingDetail from './pages/PricingDetail.jsx';
 import Contact from './pages/Contact.jsx';
 import CustomerStories from './pages/CustomerStories.jsx';
 import CustomerTopic from './pages/CustomerTopic.jsx';
@@ -39,7 +40,6 @@ import LearningTopic from './pages/LearningTopic.jsx';
 import SmallBusiness from './pages/SmallBusiness.jsx';
 import CRM from './pages/CRM.jsx';
 import NetZero from './pages/NetZero.jsx';
-import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import Login from './pages/Login.jsx';
 import MarketingCloudLogin from './pages/MarketingCloudLogin.jsx';
 import TrailblazerLogin from './pages/TrailblazerLogin.jsx';
@@ -54,6 +54,7 @@ import NotFound from './pages/NotFound.jsx';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (hash) {
@@ -65,6 +66,22 @@ function ScrollToTop() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  useEffect(() => {
+    function handleInternalAnchorClick(event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target?.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download')) return;
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || !rawHref.startsWith('/') || rawHref.startsWith('//')) return;
+      event.preventDefault();
+      navigate(rawHref);
+    }
+
+    document.addEventListener('click', handleInternalAnchorClick);
+    return () => document.removeEventListener('click', handleInternalAnchorClick);
+  }, [navigate]);
 
   return null;
 }
@@ -115,6 +132,7 @@ function App() {
           <Route path="products/platform" element={<Platform />} />
           <Route path="products/platform/:topic" element={<ProductTopic family="platform" />} />
           <Route path="pricing" element={<Pricing />} />
+          <Route path="pricing/plans/:slug" element={<PricingDetail />} />
           <Route path="pricing/:topic" element={<ProductTopic family="pricing-tools" />} />
           <Route path="contact" element={<Contact />} />
           <Route path="customer-stories" element={<CustomerStories />} />
@@ -145,7 +163,6 @@ function App() {
           <Route path="company/:topic" element={<CompanyTopic />} />
           <Route path="account" element={<AccountDashboard />} />
           <Route path="form/*" element={<CampaignForm />} />
-          <Route path="preview/*" element={<PlaceholderPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

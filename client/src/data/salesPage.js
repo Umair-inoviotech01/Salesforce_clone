@@ -11,13 +11,13 @@ export const salesHero = {
   proof: 'The result? 30% more revenue. 25 hours back each week to sell.',
   primary: {
     label: 'Watch demos',
-    href: 'https://www.salesforce.com/sales/demos/overview/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   secondary: {
     label: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/sales-ee/',
-    external: true,
+    href: '/form/signup/sales-ee',
+    external: false,
   },
   image: {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/10/sales-overview-6up-data.jpg?w=1024',
@@ -102,8 +102,8 @@ export const salesProof = [
     title: 'A Leader in CRM sales platforms',
     body: 'Salesforce is named a Leader in the Gartner Magic Quadrant for CRM Sales Platforms. The public page points readers to the 2026 report.',
     cta: 'Get the report',
-    href: 'https://www.salesforce.com/sales/resources/gartner-mq-crm-sales-platforms-2026/',
-    external: true,
+    href: '/products/sales',
+    external: false,
   },
   {
     id: 'volkswagen',
@@ -182,11 +182,11 @@ export const salesCommunity = {
   title: 'Join the Salesblazer Community',
   body: 'Looking to meet and learn from fellow sales professionals? The Salesblazer Community is the place for that.',
   cta: 'Sign up on Slack',
-  href: 'https://www.salesforce.com/joinsalesblazer',
-  external: true,
+  href: '/products',
+  external: false,
   trailTitle: 'Become a Salesblazer with free, guided learning on Trailhead',
   trailCta: 'Start learning',
-  trailHref: 'https://trailhead.salesforce.com/',
+  trailHref: '/learning/trailhead',
 };
 
 export const salesInsights = [
@@ -226,8 +226,8 @@ export const salesNextSteps = [
     title: 'Start your trial.',
     body: 'Try Sales Cloud free for 30 days. No credit card and no installation.',
     cta: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/sales-ee/',
-    external: true,
+    href: '/form/signup/sales-ee',
+    external: false,
   },
   {
     id: 'expert',

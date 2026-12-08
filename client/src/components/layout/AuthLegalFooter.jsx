@@ -4,21 +4,13 @@ const CPRA_ICON =
   'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/icon-cpra.svg';
 
 const legalLinks = [
-  { label: 'Legal', href: '/company/legal', internal: true },
-  { label: 'Terms of Service', href: '/company/terms', internal: true },
-  { label: 'Privacy Information', href: '/company/privacy', internal: true },
-  {
-    label: 'Responsible Disclosure',
-    href: 'https://www.salesforce.com/company/disclosure/',
-    internal: false,
-  },
-  { label: 'Trust', href: 'https://trust.salesforce.com/en/', internal: false },
-  { label: 'Contact', href: '/contact', internal: true },
-  {
-    label: 'Cookie Preferences',
-    href: 'https://www.salesforce.com/company/legal/privacy/',
-    internal: false,
-  },
+  { label: 'Legal', href: '/company/legal' },
+  { label: 'Terms of Service', href: '/company/terms' },
+  { label: 'Privacy Information', href: '/company/privacy' },
+  { label: 'Responsible Disclosure', href: '/company/legal' },
+  { label: 'Trust', href: '/company/trust' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Cookie Preferences', href: '/company/privacy' },
 ];
 
 export default function AuthLegalFooter({ theme = 'light', includeAddress = true }) {
@@ -61,39 +53,21 @@ export default function AuthLegalFooter({ theme = 'light', includeAddress = true
 
         <div className="min-w-0 flex-1 space-y-2.5 text-xs leading-5">
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            {legalLinks.map((item) =>
-              item.internal ? (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className={
-                    isDark
-                      ? 'text-[#90d0fe] underline underline-offset-2 hover:text-white'
-                      : 'text-[#014486] underline underline-offset-2 hover:text-[#032d60]'
-                  }
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={
-                    isDark
-                      ? 'text-[#90d0fe] underline underline-offset-2 hover:text-white'
-                      : 'text-[#014486] underline underline-offset-2 hover:text-[#032d60]'
-                  }
-                >
-                  {item.label}
-                </a>
-              ),
-            )}
-            <a
-              href="https://www.salesforce.com/form/other/privacy-request/"
-              target="_blank"
-              rel="noreferrer"
+            {legalLinks.map((item) => (
+              <Link
+                key={item.label}
+                to={item.href}
+                className={
+                  isDark
+                    ? 'text-[#90d0fe] underline underline-offset-2 hover:text-white'
+                    : 'text-[#014486] underline underline-offset-2 hover:text-[#032d60]'
+                }
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              to="/form/other/privacy-request"
               className={
                 isDark
                   ? 'inline-flex items-center gap-1.5 text-[#90d0fe] underline underline-offset-2 hover:text-white'
@@ -102,7 +76,7 @@ export default function AuthLegalFooter({ theme = 'light', includeAddress = true
             >
               <img src={CPRA_ICON} alt="" className="h-3.5 w-auto" />
               <span>Your Privacy Choices</span>
-            </a>
+            </Link>
           </nav>
 
           <p className={isDark ? 'text-white/85' : 'text-[#444444]'}>

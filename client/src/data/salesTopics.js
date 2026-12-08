@@ -5,8 +5,8 @@
 
 const BG =
   'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/01/backgrounds-marquee-background-agentforce-sales.jpg';
-const DEMO = 'https://www.salesforce.com/sales/demos/overview/';
-const TRIAL = 'https://www.salesforce.com/form/signup/sales-ee/';
+const DEMO = '/products/sales';
+const TRIAL = '/form/signup/sales-ee';
 
 const demo = { label: 'Watch demo', href: DEMO, external: true };
 const trial = { label: 'Try for free', href: TRIAL, external: true };
@@ -174,7 +174,7 @@ export const salesTopics = {
     background: BG,
     video: 'E4apjN8Kzcf9PtjEXvAhxp',
     primary: demo,
-    secondary: { label: 'Watch AI demos', href: 'https://www.salesforce.com/sales/demos/overview/', external: true },
+    secondary: { label: 'Watch AI demos', href: '/products/sales', external: true },
     blocks: [
       {
         title: 'One revenue engine. Your revenue context. Any experience.',

@@ -79,11 +79,19 @@ export default function Pricing() {
       .get('/api/pricing')
       .then((res) => {
         if (!active || !res?.data) return;
+        const normalizePlan = (p) => {
+          const slug = p.slug || p.id || p._id;
+          return {
+            ...p,
+            id: slug,
+            pricingHref: p.contactSales ? undefined : `/pricing/plans/${slug}`,
+          };
+        };
         if (Array.isArray(res.data.rolePricing) && res.data.rolePricing.length > 0) {
-          setRolePlans(res.data.rolePricing.map((p) => ({ ...p, id: p.slug || p._id })));
+          setRolePlans(res.data.rolePricing.map(normalizePlan));
         }
         if (Array.isArray(res.data.industryPricing) && res.data.industryPricing.length > 0) {
-          setIndustryPlans(res.data.industryPricing.map((p) => ({ ...p, id: p.slug || p._id })));
+          setIndustryPlans(res.data.industryPricing.map(normalizePlan));
         }
       })
       .catch(() => {});
@@ -142,10 +150,8 @@ export default function Pricing() {
             <p className="mt-3 max-w-3xl text-base leading-7 text-white/85">{pricingHero.editionBody}</p>
           </div>
           <Button
-            as="a"
-            href={pricingHero.editionHref}
-            target="_blank"
-            rel="noreferrer"
+            as={Link}
+            to={pricingHero.editionHref}
             variant="light"
             className="w-full sm:w-auto"
           >

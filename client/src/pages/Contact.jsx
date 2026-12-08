@@ -8,6 +8,7 @@ import {
   contactHeadline,
   contactMoreWays,
   contactOptions,
+  getPhoneCodeForCountry,
   phoneCodes,
 } from '../data/contactPage.js';
 
@@ -77,8 +78,8 @@ function OptionLink({ item }) {
 }
 
 export default function Contact() {
-  const [country, setCountry] = useState('India');
-  const [phoneCode, setPhoneCode] = useState('IN (+91)');
+  const [country, setCountry] = useState('Pakistan');
+  const [phoneCode, setPhoneCode] = useState('PK (+92)');
   const [companySize, setCompanySize] = useState('');
   const [stateProvince, setStateProvince] = useState('');
   const [errors, setErrors] = useState({});
@@ -101,8 +102,7 @@ export default function Contact() {
     setStateProvince('');
     clearError('stateProvince');
     clearError('employees');
-    const matchedCode = phoneCodes.find((entry) => entry.country === nextCountry);
-    if (matchedCode) setPhoneCode(matchedCode.label);
+    setPhoneCode(getPhoneCodeForCountry(nextCountry));
   }
 
   function clearError(name) {
@@ -176,8 +176,8 @@ export default function Contact() {
 
       setSubmitted(true);
       formEl.reset();
-      setCountry('India');
-      setPhoneCode('IN (+91)');
+      setCountry('Pakistan');
+      setPhoneCode('PK (+92)');
       setCompanySize('');
       setStateProvince('');
     } catch (err) {
@@ -406,11 +406,11 @@ export default function Contact() {
                       name="phoneCode"
                       value={phoneCode}
                       onChange={(event) => setPhoneCode(event.target.value)}
-                      className="h-11 w-[6.5rem] shrink-0 rounded border border-[#747474] bg-white px-2 text-sm text-[#181818] outline-none transition-colors hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
+                      className="h-11 w-[8.5rem] shrink-0 rounded border border-[#747474] bg-white px-2 text-xs text-[#181818] outline-none transition-colors hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
                     >
                       {phoneCodes.map((entry) => (
-                        <option key={entry.label} value={entry.label}>
-                          {entry.label}
+                        <option key={`${entry.iso}-${entry.country}`} value={entry.label}>
+                          {entry.fullLabel}
                         </option>
                       ))}
                     </select>

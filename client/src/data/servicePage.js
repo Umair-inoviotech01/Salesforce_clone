@@ -10,13 +10,13 @@ export const serviceHero = {
   body: 'Bring AI agents, human expertise, and trusted data together to deliver resolutions, personalized experiences, and stronger customer relationships across the customer journey.',
   primary: {
     label: 'Watch demos',
-    href: 'https://www.salesforce.com/service/demos/crm-overview/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
   secondary: {
     label: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/freetrial-service-ee/',
-    external: true,
+    href: '/form/signup/freetrial-service-ee',
+    external: false,
   },
   image: {
     src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2025/06/Service-Marquee-2880x900-1.jpg?w=1440',
@@ -75,8 +75,8 @@ export const serviceFin = {
   title: 'The highest-performing Agent for customer service',
   body: 'Fin resolves 76% of customer queries on average, including complex ones that take up a team’s time today. Customers get instant service while the team stays in control of the experience.',
   cta: 'Learn more about Fin',
-  href: 'https://www.salesforce.com/service/fin/',
-  external: true,
+  href: '/products/service',
+  external: false,
 };
 
 export const serviceRoles = [
@@ -210,8 +210,8 @@ export const serviceNews = [
   {
     id: 'fin4',
     title: 'Introducing Fin 4: a step toward a fully agentic customer experience',
-    href: 'https://www.salesforce.com/service/fin/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
   {
     id: 'center',
@@ -231,8 +231,8 @@ export const serviceNews = [
   {
     id: 'tour',
     title: 'Take a tour of the #1 AI CRM for service',
-    href: 'https://www.salesforce.com/service/demos/crm-overview/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
   {
     id: 'field',
@@ -247,8 +247,8 @@ export const serviceNextSteps = [
     title: 'Start your trial.',
     body: 'Try Service Cloud free for 30 days. No credit card and no installation.',
     cta: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/freetrial-service-ee/',
-    external: true,
+    href: '/form/signup/freetrial-service-ee',
+    external: false,
   },
   {
     id: 'expert',

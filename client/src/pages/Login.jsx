@@ -43,16 +43,19 @@ export default function Login() {
     setSubmitting(true);
     setNotice('');
     try {
-      const res = await api.post('/api/auth/sso', {
+      const res = await api.post('/api/auth/request-code', {
         email,
         method: 'Salesforce',
         provider: 'Email',
       });
-      const { token, user } = res.data;
-      saveSession({ ...user, token, method: 'Salesforce' }, rememberEmail);
-      navigate('/');
+      navigate('/verify-email', {
+        state: {
+          email: res.data.email,
+          devCode: res.data.devCode || '',
+        },
+      });
     } catch (err) {
-      setNotice(err?.message || 'Unable to log in right now.');
+      setNotice(err?.message || 'Unable to send verification code right now.');
     } finally {
       setSubmitting(false);
     }
@@ -77,7 +80,7 @@ export default function Login() {
       });
       const { token, user } = res.data;
       saveSession({ ...user, token, method: 'Salesforce' }, rememberUser);
-      navigate('/');
+      navigate('/account');
     } catch (err) {
       setNotice(err?.message || 'Unable to log in right now.');
     } finally {
@@ -225,7 +228,7 @@ export default function Login() {
                 <p className="mt-4 text-[11px] text-[#706e6b]">
                   © 2026 Salesforce, Inc. All rights reserved.{' '}
                   <a
-                    href="https://www.salesforce.com/company/privacy/"
+                    href="/company/privacy"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[#0070d2] underline"
@@ -235,6 +238,10 @@ export default function Login() {
                 </p>
 
                 <p className="mt-2.5 text-xs">
+                  <Link to="/signup" className="text-[#0070d2] hover:underline">
+                    Create account
+                  </Link>
+                  <span className="mx-2 text-[#706e6b]">·</span>
                   <Link to="/login/marketing-cloud" className="text-[#0070d2] hover:underline">
                     Marketing Cloud login
                   </Link>
@@ -469,7 +476,7 @@ export default function Login() {
             <p>
               © 2026 Salesforce, Inc. All rights reserved. |{' '}
               <a
-                href="https://www.salesforce.com/company/privacy/"
+                href="/company/privacy"
                 target="_blank"
                 rel="noreferrer"
                 className="text-[#0070d2] underline"

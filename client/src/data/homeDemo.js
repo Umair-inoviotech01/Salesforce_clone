@@ -6,7 +6,7 @@
 
 export const demoSection = {
   heading: 'See what’s possible when every part of your business works together',
-  watchAllHref: 'https://www.salesforce.com/in/products/demos/',
+  watchAllHref: '/products',
   watchAllLabel: 'Watch all demos',
 };
 
@@ -44,7 +44,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(115, 1, 158, 0.85) 0%, rgba(82, 1, 112, 0.85) 100%)',
     headline: 'People and agents, working as one.',
-    fullDemoHref: 'https://www.salesforce.com/in/slack/demos/overview/?d=pb&pr=',
+    fullDemoHref: '/products/slack',
     icon: `${wpCdn}/2024/06/icon-slack.svg?w=1024`,
     poster: `${wpCdn}/2026/07/agenticphp__slackcrm-poster.jpg?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-slack-tour-v2.webm`,
@@ -58,7 +58,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(5, 103, 97, 0.88) 0%, rgba(2, 52, 52, 0.88) 100%)',
     headline: 'Pipeline that runs itself.',
-    fullDemoHref: 'https://www.salesforce.com/in/sales/demos/overview/?d=pb&pr=',
+    fullDemoHref: '/products/sales',
     icon: `${wpCdn}/2024/06/icon-sales.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__sales-demo-poster.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-sales-demo.webm`,
@@ -72,7 +72,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(145, 22, 68, 0.88) 0%, rgba(82, 12, 39, 0.88) 100%)',
     headline: 'Great service, always-on.',
-    fullDemoHref: 'https://www.salesforce.com/in/service/demos/crm-overview/?d=pb&pr=',
+    fullDemoHref: '/products/service',
     icon: `${wpCdn}/2024/06/icon-service.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__service-demo-poster.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-service-demo.webm`,
@@ -86,7 +86,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(152, 76, 3, 0.88) 0%, rgba(82, 40, 0, 0.88) 100%)',
     headline: 'Marketing that knows your customer.',
-    fullDemoHref: 'https://www.salesforce.com/in/marketing/demos/personalization-mc-next/?d=pb&pr=',
+    fullDemoHref: '/products/marketing',
     icon: `${wpCdn}/2024/06/icon-marketing.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__marketing-demo-poster.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-marketing-demo.webm`,
@@ -100,8 +100,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(28, 108, 44, 0.88) 0%, rgba(14, 59, 24, 0.88) 100%)',
     headline: 'Every storefront, built to sell.',
-    fullDemoHref:
-      'https://www.salesforce.com/in/commerce/demos/commerce-cloud-overview-demo/?d=pb&pr=',
+    fullDemoHref: '/products/commerce',
     icon: `${wpCdn}/2024/06/icon-commerce.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__commercenew-platform.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-commerce-demo.webm`,
@@ -115,8 +114,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(0, 98, 152, 0.88) 0%, rgba(0, 51, 84, 0.88) 100%)',
     headline: 'Small business, big ambition.',
-    fullDemoHref:
-      'https://www.salesforce.com/in/small-business/demos/smb-overview/?exp=variation&pr=',
+    fullDemoHref: '/small-business',
     icon: `${wpCdn}/2024/06/icon-small-business.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__smb-demo-poster.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-smb-demo.webm`,
@@ -130,7 +128,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(4, 62, 168, 0.88) 0%, rgba(0, 30, 91, 0.88) 100%)',
     headline: 'Agents that resolve work end-to-end.',
-    fullDemoHref: 'https://www.salesforce.com/in/agentforce/demos/overview/?d=pb&pr=',
+    fullDemoHref: '/products/agentforce',
     icon: `${wpCdn}/2024/09/icon-agentforce.svg?w=1024`,
     poster: `${wpCdn}/2026/07/agenticphp__agentforce-poster.jpg?w=1024`,
     webm: `${wpCdn}/2026/07/agentic-php-agentforce-smb-tour.webm`,
@@ -144,7 +142,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(8, 95, 138, 0.88) 0%, rgba(3, 50, 74, 0.88) 100%)',
     headline: 'One record, every customer, see it live.',
-    fullDemoHref: 'https://www.salesforce.com/in/small-business/demos/smb-overview/?pr=',
+    fullDemoHref: '/learning/customer-360',
     icon: `${wpCdn}/2024/06/icon-customer360.svg?w=1024`,
     poster: `${wpCdn}/2026/07/agenticphp__customer360-poster.jpg?w=1024`,
     webm: `${wpCdn}/2026/07/agentic-php-customer360-smb-tour.webm`,
@@ -158,7 +156,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(2, 42, 192, 0.88) 0%, rgba(1, 23, 92, 0.88) 100%)',
     headline: 'Every source, unified in real time.',
-    fullDemoHref: 'https://www.salesforce.com/in/data/demos/data-cloud/?d=pb&pr=',
+    fullDemoHref: '/products/data',
     icon: `${wpCdn}/2024/06/icon-data-cloud.svg?w=1024`,
     poster: `${wpCdn}/2026/07/agenticphp__data360-poster.jpg?w=1024`,
     webm: `${wpCdn}/2026/07/agentic-php-data360-smb-tour.webm`,
@@ -172,7 +170,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(156, 47, 16, 0.88) 0%, rgba(84, 27, 9, 0.88) 100%)',
     headline: 'Answers, not just dashboards.',
-    fullDemoHref: 'https://www.salesforce.com/in/analytics/demos/tableau-next-overview/?d=pb&pr=',
+    fullDemoHref: '/products/analytics',
     icon: `${wpCdn}/2024/06/icon-tableau.svg?w=1024`,
     poster: `${wpCdn}/2026/07/agenticphp__tableaunext-poster.jpg?w=1024`,
     webm: `${wpCdn}/2026/07/agentic-php-tableaunext-smb-tour.webm`,
@@ -186,7 +184,7 @@ export const demoTabs = [
     overlayGradient:
       'linear-gradient(155deg, rgba(56, 67, 166, 0.88) 0%, rgba(29, 34, 102, 0.88) 100%)',
     headline: 'One platform. No compromises.',
-    fullDemoHref: 'https://www.salesforce.com/in/platform/demos/headless-360-demo/?pr=',
+    fullDemoHref: '/products/platform',
     icon: `${wpCdn}/2024/06/icon-platform.svg?w=1024`,
     poster: `${wpCdn}/2026/08/agenticphp__headless-platform.webp?w=1024`,
     webm: `${wpCdn}/2026/08/agenticphp-headless-demo.webm`,

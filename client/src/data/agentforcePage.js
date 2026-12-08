@@ -11,8 +11,8 @@ export const agentforceHero = {
   body: 'Agentforce is the AI agent platform that delivers 24/7 autonomous support at enterprise scale. Lose the rigid chatbots and hold times. Extend agents anywhere customers are: On the web, on the phone, or in apps. Let humans do what they do best, and let Agentforce do the rest.',
   primary: {
     label: 'Access all demos',
-    href: 'https://www.salesforce.com/agentforce/demos/overview/',
-    external: true,
+    href: '/products/agentforce',
+    external: false,
   },
   secondary: {
     label: "Check out what's new",
@@ -100,7 +100,7 @@ export const agentforceSubnav = [
       { label: 'Customer stories', href: '/customer-stories' },
       { label: 'Events', href: '/events' },
       { label: 'What is CRM?', href: '/crm' },
-      { label: 'Demos', href: 'https://www.salesforce.com/agentforce/demos/overview/', external: true },
+      { label: 'Demos', href: '/products/agentforce', external: true },
     ],
   },
   {
@@ -116,8 +116,8 @@ export const agentforceSubnav = [
 
 export const agentforceWatchDemos = {
   label: 'Watch demos',
-  href: 'https://www.salesforce.com/agentforce/demos/overview/',
-  external: true,
+  href: '/products/agentforce',
+  external: false,
 };
 
 export const agentforceLogos = ['Indeed', 'Heathrow', 'Equinox', 'Bionic', 'Pearson', 'Siemens'];
@@ -248,8 +248,8 @@ export const agentforceResources = [
     kind: 'Guide',
     title: "The Grown-Up's Guide to Operating an Agentic Enterprise",
     cta: 'Get the guide',
-    href: 'https://www.salesforce.com/agentforce/resources/grown-ups-guide-to-agents/',
-    external: true,
+    href: '/products/agentforce',
+    external: false,
   },
   {
     id: 'practical',
@@ -263,8 +263,8 @@ export const agentforceResources = [
     kind: 'Demo',
     title: 'Demo series: Beyond IVR — see Agentforce Voice in action',
     cta: 'Watch demo',
-    href: 'https://www.salesforce.com/agentforce/demos/overview/',
-    external: true,
+    href: '/products/agentforce',
+    external: false,
   },
   {
     id: 'indeed',
@@ -281,8 +281,8 @@ export const agentforceNextSteps = [
     title: 'Build agents fast.',
     body: 'Take a closer look at how agent building works in the demo library.',
     cta: 'Watch Demo',
-    href: 'https://www.salesforce.com/agentforce/demos/overview/',
-    external: true,
+    href: '/products/agentforce',
+    external: false,
   },
   {
     id: 'guidance',

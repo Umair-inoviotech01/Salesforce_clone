@@ -5,7 +5,7 @@
  */
 
 const cdn = (path) => `https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/${path}`;
-const contact = 'https://www.salesforce.com/data/contact/data-360/';
+const contact = '/products/data';
 
 export const dataHero = {
   eyebrow: 'Data 360',
@@ -18,14 +18,14 @@ export const dataHero = {
   primary: { label: 'Talk to Sales', href: contact },
   secondary: {
     label: 'Learn more',
-    href: 'https://www.salesforce.com/data/demos/data-360-explainer/',
+    href: '/products/data',
   },
 };
 
 export const dataAnnouncement = {
   body: 'Your trusted context, anywhere AI works. See Data 360 Headless in action.',
   label: 'Save your spot.',
-  href: 'https://www.salesforce.com/events/webinars/data360-headless-trusted-context/',
+  href: '/events',
 };
 
 export const dataGap = {
@@ -41,7 +41,7 @@ export const dataGapCards = [
     body: 'Do more than just store your data. Automatically surface patterns and embed predictive insights into your metadata, and generate hyper-personalized segmentation and consistent targeting across all Salesforce apps.',
     image: cdn('2026/09/unified-profile.png'),
     links: [
-      { label: 'Read the guide', href: 'https://www.salesforce.com/data/guide/' },
+      { label: 'Read the guide', href: '/products/data' },
       { label: 'Contact us', href: contact },
     ],
   },
@@ -52,7 +52,7 @@ export const dataGapCards = [
     body: 'Know your customer at every touchpoint. Data 360 unifies customer interactions across sales, service, marketing, and web into one living profile. Teams and AI agents know the customer’s history, preferences, and recent activity.',
     image: cdn('2026/09/cdp.png'),
     links: [
-      { label: 'Learn more about CDP', href: 'https://www.salesforce.com/marketing/data/' },
+      { label: 'Learn more about CDP', href: '/products/marketing' },
       { label: 'Contact an expert', href: contact },
     ],
   },
@@ -63,7 +63,7 @@ export const dataGapCards = [
     body: 'Teach your AI how your business actually works. Data 360 takes structured records and unstructured files — PDFs, call logs, and wikis — and enriches them into structured context so agents execute tasks using your business rules.',
     image: cdn('2026/09/context-engine.png'),
     links: [
-      { label: 'Experience ACE', href: 'https://www.salesforce.com/data/context-engine' },
+      { label: 'Experience ACE', href: '/products/data' },
       { label: 'Get activated now', href: contact },
     ],
   },
@@ -74,7 +74,7 @@ export const dataGapCards = [
     body: 'Extend Data 360 trusted business context to any agent, app, or surface beyond Salesforce. Teams move faster, agents perform better, and data stays trusted anywhere you work.',
     image: cdn('2026/09/headless360.png'),
     links: [
-      { label: 'Learn more about Headless', href: 'https://www.salesforce.com/data/headless/' },
+      { label: 'Learn more about Headless', href: '/products/data' },
       { label: 'Contact an expert', href: contact },
     ],
   },
@@ -85,7 +85,7 @@ export const dataGapCards = [
     body: 'Your autonomous AI teammate is ready from day one. It understands your business, takes action on your behalf, and is built headless-first to work everywhere you do.',
     image: cdn('2026/09/agentforce-coworker_3f2a51.png'),
     links: [
-      { label: 'Learn more about Coworker', href: 'https://www.salesforce.com/agentforce/coworker/' },
+      { label: 'Learn more about Coworker', href: '/products/agentforce' },
       { label: 'Contact an expert', href: contact },
     ],
   },
@@ -96,8 +96,8 @@ export const dataGapCards = [
     body: 'Grow your data capabilities alongside your business. With usage-based pricing, you pay for what you use, so it is simpler to scale as your needs evolve.',
     image: cdn('2026/09/pricing.png'),
     links: [
-      { label: 'View pricing', href: 'https://www.salesforce.com/data/pricing/' },
-      { label: 'Contact us', href: 'https://www.salesforce.com/data/contact/pricing-contact/' },
+      { label: 'View pricing', href: '/pricing/plans/data-360' },
+      { label: 'Contact us', href: '/pricing/plans/data-360' },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const dataGapCards = [
     body: 'Turn operational data into end-to-end process visibility with Apromore, powered by Data 360. Monitor processes to support Agentforce, and keep agents process-aware.',
     image: cdn('2026/10/apromore.png'),
     links: [
-      { label: 'Learn more', href: 'https://www.salesforce.com/data/resources/process-intelligence-for-ai-agents/' },
+      { label: 'Learn more', href: '/products/data' },
       { label: 'Contact us', href: contact },
     ],
   },
@@ -217,35 +217,35 @@ export const dataStories = [
     title: 'FedEx unlocks the power of unified customer data',
     image: cdn('2026/09/fedex.png'),
     label: 'Read the guide',
-    href: 'https://www.salesforce.com/data/guide/',
+    href: '/products/data',
   },
   {
     id: 'heathrow',
     title: 'Heathrow delivers first-class customer journeys powered by AI',
     image: cdn('2026/09/heathrow.png'),
     label: 'See how',
-    href: 'https://www.salesforce.com/customer-stories/heathrow-airport/',
+    href: '/customer-stories/heathrow-airport',
   },
   {
     id: 'pacers',
     title: 'Data 360 unites the Pacers Sports & Entertainment fanbase',
     image: cdn('2026/09/pacers.png'),
     label: 'See the success story',
-    href: 'https://www.salesforce.com/customer-stories/pacers-sports-entertainment/',
+    href: '/customer-stories/pacers-sports-entertainment',
   },
   {
     id: 'uchicago',
     title: 'UChicago scales care and access with Data 360',
     image: cdn('2026/09/uchicago.png'),
     label: 'Read the story',
-    href: 'https://www.salesforce.com/customer-stories/uchicago-medicine/',
+    href: '/customer-stories/uchicago-medicine',
   },
   {
     id: 'mimit',
     title: 'MIMIT Health builds patient-centered connections',
     image: cdn('2026/09/mimint.png'),
     label: 'Read the story',
-    href: 'https://www.salesforce.com/customer-stories/uchicago-medicine/',
+    href: '/customer-stories/uchicago-medicine',
   },
 ];
 
@@ -255,7 +255,7 @@ export const dataAnalyst = [
     title: 'See why Forrester named Data 360 a Leader in CDPs for B2C',
     body: 'Data 360 is a Customer Data Platform Leader in an industry analyst market evaluation.',
     label: 'Read the report',
-    href: 'https://www.salesforce.com/data/resources/forrester-cdp-2026/',
+    href: '/products/data',
     image: cdn('2026/09/forrester-promoblade-flipped.png'),
   },
   {
@@ -263,7 +263,7 @@ export const dataAnalyst = [
     title: 'Gartner® names Salesforce a Leader in Customer Data Platforms for the second year in a row',
     body: 'Learn why Gartner named Salesforce a Leader.',
     label: 'Read the report',
-    href: 'https://www.salesforce.com/data/resources/gartner-magic-quadrant-cdp-2026/',
+    href: '/products/data',
     image: cdn('2026/09/gartner25-web-featimage.png'),
   },
 ];
@@ -272,7 +272,7 @@ export const dataCommunity = {
   title: 'Join the Datablazer community',
   body: 'Join other professionals to learn, connect, and innovate using data and AI across your enterprise. Grow your skills in a supportive community.',
   label: 'Join now',
-  href: 'https://www.salesforce.com/blog/data/',
+  href: '/learning/blogs',
   image: cdn('2026/09/datablazer_720x720.png'),
 };
 
@@ -284,28 +284,28 @@ export const dataZeroCopy = {
       id: 'snowflake',
       title: 'Use Zero-Copy to activate Snowflake data in Data 360.',
       label: 'Learn more',
-      href: 'https://www.salesforce.com/data/partners/snowflake/',
+      href: '/products/data',
       image: cdn('2026/09/snowflake-resource-16-1.png'),
     },
     {
       id: 'databricks',
       title: 'Activate your Databricks data via Zero-Copy Delta Sharing.',
       label: 'Learn more',
-      href: 'https://www.salesforce.com/data/partners/databricks/',
+      href: '/products/data',
       image: cdn('2026/09/databricks-resource-16-1.png'),
     },
     {
       id: 'bigquery',
       title: 'Connect Data 360 to your Google BigQuery warehouse via Zero-Copy.',
       label: 'Learn more',
-      href: 'https://www.salesforce.com/data/partners/google-bigquery/',
+      href: '/products/data',
       image: cdn('2026/09/google-resource-16-1.png'),
     },
     {
       id: 'aws',
       title: 'Activate diverse data from AWS (S3, Redshift) via Zero-Copy in Data 360.',
       label: 'Get the guide',
-      href: 'https://www.salesforce.com/data/partners/aws/',
+      href: '/products/data',
       image: cdn('2026/09/aws-resource-16-1.png'),
     },
   ],
@@ -316,35 +316,35 @@ export const dataResources = [
     id: 'playbook',
     title: 'The New CDP Playbook: Campaigns Don’t Win Anymore. Context Does',
     label: 'Get the playbook',
-    href: 'https://www.salesforce.com/data/resources/cdp-activation/',
+    href: '/products/data',
     image: cdn('2026/03/CDP-Guide-Thumbnail.png'),
   },
   {
     id: 'executives',
     title: 'Insights on the Agentic AI Journey from 7 Executives',
     label: 'Get the report',
-    href: 'https://www.salesforce.com/data/resources/agentic-ai-journey/',
+    href: '/products/data',
     image: cdn('2026/03/Data-Chaos-to-AI-Clarity-thumbnail.png'),
   },
   {
     id: 'unstructured',
     title: 'Agentic AI Depends on Unstructured Data',
     label: 'Unstructured Data Guide',
-    href: 'https://www.salesforce.com/form/data/unstructured-data-guide/',
+    href: '/form/data/unstructured-data-guide',
     image: cdn('2026/03/form-agentic-ai-datacloud.png'),
   },
   {
     id: 'trailhead',
     title: 'Go from Beginner to Advanced with the Data 360 Trailhead Journey',
     label: 'Get started now',
-    href: 'https://trailhead.salesforce.com/content/learn/trailhead-journey/data-360',
+    href: '/learning/trails',
     image: cdn('2026/03/image_8ef2fc.png'),
   },
 ];
 
 export const dataResourcesMore = {
   label: 'See more resources',
-  href: 'https://www.salesforce.com/data/use-cases/',
+  href: '/products/data',
 };
 
 export const dataNextSteps = [
@@ -353,14 +353,14 @@ export const dataNextSteps = [
     title: 'Talk to an expert.',
     body: 'Tell us a bit more so the right person can reach out faster.',
     label: 'Request a call',
-    href: 'https://www.salesforce.com/data/free-trial/contact-data-360/',
+    href: '/get-started',
   },
   {
     id: 'start',
     title: 'Get started.',
     body: 'Activate Data 360 for your team today.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/data/next-steps/',
+    href: '/products/data',
   },
 ];
 

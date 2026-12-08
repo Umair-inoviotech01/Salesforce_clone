@@ -1,18 +1,5 @@
+import { Link } from 'react-router-dom';
 import { newsletterPromo } from '../../data/homeNewsletter.js';
-
-function ExternalIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5">
-      <path
-        d="M4 4h8v8M12 4 4 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function NewsletterPromo() {
   return (
@@ -34,15 +21,12 @@ function NewsletterPromo() {
             >
               {newsletterPromo.heading}
             </h2>
-            <a
-              href={newsletterPromo.href}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to={newsletterPromo.href}
               className="btn btn-primary mt-8 inline-flex items-center gap-2"
             >
               {newsletterPromo.cta}
-              <ExternalIcon />
-            </a>
+            </Link>
           </div>
         </article>
       </div>

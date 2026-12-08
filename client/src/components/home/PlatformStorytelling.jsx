@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { platformIntro, platformLayers } from '../../data/homePlatform.js';
+import { platformLayers } from '../../data/homePlatform.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 const CARD_GRADIENTS = [
   'linear-gradient(270deg, #066afe 0%, #001e5b 100%)',
@@ -23,6 +24,7 @@ function cardScale(index, count, progress) {
 }
 
 function PlatformStorytelling() {
+  const { t } = useTranslation();
   const baseId = useId();
   const sectionRef = useRef(null);
   const cardRefs = useRef([]);
@@ -96,13 +98,13 @@ function PlatformStorytelling() {
           className="font-display text-center text-3xl leading-tight font-normal tracking-[-0.025em] sm:text-7xl"
           style={{ color: '#032D60' }}
         >
-          {platformIntro.headingLead}{' '}
+          {t.home.platformLead}{' '}
           <strong className="block font-normal sm:inline" style={{ color: '#022AC0' }}>
-            {platformIntro.headingAccent}
+            {t.home.platformAccent}
           </strong>
         </h2>
         <p className="font-sans mx-auto max-w-3xl pt-4 text-center text-lg leading-7 text-[#032D60] sm:pt-8 sm:text-xl sm:leading-[1.5]">
-          {platformIntro.body}
+          {t.home.platformBody}
         </p>
       </div>
 
@@ -168,6 +170,15 @@ function PlatformStorytelling() {
                       >
                         {layer.cta.label}
                       </a>
+                    ) : layer.cta.primaryWhite ? (
+                      <Link
+                        to={layer.cta.href}
+                        className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-display text-sm font-semibold no-underline shadow-sm transition-colors hover:bg-[#eef4ff]"
+                        style={{ color: '#032d60' }}
+                      >
+                        {layer.cta.label}
+                        <span aria-hidden="true">↗</span>
+                      </Link>
                     ) : (
                       <Link
                         to={layer.cta.href}

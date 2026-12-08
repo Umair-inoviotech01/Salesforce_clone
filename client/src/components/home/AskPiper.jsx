@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { earningsBanner } from '../../data/homeHero.js';
 import { api } from '../../lib/api.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 const PIPER_SESSION_KEY = 'sf-clone-piper-session';
 
@@ -12,6 +12,7 @@ const OPENING =
   'Salesforce unifies data across sales, service, and marketing to automate workflows and deliver smarter experiences. What’s your biggest integration challenge?';
 
 function AskPiper() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [calloutVisible, setCalloutVisible] = useState(true);
@@ -140,7 +141,7 @@ function AskPiper() {
               <path d="M10.5 3L12.6 8.4L18 10.5L12.6 12.6L10.5 18L8.4 12.6L3 10.5L8.4 8.4L10.5 3Z" />
               <path d="M18.5 14L19.6 16.9L22.5 18L19.6 19.1L18.5 22L17.4 19.1L14.5 18L17.4 16.9L18.5 14Z" />
             </svg>
-            {earningsBanner.askPiper.label}
+            {t.home.askPiper}
           </button>
         </div>
       )}

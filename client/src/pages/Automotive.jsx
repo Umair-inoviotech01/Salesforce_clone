@@ -360,7 +360,7 @@ export default function Automotive() {
             </Button>
             <Button
               as="a"
-              href="https://www.salesforce.com/automotive/demos/automotive-demo/?d=pb&pr="
+              href="/industries/automotive"
               target="_blank"
               rel="noreferrer"
               variant="outline"

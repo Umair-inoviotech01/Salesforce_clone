@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { agentblazerIntro, agentblazerLevels } from '../../data/homeAgentblazer.js';
 
 function Agentblazer() {
@@ -14,14 +15,12 @@ function Agentblazer() {
         <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#181818]">
           {agentblazerIntro.body}
         </p>
-        <a
-          href={agentblazerIntro.href}
-          target="_blank"
-          rel="noreferrer"
+        <Link
+          to={agentblazerIntro.href}
           className="btn btn-primary mt-8 inline-flex"
         >
           {agentblazerIntro.cta}
-        </a>
+        </Link>
 
         <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-5 p-0 text-left md:grid-cols-3">
           {agentblazerLevels.map((level) => (
@@ -42,15 +41,13 @@ function Agentblazer() {
                   {level.title}
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[#3e3e3c]">{level.body}</p>
-                <a
-                  href={level.href}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to={level.href}
                   className="mt-6 inline-flex text-sm font-semibold underline underline-offset-2"
                   style={{ color: '#0b5fff' }}
                 >
                   Start learning
-                </a>
+                </Link>
               </article>
             </li>
           ))}

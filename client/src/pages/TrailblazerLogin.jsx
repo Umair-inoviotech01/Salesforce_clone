@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
-import { saveSession } from '../lib/session.js';
 
 const LOGO_SRC =
   'https://a.sfdcstatic.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg';
@@ -11,8 +11,8 @@ const CLOUD_ICON =
   'https://a.sfdcstatic.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/cloud.svg';
 
 const primaryAccounts = [
-  { id: 'google', label: 'Google', icon: `${ICON_BASE}/google.svg` },
-  { id: 'salesforce', label: 'Salesforce', icon: CLOUD_ICON },
+  { id: 'google', label: 'Google', icon: `${ICON_BASE}/google.svg`, type: 'google' },
+  { id: 'salesforce', label: 'Salesforce', icon: CLOUD_ICON, route: '/login' },
   { id: 'mulesoft', label: 'MuleSoft', icon: `${ICON_BASE}/mulesoft.svg` },
   { id: 'spiff', label: 'Spiff', icon: `${ICON_BASE}/spiff.svg` },
 ];
@@ -20,7 +20,12 @@ const primaryAccounts = [
 const moreAccounts = [
   { id: 'own', label: 'Own', icon: `${ICON_BASE}/own.svg` },
   { id: 'tableau', label: 'Tableau', icon: `${ICON_BASE}/tableau.svg` },
-  { id: 'marketing-cloud', label: 'Marketing Cloud', icon: CLOUD_ICON },
+  {
+    id: 'marketing-cloud',
+    label: 'Marketing Cloud',
+    icon: CLOUD_ICON,
+    route: '/login/marketing-cloud',
+  },
   { id: 'slack', label: 'Slack', icon: `${ICON_BASE}/slack.svg` },
   { id: 'linkedin', label: 'LinkedIn', icon: `${ICON_BASE}/linkedin.svg` },
   { id: 'apple', label: 'Apple', icon: `${ICON_BASE}/apple.svg` },
@@ -30,7 +35,7 @@ function AccountButton({ account, onChoose }) {
   return (
     <button
       type="button"
-      onClick={() => onChoose(account.label)}
+      onClick={() => onChoose(account)}
       className="flex h-10 items-center justify-center gap-2 rounded border border-[#c9c9c9] bg-white px-3 text-sm font-medium text-[#181818] transition-colors hover:border-[#0176d3]/40 hover:bg-[#eaf5fe]"
     >
       <img src={account.icon} alt="" className="h-[18px] w-[18px] shrink-0 object-contain" />
@@ -41,27 +46,24 @@ function AccountButton({ account, onChoose }) {
 
 export default function TrailblazerLogin() {
   const navigate = useNavigate();
+  const emailInputRef = useRef(null);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [selectedProvider, setSelectedProvider] = useState('Email');
+  const [info, setInfo] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  async function continueWith(email, provider) {
-    setSubmitting(true);
+  function handleProviderChoice(account) {
     setError('');
-    try {
-      const res = await api.post('/api/auth/sso', {
-        email,
-        method: 'Trailblazer',
-        provider,
-      });
-      const { token, user } = res.data;
-      saveSession({ ...user, token, method: 'Trailblazer', provider }, true);
-      navigate('/');
-    } catch (err) {
-      setError(err?.message || 'Unable to sign in right now.');
-    } finally {
-      setSubmitting(false);
+    if (account.route) {
+      navigate(account.route);
+      return;
     }
+    setSelectedProvider(account.label);
+    setInfo(
+      `Enter your ${account.label} business email below to receive a single-use verification code.`,
+    );
+    emailInputRef.current?.focus();
   }
 
   async function handleEmail(event) {
@@ -73,11 +75,12 @@ export default function TrailblazerLogin() {
     }
     setSubmitting(true);
     setError('');
+    setInfo('');
     try {
       const res = await api.post('/api/auth/request-code', {
         email,
         method: 'Trailblazer',
-        provider: 'Email',
+        provider: selectedProvider,
       });
       navigate('/verify-email', {
         state: {
@@ -113,13 +116,25 @@ export default function TrailblazerLogin() {
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
-            {accounts.map((account) => (
-              <AccountButton
-                key={account.id}
-                account={account}
-                onChoose={(label) => continueWith(`${account.id}@example.com`, label)}
-              />
-            ))}
+            {accounts.map((account) =>
+              account.type === 'google' ? (
+                <GoogleSignInButton
+                  key={account.id}
+                  label="Google"
+                  method="Trailblazer"
+                  redirectTo="/account"
+                  compact
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded border border-[#c9c9c9] bg-white px-3 text-sm font-medium text-[#181818] transition-colors hover:border-[#0176d3]/40 hover:bg-[#eaf5fe] disabled:opacity-65"
+                  onError={(msg) => setError(msg)}
+                />
+              ) : (
+                <AccountButton
+                  key={account.id}
+                  account={account}
+                  onChoose={handleProviderChoice}
+                />
+              ),
+            )}
           </div>
 
           {!moreOpen ? (
@@ -143,19 +158,29 @@ export default function TrailblazerLogin() {
               Business email
             </label>
             <input
+              ref={emailInputRef}
               id="business-email"
               name="email"
               type="email"
               autoComplete="email"
-              onChange={() => error && setError('')}
+              placeholder="name@business-email.com"
+              onChange={() => {
+                if (error) setError('');
+              }}
               aria-invalid={error ? 'true' : undefined}
               className={[
-                'mt-2 block h-11 w-full rounded border bg-white px-3 text-[15px] text-[#181818] outline-none transition-colors',
+                'mt-2 block h-11 w-full rounded border bg-white px-3 text-[15px] text-[#181818] outline-none transition-colors placeholder:text-[#706e6b]',
                 error
                   ? 'border-[#ba0517] focus-visible:border-[#ba0517] focus-visible:ring-2 focus-visible:ring-[#ba0517]/25'
                   : 'border-[#747474] hover:border-[#032d60] focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30',
               ].join(' ')}
             />
+
+            {info ? (
+              <p role="status" className="mt-2 text-xs leading-5 text-[#032d60]">
+                {info}
+              </p>
+            ) : null}
 
             {error ? (
               <p role="alert" className="mt-1.5 text-xs font-medium text-[#ba0517]">
@@ -168,14 +193,14 @@ export default function TrailblazerLogin() {
               disabled={submitting}
               className="mt-5 w-full rounded-full bg-[#066afe] py-3 font-display text-[15px] font-semibold text-white transition-colors hover:bg-[#0155cc] disabled:cursor-not-allowed disabled:opacity-65"
             >
-              {submitting ? 'Signing in...' : 'Next'}
+              {submitting ? 'Sending code...' : 'Next'}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm leading-6 text-[#181818]">
             Explore{' '}
             <a
-              href="https://www.salesforce.com/trailblazer/account-benefits/"
+              href="/products"
               className="font-medium text-[#0176d3] underline underline-offset-2 hover:text-[#032d60]"
               target="_blank"
               rel="noreferrer"

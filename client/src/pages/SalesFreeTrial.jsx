@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
-import { contactCountries, contactForm, phoneCodes } from '../data/contactPage.js';
+import {
+  contactCountries,
+  contactForm,
+  getPhoneCodeForCountry,
+  phoneCodes,
+} from '../data/contactPage.js';
 import { api } from '../lib/api.js';
 
 const LOGO_SRC =
@@ -28,8 +33,8 @@ function getInputClass(hasError) {
 }
 
 export default function SalesFreeTrial() {
-  const [country, setCountry] = useState('India');
-  const [phoneCode, setPhoneCode] = useState('IN (+91)');
+  const [country, setCountry] = useState('Pakistan');
+  const [phoneCode, setPhoneCode] = useState('PK (+92)');
   const [companySize, setCompanySize] = useState('');
   const [stateProvince, setStateProvince] = useState('');
   const [agreed, setAgreed] = useState(false);
@@ -64,8 +69,7 @@ export default function SalesFreeTrial() {
     setStateProvince('');
     clearError('stateProvince');
     clearError('employees');
-    const matched = phoneCodes.find((item) => item.country === nextCountry);
-    if (matched) setPhoneCode(matched.label);
+    setPhoneCode(getPhoneCodeForCountry(nextCountry));
   }
 
   async function handleSubmit(event) {
@@ -126,8 +130,8 @@ export default function SalesFreeTrial() {
 
       setSubmitted(true);
       formEl.reset();
-      setCountry('India');
-      setPhoneCode('IN (+91)');
+      setCountry('Pakistan');
+      setPhoneCode('PK (+92)');
       setCompanySize('');
       setStateProvince('');
       setAgreed(false);
@@ -364,11 +368,11 @@ export default function SalesFreeTrial() {
                         name="phoneCode"
                         value={phoneCode}
                         onChange={(event) => setPhoneCode(event.target.value)}
-                        className="h-11 w-[6.5rem] shrink-0 rounded border border-[#747474] bg-white px-2 text-sm text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
+                        className="h-11 w-[8.25rem] shrink-0 rounded border border-[#747474] bg-white px-2 text-xs text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
                       >
                         {phoneCodes.map((entry) => (
-                          <option key={entry.label} value={entry.label}>
-                            {entry.label}
+                          <option key={`${entry.iso}-${entry.country}`} value={entry.label}>
+                            {entry.fullLabel}
                           </option>
                         ))}
                       </select>
@@ -432,7 +436,7 @@ export default function SalesFreeTrial() {
                 <p className="mt-2 text-xs leading-5 text-[#444444]">
                   We value your privacy. To learn more, visit our{' '}
                   <a
-                    href="https://www.salesforce.com/company/legal/privacy/"
+                    href="/company/privacy"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[#0b5fff] underline"

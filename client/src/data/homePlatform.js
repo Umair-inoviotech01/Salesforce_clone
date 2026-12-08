@@ -5,12 +5,6 @@
  * Educational clone — not affiliated with Salesforce, Inc.
  */
 
-export const platformIntro = {
-  headingLead: 'Salesforce powers the',
-  headingAccent: 'Agentic Enterprise',
-  body: 'Agents handle the research, the validation, and the repetitive work — all within guardrails you control — so your people can focus on decisions only they can make.',
-};
-
 export const platformLayers = [
   {
     id: 'platform',
@@ -18,7 +12,7 @@ export const platformLayers = [
     eyebrow: 'Platform',
     title: 'Enterprise intelligence runs on core systems',
     summary:
-      'Everything your business runs on, your data, models, and workflows, are connected from the start with trust that is built-in, not bolted on. Transform your business with our step-by-step guide to becoming an Agentic Enterprise.',
+      'Everything your business runs on, your data, models, and workflows, are connected from the start with trust that is built-in, not bolted on.',
     logo: {
       src: 'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/05/logo-salesforce-no-type.svg?w=1024',
       alt: '',
@@ -28,9 +22,9 @@ export const platformLayers = [
       alt: 'Stacked Salesforce layers for AIforce, Agentforce, and Customer 360 on the platform',
     },
     cta: {
-      label: 'Get the guide',
-      href: 'https://www.salesforce.com/blog/playbook/agentic-ai/',
-      external: true,
+      label: 'Explore the Agentic Platform',
+      href: '/products/platform',
+      primaryWhite: true,
     },
   },
   {
@@ -96,7 +90,7 @@ export const platformLayers = [
       caption: 'increase in employee productivity',
       source: 'Source: 2025 Salesforce Success Metrics Global Highlights',
     },
-    cta: { label: 'Explore Customer 360', href: '/products' },
+    cta: { label: 'Explore Customer 360', href: '/learning/customer-360' },
   },
   {
     id: 'data360',

@@ -13,7 +13,7 @@ export const automotiveHero = {
   imageAlt:
     'Automotive dealership representative using a tablet with a customer profile in a showroom',
   trialHref:
-    'https://www.salesforce.com/automotive/free-trial/automotive-cloud-learning/?d=pb&pr=',
+    '/get-started',
 };
 
 export const automotiveMetrics = [
@@ -40,25 +40,25 @@ export const automotiveCustomerStories = [
     name: 'Ford',
     image: asset('2024/05/Ford_logo_flat.svg-1.png?w=800'),
     imageAlt: 'Ford logo',
-    href: 'https://www.salesforce.com/automotive/ford-reinventing-customer-experience/?d=pb',
+    href: '/industries/automotive',
   },
   {
     name: 'CarMax',
     image: asset('2024/05/CarMax-Logo-500x281-1-1.png?w=1024'),
     imageAlt: 'CarMax logo',
-    href: 'https://www.salesforce.com/automotive/disrupting-automotive-retail-carmax/',
+    href: '/industries/automotive',
   },
   {
     name: 'Goodyear',
     image: asset('2025/10/goodyear-customer-logo-blue-logogrid.png?w=1024'),
     imageAlt: 'Goodyear logo',
-    href: 'https://www.salesforce.com/news/stories/goodyear-agentforce-sales-customer-experience/',
+    href: '/company/newsroom',
   },
   {
     name: 'Volkswagen Group',
     image: asset('2025/09/volkswagen-logo.svg'),
     imageAlt: 'Volkswagen Group logo',
-    href: 'https://www.salesforce.com/customer-stories/volkswagen-group/',
+    href: '/customer-stories/volkswagen-group',
   },
 ];
 
@@ -70,7 +70,7 @@ export const automotiveCloud = {
   image: asset('2026/08/automotive_product_marquee_2160x1215.webp?w=1024'),
   imageAlt:
     'Automotive customer profile with driver and vehicle information',
-  href: 'https://www.salesforce.com/automotive/cloud/',
+  href: '/industries/automotive',
   linkLabel: 'Explore Automotive Cloud',
 };
 
@@ -123,8 +123,8 @@ export const automotiveCapabilities = [
     title: 'Automotive Cloud',
     body:
       'Explore a CRM designed for automotive organizations and vehicle-related customer journeys.',
-    href: 'https://www.salesforce.com/automotive/cloud/',
-    external: true,
+    href: '/industries/automotive',
+    external: false,
     image: asset('2026/08/automotive_product_marquee_2160x1215.webp?w=1024'),
     imageAlt: 'Automotive Cloud product interface',
   },
@@ -172,28 +172,28 @@ export const automotiveUseCases = [
     title: 'OEMs',
     body:
       'Coordinate customer experiences around drivers, vehicles, and brand interactions.',
-    href: 'https://www.salesforce.com/automotive/oem-software/',
+    href: '/industries/automotive',
   },
   {
     id: 'dealers',
     title: 'Retailers and dealers',
     body:
       'Connect retail, OEM, and captive finance relationships around customer needs.',
-    href: 'https://www.salesforce.com/automotive/car-dealership-software/',
+    href: '/industries/automotive',
   },
   {
     id: 'finance',
     title: 'Captive finance',
     body:
       'Support shopping, leasing, and servicing experiences across the customer relationship.',
-    href: 'https://www.salesforce.com/automotive/finance-software/',
+    href: '/industries/automotive',
   },
   {
     id: 'software-defined-vehicles',
     title: 'Software-defined vehicles',
     body:
       'Explore connected vehicle experiences and subscription opportunities.',
-    href: 'https://www.salesforce.com/automotive/connected-car-software/',
+    href: '/industries/automotive',
   },
 ];
 
@@ -206,7 +206,7 @@ export const automotiveResources = [
       '2026/10/MAE-StateOf-Automotive-MainForm-2160x1215-1_4e9829.webp?w=1024',
     ),
     imageAlt: 'Automotive service report cover',
-    href: 'https://www.salesforce.com/automotive/resources/state-of-service-automotive-edition/',
+    href: '/industries/automotive',
     linkLabel: 'Read the report',
   },
   {
@@ -217,7 +217,7 @@ export const automotiveResources = [
       '2026/10/Adopting-Agentforce_ogimage-EN_1440x810-1.webp?w=1024',
     ),
     imageAlt: 'Guide about adopting Agentforce for automotive',
-    href: 'https://www.salesforce.com/automotive/resources/adopting-agentforce-for-automotive/?d=pb',
+    href: '/industries/automotive',
     linkLabel: 'Get the guide',
   },
   {
@@ -228,7 +228,7 @@ export const automotiveResources = [
       '2026/10/MAE-ConnectedVehicle-MainFormImage-2160x1215-1_c2f7e3.webp?w=1024',
     ),
     imageAlt: 'Connected vehicle guide illustration',
-    href: 'https://www.salesforce.com/automotive/resources/connected-vehicle-guide/',
+    href: '/industries/automotive',
     linkLabel: 'Explore the guide',
   },
 ];

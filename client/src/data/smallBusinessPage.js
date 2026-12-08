@@ -8,7 +8,7 @@ export const smallBusinessHero = {
   imageAlt: 'Salesforce Small Business hero artwork',
   primaryLabel: 'Start for free',
   primaryHref:
-    'https://www.salesforce.com/small-business/free-trial/starter-suite-v2/',
+    '/get-started',
   secondaryLabel: 'Explore plans',
   secondaryHref: '/pricing',
 };
@@ -19,7 +19,7 @@ export const smallBusinessBenefits = [
     title: 'Start fast with guided onboarding and support',
     body:
       'Get a guided path to bring customer information and everyday work into one place.',
-    href: 'https://www.salesforce.com/small-business/starter/',
+    href: '/small-business',
     label: 'Explore Starter Suite',
   },
   {
@@ -57,7 +57,7 @@ export const smallBusinessSuites = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/smb-story-starter-suite.png?w=920',
     imageAlt: 'Salesforce Starter Suite product artwork',
-    href: 'https://www.salesforce.com/small-business/starter/',
+    href: '/small-business',
     label: 'Learn about Starter Suite',
   },
   {
@@ -68,7 +68,7 @@ export const smallBusinessSuites = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/smb-story-pro-suite.png?w=922',
     imageAlt: 'Salesforce Pro Suite product artwork',
-    href: 'https://www.salesforce.com/small-business/pro-suite/',
+    href: '/small-business',
     label: 'Learn about Pro Suite',
   },
   {
@@ -79,7 +79,7 @@ export const smallBusinessSuites = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/09/smb-story-bespoke.png?w=928',
     imageAlt: 'Small business team discussing a tailored solution',
-    href: 'https://www.salesforce.com/small-business/contact/contact-us/',
+    href: '/contact',
     label: 'Contact Salesforce',
   },
 ];
@@ -92,7 +92,7 @@ export const smallBusinessStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/05/covecta-customer-story-featured.png?w=1024',
     imageAlt: 'Covecta customer story artwork',
-    href: 'https://www.salesforce.com/customer-stories/covecta-ai-banking-pro-suite/',
+    href: '/customer-stories/covecta-ai-banking-pro-suite',
   },
   {
     id: 'flyer-club',
@@ -101,7 +101,7 @@ export const smallBusinessStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/04/customer-story-flyer-club.png?w=1024',
     imageAlt: 'Flyer Club customer story artwork',
-    href: 'https://www.salesforce.com/customer-stories/flyer-club/',
+    href: '/customer-stories/flyer-club',
   },
   {
     id: 'magicschool',
@@ -110,6 +110,6 @@ export const smallBusinessStories = [
     image:
       'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2026/05/og-image-magicschool.png?w=1024',
     imageAlt: 'MagicSchool customer story artwork',
-    href: 'https://www.salesforce.com/customer-stories/magicschool-salesforce-slack/',
+    href: '/customer-stories/magicschool-salesforce-slack',
   },
 ];

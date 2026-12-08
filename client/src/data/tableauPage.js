@@ -21,9 +21,9 @@ export const tableauProof = {
   source: 'Source: 2024 Salesforce Success Metrics Tableau Highlights. Data is aggregated from 706 customers across 9 countries.',
   logos: [
     { id: 'rbc', name: 'RBC Wealth Management', src: cdn('2023/11/rbc.png'), href: 'https://www.tableau.com/solutions/customer/rbc-wealth-management-personalizes-transforms-client-experience-crm-analytics' },
-    { id: 'ni', name: 'NI', src: cdn('2023/11/ni-1.png'), href: 'https://www.salesforce.com/resources/' },
-    { id: 'jlp', name: 'John Lewis Partnership', src: cdn('2023/11/jlp.png'), href: 'https://www.salesforce.com/resources/' },
-    { id: 'riley', name: 'Riley Children’s Foundation', src: cdn('2023/11/rcf-logo.png'), href: 'https://www.salesforce.com/resources/' },
+    { id: 'ni', name: 'NI', src: cdn('2023/11/ni-1.png'), href: '/learning/resources' },
+    { id: 'jlp', name: 'John Lewis Partnership', src: cdn('2023/11/jlp.png'), href: '/learning/resources' },
+    { id: 'riley', name: 'Riley Children’s Foundation', src: cdn('2023/11/rcf-logo.png'), href: '/learning/resources' },
   ],
 };
 
@@ -58,7 +58,7 @@ export const tableauGroups = [
 ];
 
 export const tableauRelated = [
-  { id: 'pulse', title: 'Tableau Pulse', body: 'Get personalized digests in the flow of work with metrics and insights.', href: 'https://www.salesforce.com/analytics/tableau/pulse/', label: 'Learn more' },
+  { id: 'pulse', title: 'Tableau Pulse', body: 'Get personalized digests in the flow of work with metrics and insights.', href: '/products/analytics', label: 'Learn more' },
   { id: 'data-management', title: 'Tableau Data Management', body: 'Build trust with governance, security, and data preparation.', href: 'https://www.tableau.com/products/data-management/', label: 'Learn more' },
   { id: 'embedded', title: 'Embedded Analytics', body: 'Integrate Tableau analytics directly into CRM and third-party applications.', href: 'https://www.tableau.com/products/embedded-analytics/', label: 'Learn more' },
   { id: 'data360', title: 'Data 360', body: 'Unify customer data and act on real-time insights enhanced with AI and automation.', href: '/products/data', label: 'Learn more' },
@@ -84,7 +84,7 @@ export const tableauStory = {
   name: 'Libby Hickey',
   role: 'Tableau Product Manager, John Lewis Partnership',
   image: cdn('2023/11/libby-hickey.png'),
-  href: 'https://www.salesforce.com/resources/',
+  href: '/learning/resources',
 };
 
 export const tableauCommunity = {
@@ -95,10 +95,10 @@ export const tableauCommunity = {
 };
 
 export const tableauResources = [
-  { id: 'release', eyebrow: 'Product Release', title: 'Check out the latest innovations.', href: 'https://www.salesforce.com/products/innovation/spring-25-release/', image: cdn('2025/04/spring-25-analytics.png') },
+  { id: 'release', eyebrow: 'Product Release', title: 'Check out the latest innovations.', href: '/products', image: cdn('2025/04/spring-25-analytics.png') },
   { id: 'blueprint', eyebrow: 'Trailhead Blueprint Assessment', title: 'Get the step-by-step guide to become a data-driven organization.', href: 'https://www.tableau.com/blueprint-assessment/', image: cdn('2023/11/blueprint-assessment.png') },
   { id: 'gartner', eyebrow: 'Gartner MQ 2024', title: 'Learn why Tableau is a 12-time Leader.', href: 'https://www.tableau.com/asset/gartner-magic-quadrant-2024/', image: cdn('2024/06/UpdatedMQProductPageImage.png') },
-  { id: 'report', eyebrow: 'State of Data and Analytics', title: 'See why improving data quality is a top priority for leaders.', href: 'https://www.salesforce.com/analytics/resources/state-of-data-analytics/', image: cdn('2023/11/card-resources-state-of-data-and-analytics.png') },
+  { id: 'report', eyebrow: 'State of Data and Analytics', title: 'See why improving data quality is a top priority for leaders.', href: '/products/analytics', image: cdn('2023/11/card-resources-state-of-data-and-analytics.png') },
 ];
 
 export const tableauFaq = [

@@ -5,6 +5,13 @@ import { productFamilies } from '../data/productFamilies.js';
 
 function Action({ item, variant = 'primary' }) {
   if (!item?.href) return null;
+  if (item.href.startsWith('/')) {
+    return (
+      <Button as={Link} to={item.href} variant={variant}>
+        {item.label}
+      </Button>
+    );
+  }
   return (
     <Button as="a" href={item.href} target="_blank" rel="noreferrer" variant={variant}>
       {item.label}

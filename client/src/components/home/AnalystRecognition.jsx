@@ -1,18 +1,5 @@
+import { Link } from 'react-router-dom';
 import { analystIntro, analystReports, analystSpotlight } from '../../data/homeAnalyst.js';
-
-function ExternalIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5">
-      <path
-        d="M4 4h8v8M12 4 4 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function AnalystRecognition() {
   return (
@@ -48,15 +35,13 @@ function AnalystRecognition() {
               >
                 {analystSpotlight.title}
               </h3>
-              <a
-                href={analystSpotlight.href}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to={analystSpotlight.href}
                 className="mt-8 inline-flex rounded-full border-2 px-5 py-2.5 text-sm font-semibold no-underline"
                 style={{ color: '#022ac0', borderColor: '#5b7cff' }}
               >
                 {analystSpotlight.label}
-              </a>
+              </Link>
             </div>
           </article>
 
@@ -73,16 +58,13 @@ function AnalystRecognition() {
                   >
                     {report.title}
                   </h3>
-                  <a
-                    href={report.href}
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    to={report.href}
                     className="mt-8 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-2"
                     style={{ color: '#0b5fff' }}
                   >
                     {report.label}
-                    <ExternalIcon />
-                  </a>
+                  </Link>
                 </article>
               </li>
             ))}

@@ -8,7 +8,7 @@ import {
   footerSocial,
 } from '../../data/footer.js';
 import { languageMenu } from '../../data/headerMenus.js';
-import { useLocale } from '../../lib/session.js';
+import { useTranslation } from '../../lib/i18n.js';
 
 const CPRA_ICON =
   'https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/icon-cpra.svg';
@@ -137,7 +137,23 @@ function ChevronIcon({ open }) {
 function Footer() {
   const regionId = useId();
   const [regionsOpen, setRegionsOpen] = useState(false);
-  const [locale, setLocale] = useLocale();
+  const { t, locale, setLocale } = useTranslation();
+
+  const columnTitleMap = {
+    'New to Salesforce?': t.footer.newToSalesforce,
+    'About Salesforce': t.footer.aboutSalesforce,
+    'Popular Links': t.footer.popularLinks,
+  };
+  const legalLabelMap = {
+    Legal: t.footer.legal,
+    'Terms of Service': t.footer.terms,
+    'Privacy Information': t.footer.privacy,
+    'Responsible Disclosure': t.footer.disclosure,
+    Trust: t.footer.trust,
+    Contact: t.footer.contact,
+    'Cookie Preferences': t.footer.cookies,
+    'Your Privacy Choices': t.footer.privacyChoices,
+  };
 
   return (
     <footer className="w-full bg-white" aria-label="Site footer">
@@ -178,7 +194,7 @@ function Footer() {
                   href={footerBrand.phoneHref}
                   className="text-sf-text hover:text-sf-blue-bright no-underline"
                 >
-                  {footerBrand.phoneLabel}
+                  {t.footer.callUs} 1800-420-7332
                 </a>
               </p>
               <Link
@@ -186,14 +202,14 @@ function Footer() {
                 className="mt-3 inline-flex text-sm font-semibold underline underline-offset-2"
                 style={{ color: '#0b5fff' }}
               >
-                See all ways to contact us
+                {t.footer.seeAllWays}
               </Link>
             </div>
 
             {footerColumns.map((column) => (
               <div key={column.title} className="lg:col-span-3">
                 <h2 className="font-display text-sf-navy m-0 mb-3 text-sm font-bold">
-                  {column.title}
+                  {columnTitleMap[column.title] || column.title}
                 </h2>
                 <ul className="m-0 flex list-none flex-col gap-2 p-0">
                   {column.links.map((link) => (
@@ -223,7 +239,7 @@ function Footer() {
               onClick={() => setRegionsOpen((open) => !open)}
             >
               <GlobeIcon />
-              <span>Worldwide</span>
+              <span>{t.footer.worldwide}</span>
               <ChevronIcon open={regionsOpen} />
             </button>
 
@@ -280,7 +296,7 @@ function Footer() {
                   <img src={CPRA_ICON} alt="" className="h-3.5 w-auto shrink-0" />
                 ) : null}
                 <FooterLink
-                  item={item}
+                  item={{ ...item, label: legalLabelMap[item.label] || item.label }}
                   className="text-white underline underline-offset-2 hover:text-white/90"
                 />
               </li>

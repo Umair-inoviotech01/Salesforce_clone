@@ -13,11 +13,11 @@ export const fieldHero = {
   body: 'Strengthen the whole field service team. Scheduling Agent captures every opportunity. Humans, assets, and AI agents all count as resources. Felix, the Field Agent, connects every team member. Humans do what they do best. AI agents handle the rest.',
   primary: {
     label: 'Watch demo',
-    href: 'https://www.salesforce.com/service/demos/field-service-demo/',
+    href: '/products/service',
   },
   secondary: {
     label: 'Take a guided tour',
-    href: 'https://www.salesforce.com/service/resources/field-service-guided-tour/',
+    href: '/products/service',
   },
 };
 
@@ -33,8 +33,8 @@ export const fieldLogos = [
 
 export const fieldReport = {
   label: 'Read the State of Field Service Report',
-  href: 'https://www.salesforce.com/service/resources/state-of-field-service/',
-  external: true,
+  href: '/products/service',
+  external: false,
 };
 
 export const fieldIntro = {
@@ -90,8 +90,8 @@ export const fieldHelp = [
 
 export const fieldHelpDemo = {
   label: 'Watch now',
-  href: 'https://www.salesforce.com/service/demos/field-service-demo/',
-  external: true,
+  href: '/products/service',
+  external: false,
 };
 
 const shot = (file, alt) => ({ src: cdn(file), alt });
@@ -103,8 +103,8 @@ export const fieldGroups = [
     links: [
       {
         label: 'Learn about Agentforce for Field Service',
-        href: 'https://www.salesforce.com/events/webinars/next-gen-mobile-worker-agentforce-field-service/',
-        external: true,
+        href: '/events',
+        external: false,
       },
     ],
     items: [
@@ -141,13 +141,13 @@ export const fieldGroups = [
     links: [
       {
         label: 'Watch guided demo',
-        href: 'https://www.salesforce.com/service/demos/field-service-mobile-app-consensus/',
-        external: true,
+        href: '/products/service',
+        external: false,
       },
       {
         label: 'Get the guide',
-        href: 'https://www.salesforce.com/form/service-cloud/mobile-worker-research-guide/',
-        external: true,
+        href: '/form/service-cloud/mobile-worker-research-guide',
+        external: false,
       },
     ],
     items: [
@@ -189,13 +189,13 @@ export const fieldGroups = [
     links: [
       {
         label: 'Watch guided demo',
-        href: 'https://www.salesforce.com/service/demos/field-service-scheduling-consensus/',
-        external: true,
+        href: '/products/service',
+        external: false,
       },
       {
         label: 'Read the White Paper',
-        href: 'https://www.salesforce.com/service/resources/achieve-operational-excellence-with-scheduling-and-optimization/',
-        external: true,
+        href: '/products/service',
+        external: false,
       },
     ],
     items: [
@@ -230,13 +230,13 @@ export const fieldGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/service/field-service-management/asset-management/',
-        external: true,
+        href: '/products/field-service',
+        external: false,
       },
       {
         label: 'Watch demo',
-        href: 'https://www.salesforce.com/form/service-cloud/asset-service-lifecycle-management-demo/',
-        external: true,
+        href: '/form/service-cloud/asset-service-lifecycle-management-demo',
+        external: false,
       },
     ],
     items: [
@@ -271,8 +271,8 @@ export const fieldGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/events/webinars/how-real-time-insights-conversational-analytics-power/',
-        external: true,
+        href: '/events',
+        external: false,
       },
     ],
     items: [
@@ -308,8 +308,8 @@ export const fieldGroups = [
     links: [
       {
         label: 'Learn more',
-        href: 'https://www.salesforce.com/service/visual-remote-assistant/',
-        external: true,
+        href: '/products/service',
+        external: false,
       },
     ],
     items: [
@@ -344,8 +344,8 @@ export const fieldStories = [
       alt: 'Aaron (AJ) Bagwell, CTO at Axis Water.',
     },
     label: 'Read the case study',
-    href: 'https://www.salesforce.com/form/service-cloud/valoir-roi-case-study-axis-water/',
-    external: true,
+    href: '/form/service-cloud/valoir-roi-case-study-axis-water',
+    external: false,
   },
   {
     id: 'pella',
@@ -359,8 +359,8 @@ export const fieldStories = [
       alt: 'Nick Mraz, Strategic National Installation Manager',
     },
     label: 'Get the report',
-    href: 'https://www.salesforce.com/form/service-cloud/valoir_roi_pella/',
-    external: true,
+    href: '/form/service-cloud/valoir_roi_pella',
+    external: false,
   },
 ];
 
@@ -374,8 +374,8 @@ export const fieldCases = [
       alt: 'Bouygues logo',
     },
     label: 'See their story',
-    href: 'https://www.salesforce.com/customer-stories/bouygues-telecom/agentic-field-service-operations/',
-    external: true,
+    href: '/customer-stories/agentic-field-service-operations',
+    external: false,
   },
   {
     id: 'tomra',
@@ -386,8 +386,8 @@ export const fieldCases = [
       alt: 'TOMRA logo',
     },
     label: 'See their story',
-    href: 'https://www.salesforce.com/blog/tomra-field-service-management/',
-    external: true,
+    href: '/learning/blogs',
+    external: false,
   },
   {
     id: 'cpi',
@@ -398,8 +398,8 @@ export const fieldCases = [
       alt: 'CPI logo',
     },
     label: 'See their story',
-    href: 'https://www.salesforce.com/plus/experience/world_tour/series/best_of_agentforce_world_tour_washington_dc_2025/episode/episode-s1e27',
-    external: true,
+    href: '/events/salesforce-plus',
+    external: false,
   },
 ];
 
@@ -409,32 +409,32 @@ export const fieldRelated = [
     name: 'Agentforce for Field Service and Operations',
     body: 'Empower teams with agentic AI in the flow of work to automate tasks and boost productivity.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/form/service-cloud/agentforce-for-field-service-demo/',
-    external: true,
+    href: '/form/service-cloud/agentforce-for-field-service-demo',
+    external: false,
   },
   {
     id: 'assets',
     name: 'Asset Service Lifecycle Management',
     body: 'Maximize asset uptime and revenue by bringing customer and asset data together on one platform.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/service/field-service-management/asset-management/',
-    external: true,
+    href: '/products/field-service',
+    external: false,
   },
   {
     id: 'appointment',
     name: 'Appointment Assistant',
     body: 'Empower customers with self-service to manage appointments and stay connected with technicians.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/form/service-cloud/appointment-assistant-real-time/',
-    external: true,
+    href: '/form/service-cloud/appointment-assistant-real-time',
+    external: false,
   },
   {
     id: 'remote',
     name: 'Visual Remote Assistant',
     body: 'Improve first-time fix rates with real-time remote service and access to expert assistance.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/service/visual-remote-assistant/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
   {
     id: 'service',
@@ -455,8 +455,8 @@ export const fieldRelated = [
     name: 'Customer Service Incident Management',
     body: 'Resolve disruptions faster and deliver customer experiences with proven workflows.',
     label: 'Learn more',
-    href: 'https://www.salesforce.com/service/customer-service-incident-management/',
-    external: true,
+    href: '/products/service',
+    external: false,
   },
 ];
 
@@ -469,8 +469,8 @@ export const fieldCurrencies = [
   { id: 'SEK', label: 'Swedish Krona (SEK)' },
 ];
 
-const contact = 'https://www.salesforce.com/form/service-cloud/contact-me/';
-const contactMax = 'https://www.salesforce.com/form/service-cloud/agentforce-1-field-service-contact/';
+const contact = '/contact';
+const contactMax = '/contact';
 
 export const fieldPlans = [
   {
@@ -615,16 +615,16 @@ export const fieldPlans = [
 
 export const fieldPricingLink = {
   label: 'View detailed pricing',
-  href: 'https://www.salesforce.com/service/field-service-management/pricing/',
-  external: true,
+  href: '/pricing/plans/service',
+  external: false,
 };
 
 export const fieldPartners = {
   title: 'Get the most out of field service with thousands of partner apps and experts.',
   body: 'From support and expert guidance to partners on AgentExchange, the success ecosystem helps unlock the investment.',
   label: 'Learn more',
-  href: 'https://www.salesforce.com/services/',
-  external: true,
+  href: '/products/service',
+  external: false,
   logos: [
     { name: 'Bolt', src: cdn('2024/01/logo-bolt-data.png') },
     { name: 'Deloitte', src: cdn('2023/04/logowall-sales-deloitte-logo.png') },
@@ -646,17 +646,17 @@ export const fieldLearning = [
   {
     id: 'basics',
     title: 'Field Service Basics',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/field_service_basics',
+    href: '/learning/trailhead',
   },
   {
     id: 'dispatcher',
     title: 'Field Service Dispatcher Console for Dispatchers',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/field-service-dispatcher-console-for-dispatchers',
+    href: '/learning/trailhead',
   },
   {
     id: 'mobile',
     title: 'Field Service Mobile',
-    href: 'https://trailhead.salesforce.com/content/learn/modules/field-service-mobile',
+    href: '/learning/trailhead',
   },
 ];
 
@@ -666,7 +666,7 @@ export const fieldResources = [
     eyebrow: 'Report',
     title: 'See how to turn your field operations into a revenue generator',
     label: 'Get the State of Field Service Report',
-    href: 'https://www.salesforce.com/service/resources/state-of-field-service/',
+    href: '/products/service',
     image: cdn('2026/07/svc-state-of-fs-og-1200x675-1.jpg'),
     external: true,
   },
@@ -675,7 +675,7 @@ export const fieldResources = [
     eyebrow: 'Study',
     title: 'Learn how Field Service and Operations customers saw a 195% ROI.',
     label: 'Get the study',
-    href: 'https://www.salesforce.com/service/resources/forrester-tei-report-field-service/',
+    href: '/products/service',
     image: cdn('2026/01/svc-forrester-tei-report-og-img-1200x675-1.jpg'),
     external: true,
   },
@@ -684,7 +684,7 @@ export const fieldResources = [
     eyebrow: 'Guide',
     title: 'See the top challenges of mobile workers — and how AI agents can help.',
     label: 'Get the guide',
-    href: 'https://www.salesforce.com/form/service-cloud/mobile-worker-research-guide/',
+    href: '/form/service-cloud/mobile-worker-research-guide',
     image: cdn('2025/09/SVC_Field-Field-Service-Mobile-Worker-Research-Guide_Promo_OG-Image_1200x675.jpg'),
     external: true,
   },
@@ -693,7 +693,7 @@ export const fieldResources = [
     eyebrow: 'White Paper',
     title: 'Drive efficient field service with Salesforce’s scheduling and optimization engine.',
     label: 'Get the white paper',
-    href: 'https://www.salesforce.com/form/service-cloud/achieve-operational-excellence-with-scheduling-and-optimization/',
+    href: '/form/service-cloud/achieve-operational-excellence-with-scheduling-and-optimization',
     image: cdn('2025/04/SVC_Field-Service-Scheduling-and-Optimization-Whitepaper_Promo_OG-Image_1440x810.jpg'),
     external: true,
   },
@@ -705,8 +705,8 @@ export const fieldNextSteps = [
     title: 'Start your trial.',
     body: 'Try Service Cloud free for 30 days. No credit card and no installation.',
     label: 'Try for free',
-    href: 'https://www.salesforce.com/form/signup/freetrial-service-ee/',
-    external: true,
+    href: '/form/signup/freetrial-service-ee',
+    external: false,
   },
   {
     id: 'expert',
@@ -721,8 +721,8 @@ export const fieldNextSteps = [
     title: 'Stay up to date.',
     body: 'Get the latest research, industry insights, and product news.',
     label: 'Sign up for newsletter',
-    href: 'https://www.salesforce.com/form/other/role-based-newsletter/',
-    external: true,
+    href: '/form/other/role-based-newsletter',
+    external: false,
   },
 ];
 

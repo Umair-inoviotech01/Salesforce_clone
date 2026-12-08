@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AskPiper from '../components/home/AskPiper.jsx';
-import { contactCountries, contactForm, phoneCodes } from '../data/contactPage.js';
+import {
+  contactCountries,
+  contactForm,
+  getPhoneCodeForCountry,
+  phoneCodes,
+} from '../data/contactPage.js';
 import { api } from '../lib/api.js';
 
 function slugifyPath(raw) {
@@ -27,6 +32,8 @@ export default function CampaignForm() {
     title: titleFromPath(wildcard),
     group: '/form',
   }));
+  const [country, setCountry] = useState('Pakistan');
+  const [phoneCode, setPhoneCode] = useState('PK (+92)');
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState('');
@@ -246,7 +253,17 @@ export default function CampaignForm() {
                   <label htmlFor="cf-country" className="text-xs font-medium text-[#181818]">
                     Country/region
                   </label>
-                  <select id="cf-country" name="country" defaultValue="India" className="mt-1 block h-11 w-full rounded border border-[#747474] bg-white px-3 text-sm">
+                  <select
+                    id="cf-country"
+                    name="country"
+                    value={country}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      setCountry(next);
+                      setPhoneCode(getPhoneCodeForCountry(next));
+                    }}
+                    className="mt-1 block h-11 w-full rounded border border-[#747474] bg-white px-3 text-sm"
+                  >
                     {contactCountries.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -264,9 +281,16 @@ export default function CampaignForm() {
                     Phone
                   </label>
                   <div className="mt-1 flex gap-1.5">
-                    <select name="phoneCode" defaultValue="IN (+91)" className="h-11 w-24 shrink-0 rounded border border-[#747474] bg-white px-1.5 text-xs">
+                    <select
+                      name="phoneCode"
+                      value={phoneCode}
+                      onChange={(event) => setPhoneCode(event.target.value)}
+                      className="h-11 w-32 shrink-0 rounded border border-[#747474] bg-white px-1.5 text-xs"
+                    >
                       {phoneCodes.map((entry) => (
-                        <option key={entry.label} value={entry.label}>{entry.label}</option>
+                        <option key={`${entry.iso}-${entry.country}`} value={entry.label}>
+                          {entry.fullLabel}
+                        </option>
                       ))}
                     </select>
                     <input id="cf-phone" name="phone" type="tel" className="h-11 min-w-0 flex-1 rounded border border-[#747474] px-3 text-sm" />

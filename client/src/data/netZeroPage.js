@@ -9,7 +9,7 @@ export const netZeroHero = {
     'Sustainability manager with emissions data and reporting visuals',
   primaryLabel: 'Watch demo',
   primaryHref:
-    'https://www.salesforce.com/net-zero/demos/net-zero-cloud/',
+    '/net-zero',
   secondaryLabel: 'Talk to an expert',
   secondaryHref: '/contact',
 };
@@ -88,7 +88,7 @@ export const netZeroProducts = [
     title: 'Net Zero Cloud',
     body:
       'Track and manage a carbon footprint, support ESG disclosure, and forecast emissions reductions.',
-    href: 'https://www.salesforce.com/net-zero/cloud/',
+    href: '/net-zero',
     label: 'Learn about Net Zero Cloud',
   },
   {
@@ -96,7 +96,7 @@ export const netZeroProducts = [
     title: 'Net Zero Marketplace',
     body:
       'Explore emissions-factor datasets through the Net Zero Marketplace.',
-    href: 'https://netzero.salesforce.com/s/',
+    href: '/products',
     label: 'Explore the marketplace',
   },
   {
@@ -104,7 +104,7 @@ export const netZeroProducts = [
     title: 'Net Zero Accelerators',
     body:
       'Explore partner-built solutions intended to help sustainability programs get started.',
-    href: 'https://netzero.salesforce.com/s/marketplace-articles-page/accelerators-MC7EKRYTEC2BE3DEXXZK3O4AGFX4',
+    href: '/products',
     label: 'Explore accelerators',
   },
 ];

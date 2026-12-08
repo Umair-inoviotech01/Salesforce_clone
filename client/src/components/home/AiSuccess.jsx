@@ -1,18 +1,5 @@
+import { Link } from 'react-router-dom';
 import { aiSuccessCards, aiSuccessIntro } from '../../data/homeAiSuccess.js';
-
-function ExternalIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5">
-      <path
-        d="M4 4h8v8M12 4 4 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function AiSuccess() {
   return (
@@ -40,16 +27,13 @@ function AiSuccess() {
                 >
                   {card.title}
                 </h3>
-                <a
-                  href={card.href}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to={card.href}
                   className="mt-auto inline-flex items-center gap-1 px-2 pt-6 pb-3 text-sm font-semibold underline underline-offset-2"
                   style={{ color: '#0b5fff' }}
                 >
                   {card.label}
-                  {card.showIcon ? <ExternalIcon /> : null}
-                </a>
+                </Link>
               </article>
             </li>
           ))}

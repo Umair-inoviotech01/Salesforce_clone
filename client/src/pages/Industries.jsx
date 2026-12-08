@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AskPiper from '../components/home/AskPiper.jsx';
 import { api } from '../lib/api.js';
-import { contactCountries, phoneCodes } from '../data/contactPage.js';
+import { contactCountries, getPhoneCodeForCountry, phoneCodes } from '../data/contactPage.js';
 import {
   industriesContact,
   industriesCustomerStories,
@@ -203,6 +203,8 @@ function FormField({ label, id, error, onChange, children }) {
 }
 
 function IndustriesContactForm() {
+  const [selectedCountry, setSelectedCountry] = useState('Pakistan');
+  const [selectedPhoneCode, setSelectedPhoneCode] = useState('PK (+92)');
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [apiError, setApiError] = useState('');
@@ -417,7 +419,12 @@ function IndustriesContactForm() {
                   <select
                     id="ind-country"
                     name="country"
-                    defaultValue="India"
+                    value={selectedCountry}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      setSelectedCountry(next);
+                      setSelectedPhoneCode(getPhoneCodeForCountry(next));
+                    }}
                     className={inputClass}
                   >
                     {contactCountries.map((country) => (
@@ -455,12 +462,13 @@ function IndustriesContactForm() {
                     <select
                       aria-label="Country dial code"
                       name="phoneCountry"
-                      defaultValue="IN (+91)"
-                      className="h-11 w-[7.25rem] shrink-0 rounded-md border border-[#c9c9c9] bg-white px-2 font-sans text-xs text-[#181818] outline-none focus-visible:border-[#066AFE] focus-visible:ring-2 focus-visible:ring-[#066AFE]"
+                      value={selectedPhoneCode}
+                      onChange={(event) => setSelectedPhoneCode(event.target.value)}
+                      className="h-11 w-[8.25rem] shrink-0 rounded-md border border-[#c9c9c9] bg-white px-2 font-sans text-xs text-[#181818] outline-none focus-visible:border-[#066AFE] focus-visible:ring-2 focus-visible:ring-[#066AFE]"
                     >
                       {phoneCodes.map((entry) => (
-                        <option key={entry.label} value={entry.label}>
-                          {entry.label}
+                        <option key={`${entry.iso}-${entry.country}`} value={entry.label}>
+                          {entry.fullLabel}
                         </option>
                       ))}
                     </select>

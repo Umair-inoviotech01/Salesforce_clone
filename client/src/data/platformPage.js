@@ -3,7 +3,7 @@ const cdn = (path) => `https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites
 export const platformAnnouncement = {
   body: 'Discover how AIforce brings trusted Salesforce data, workflows, and agents straight into your favorite AI interfaces.',
   label: "See what's new",
-  href: 'https://www.salesforce.com/news/stories/aiforce-announcement/',
+  href: '/company/newsroom',
 };
 
 export const platformHero = {
@@ -18,7 +18,7 @@ export const platformChangelog = [
     category: 'Data 360',
     title: 'Introducing Salesforce Data 360 Clean Rooms',
     date: 'February 2026',
-    href: 'https://www.salesforce.com/blog/introducing-data360-clean-rooms/',
+    href: '/learning/blogs',
     image: `${cdn('2026/02/image_931a48.webp')}?resize=768,432`,
     imageAlt: 'A screenshot of product UI from Data 360 Clean Rooms.',
   },
@@ -34,7 +34,7 @@ export const platformChangelog = [
     category: 'Developer',
     title: 'Build enterprise agents with Agentforce using Agent Script Recipes',
     date: 'December 2025',
-    href: 'https://www.salesforce.com/news/stories/trusted-ai-foundation-agentic-enterprise/',
+    href: '/company/newsroom',
   },
   {
     id: 'agentforce-vibes',
@@ -85,25 +85,25 @@ export const platformCapabilities = [
     id: 'agents',
     title: 'AI Agents',
     body: 'Build, deploy, and manage AI agents at scale with Salesforce Platform — connecting trusted data and business logic to drive real outcomes.',
-    href: 'https://www.salesforce.com/platform/agentforce-platform',
+    href: '/products/platform',
   },
   {
     id: 'metadata-data',
     title: 'Metadata & Data',
     body: 'Unify your enterprise data with Data 360’s trusted metadata and semantics for context, accuracy, and control across every workflow.',
-    href: 'https://www.salesforce.com/platform/metadata-data/',
+    href: '/products/platform',
   },
   {
     id: 'integration',
     title: 'Integration & Automation',
     body: 'Integrate and automate with Agentforce MuleSoft — securely connecting every system, API, agent, and workflow with built-in governance at scale.',
-    href: 'https://www.salesforce.com/platform/integration-automation/',
+    href: '/products/platform',
   },
   {
     id: 'security',
     title: 'Security, Privacy & Compliance',
     body: 'Protect every agent and workflow with built-in security, privacy, and compliance. Agentforce proactively detects threats, automates remediation, and enforces policy controls across the platform.',
-    href: 'https://www.salesforce.com/platform/security-privacy-compliance-platform/',
+    href: '/products/platform',
   },
   {
     id: 'analytics',
@@ -121,25 +121,25 @@ export const platformCapabilities = [
     id: 'devops',
     title: 'DevOps',
     body: 'Empower teams to build, test, and deploy AI-powered apps and agents securely at scale with Agentforce DevOps Center.',
-    href: 'https://www.salesforce.com/platform/devops/',
+    href: '/products/platform',
   },
   {
     id: 'websites',
     title: 'Websites & Custom Apps',
     body: 'Create branded websites, portals, and apps that securely connect to Salesforce data and deliver real-time experiences.',
-    href: 'https://www.salesforce.com/platform/websites-custom-apps/',
+    href: '/products/platform',
   },
   {
     id: 'ecosystem',
     title: 'Ecosystem',
     body: 'Extend your enterprise with an open ecosystem of trusted partners, apps, and integrations that scale with your business.',
-    href: 'https://www.salesforce.com/platform/ecosystem/',
+    href: '/products/platform',
   },
   {
     id: 'infrastructure',
     title: 'Infrastructure',
     body: 'Operate with confidence on Hyperforce—the secure, compliant, and high-performance foundation of the Salesforce Platform.',
-    href: 'https://www.salesforce.com/platform/infrastructure/',
+    href: '/products/platform',
   },
 ];
 
@@ -157,7 +157,7 @@ export const platformCustomerStory = {
   quote: 'We chose Salesforce because of the power of the platform. That platform is expansive. That platform is trusted. That platform allows us to innovate very quickly across all of our customer bases.',
   name: 'Anthony Moisant',
   role: 'Chief Information Officer, Indeed',
-  href: 'https://www.salesforce.com/customer-stories/indeed/',
+  href: '/customer-stories/indeed',
 };
 
 export const platformResources = [
@@ -167,7 +167,7 @@ export const platformResources = [
     title: "Why your architecture will define your agentic enterprise: The CIO's guide for building an enterprise where AI agents can act across the business.",
     image: cdn('2026/03/SFC-OG-Image-for-Form-Transparent-1440x810-1_419462.webp'),
     imageAlt: 'Cover of The Invisible Advantage Report',
-    href: 'https://www.salesforce.com/platform/resources/8-design-principles-agentic-architecture/',
+    href: '/products/platform',
     label: 'Learn more',
   },
   {
@@ -176,7 +176,7 @@ export const platformResources = [
     title: 'A survey of over 4,000 global IT leaders reveals trends, priorities, and challenges shaping business and IT.',
     image: cdn('2025/10/homepage-state-of-it-rounded-2x-1.png'),
     imageAlt: 'State of IT report graphic',
-    href: 'https://www.salesforce.com/form/platform/4th-state-of-it-ai-and-app-development/',
+    href: '/form/platform/4th-state-of-it-ai-and-app-development',
     label: 'Learn more',
   },
 ];
@@ -188,7 +188,7 @@ export const platformDeveloperTools = [
     title: 'Learn about Salesforce development from the experts.',
     image: cdn('2025/10/homepage-dev-center-2x.webp'),
     imageAlt: 'Salesforce Developers graphic',
-    href: 'https://developer.salesforce.com/',
+    href: '/learning/developer-docs',
     label: 'Learn more',
   },
   {
@@ -197,7 +197,7 @@ export const platformDeveloperTools = [
     title: 'Discover Salesforce APIs & put them to work.',
     image: cdn('2025/10/homepage-apis-2x.webp'),
     imageAlt: 'Developer writing code',
-    href: 'https://developer.salesforce.com/docs/apis',
+    href: '/learning/developer-docs',
     label: 'Learn more',
   },
   {
@@ -206,7 +206,7 @@ export const platformDeveloperTools = [
     title: 'Explore reference code with our collection of open-source sample apps.',
     image: cdn('2025/10/homepage-code-samples-2x.webp'),
     imageAlt: 'Code displayed on a screen',
-    href: 'https://developer.salesforce.com/sample-apps',
+    href: '/learning/developer-docs',
     label: 'Learn more',
   },
 ];
@@ -217,7 +217,7 @@ export const platformCommunity = [
     eyebrow: 'Trailblazer Community',
     title: 'Collaborate with Salesforce customers, partners, and product experts.',
     image: cdn('2025/10/ngp-platform__Trailblazer-Community.png'),
-    href: 'https://trailblazers.salesforce.com/featuredgroups?&utm_source=salesforce&utm_medium=web-homepage-hero&utm_campaign=trailblazer_community',
+    href: '/support/communities',
     label: 'Learn more',
   },
   {
@@ -226,7 +226,7 @@ export const platformCommunity = [
     title: 'Skill up for the future from anywhere with Trailhead.',
     image: cdn('2025/10/ngp-platform__Trailhead.png'),
     imageAlt: 'Trailblazer community members',
-    href: 'https://trailhead.salesforce.com/',
+    href: '/learning/trailhead',
     label: 'Learn more',
   },
   {
@@ -235,7 +235,7 @@ export const platformCommunity = [
     title: 'Catch up on all the innovation from Dreamforce.',
     image: cdn('2025/10/homepage-dreamforce-short-rounded-2x-3.png'),
     imageAlt: 'Camp Trailhead at Dreamforce',
-    href: 'https://www.salesforce.com/dreamforce/',
+    href: '/events/dreamforce',
     label: 'Learn more',
   },
 ];
