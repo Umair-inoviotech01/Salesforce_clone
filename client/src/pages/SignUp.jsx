@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
+import { saveSession } from '../lib/session.js';
 
 const LOGO_SRC =
   'https://a.sfdcstatic.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg';
@@ -56,12 +57,8 @@ export default function SignUp() {
         password,
         method: 'Trailblazer',
       });
-      navigate('/verify-email', {
-        state: {
-          email: res.data.email,
-          devCode: res.data.devCode || '',
-        },
-      });
+      saveSession({ ...res.data.user, method: 'Trailblazer', provider: 'Email' }, true);
+      navigate('/account');
     } catch (err) {
       if (err?.errors) setErrors(err.errors);
       setApiError(err?.message || 'Unable to create your account right now.');
@@ -85,7 +82,7 @@ export default function SignUp() {
             Sign up for your Trailblazer account.
           </h1>
           <p className="mt-2.5 text-center text-sm text-[#444]">
-            Create your account and verify your email with a single-use code.
+            Create your account with your business email and a password.
           </p>
 
           <div className="mt-6">

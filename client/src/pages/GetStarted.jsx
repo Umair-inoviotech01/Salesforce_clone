@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
+import { saveSession } from '../lib/session.js';
 
 const LOGO_SRC =
   'https://c.salesforce.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg';
@@ -114,14 +115,13 @@ export default function GetStarted() {
         })
         .catch(() => {});
 
-      navigate('/verify-email', {
-        state: {
-          email: res.data.email,
-          devCode: res.data.devCode || '',
-        },
-      });
+      saveSession(
+        { ...res.data.user, method: 'Starter Free Trial', provider: 'Email' },
+        true,
+      );
+      navigate('/account');
     } catch (err) {
-      setError(err?.message || 'Unable to send verification code right now.');
+      setError(err?.message || 'Unable to register that email right now.');
     } finally {
       setSubmitting(false);
     }

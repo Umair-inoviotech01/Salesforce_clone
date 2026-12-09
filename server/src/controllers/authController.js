@@ -1,11 +1,27 @@
-import crypto from 'node:crypto';
-import { sendVerificationEmail } from '../config/mailer.js';
-import { signToken } from '../middleware/auth.js';
-import { isValidEmail } from '../middleware/validate.js';
+import { emailFormatError, passwordError } from '../middleware/validate.js';
 import { User } from '../models/User.js';
 
-function generateSingleUseCode() {
-  return String(crypto.randomInt(100000, 1000000));
+const DOMAIN_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+
+function sendAuthSuccess(res, status, message, user) {
+  return res.status(status).json({
+    success: true,
+    message,
+    data: {
+      requiresVerification: false,
+      email: user.email,
+      registered: true,
+      user: user.toPublicJSON(),
+    },
+  });
+}
+
+function validationError(res, message, field) {
+  return res.status(400).json({
+    success: false,
+    message,
+    ...(field ? { errors: { [field]: message } } : {}),
+  });
 }
 
 export async function register(req, res, next) {
@@ -22,25 +38,15 @@ export async function register(req, res, next) {
       locale = 'en-in',
     } = req.body || {};
 
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Enter valid email address.',
-        errors: { email: 'Enter valid email address.' },
-      });
-    }
+    const emailError = emailFormatError(email);
+    if (emailError) return validationError(res, emailError, 'email');
 
-    if (typeof password !== 'string' || password.length < 6) {
-      return res.status(400).json({
-        success: false,
-        message: 'Password must be at least 6 characters.',
-        errors: { password: 'Password must be at least 6 characters.' },
-      });
-    }
+    const pwError = passwordError(password);
+    if (pwError) return validationError(res, pwError, 'password');
 
     const normalizedEmail = email.trim().toLowerCase();
-    const existing = await User.findOne({ email: normalizedEmail });
-    if (existing) {
+    const existing = await User.findOne({ email: normalizedEmail }).select('+passwordHash');
+    if (existing?.passwordHash) {
       return res.status(409).json({
         success: false,
         message: 'An account with this email already exists.',
@@ -48,42 +54,32 @@ export async function register(req, res, next) {
       });
     }
 
-    const code = generateSingleUseCode();
-    const user = new User({
-      email: normalizedEmail,
-      username: (username || normalizedEmail).trim().toLowerCase(),
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      company: company.trim(),
-      authMethod: method,
-      provider,
-      locale,
-      isEmailVerified: false,
-      lastLoginAt: new Date(),
-    });
+    const user =
+      existing ||
+      new User({
+        email: normalizedEmail,
+        username: String(username || normalizedEmail).trim().toLowerCase(),
+      });
+
+    user.firstName = String(firstName).trim();
+    user.lastName = String(lastName).trim();
+    user.company = String(company).trim();
+    user.authMethod = method;
+    user.provider = provider;
+    user.locale = String(locale || 'en-in').trim().toLowerCase() || 'en-in';
+    user.accountStatus = 'registered';
+    user.isEmailVerified = true;
+    user.lastLoginAt = new Date();
+    if (!user.username) user.username = normalizedEmail;
     await user.setPassword(password);
-    await user.setVerificationCode(code);
     await user.save();
 
-    const mailResult = await sendVerificationEmail({
-      to: normalizedEmail,
-      code,
-      firstName: user.firstName,
-    });
-
-    const token = signToken(user);
-    return res.status(201).json({
-      success: true,
-      message: 'Account created. Check your inbox for your single-use verification code.',
-      data: {
-        requiresVerification: true,
-        email: normalizedEmail,
-        emailDelivered: mailResult.delivered,
-        ...(mailResult.devMode && process.env.NODE_ENV !== 'production' ? { devCode: code } : {}),
-        token,
-        user: user.toPublicJSON(),
-      },
-    });
+    return sendAuthSuccess(
+      res,
+      existing ? 200 : 201,
+      'Account registered.',
+      user,
+    );
   } catch (error) {
     return next(error);
   }
@@ -98,151 +94,60 @@ export async function requestVerificationCode(req, res, next) {
       locale = 'en-in',
     } = req.body || {};
 
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
+    const emailError = emailFormatError(email);
+    if (emailError) return validationError(res, emailError, 'email');
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const isGetStarted = method === 'Starter Free Trial';
+    let user = await User.findOne({ email: normalizedEmail });
+
+    if (!user && !isGetStarted) {
+      return res.status(404).json({
         success: false,
-        message: 'Enter valid email address.',
-        errors: { email: 'Enter valid email address.' },
+        message: 'No account found for that email. Sign up or get started first.',
       });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const code = generateSingleUseCode();
-
-    let user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       user = new User({
         email: normalizedEmail,
         username: normalizedEmail,
-        authMethod: method,
-        provider,
-        locale,
-        isEmailVerified: false,
-      });
-    } else {
-      user.authMethod = method;
-      user.provider = provider;
-    }
-
-    await user.setVerificationCode(code);
-    await user.save();
-
-    const mailResult = await sendVerificationEmail({
-      to: normalizedEmail,
-      code,
-      firstName: user.firstName,
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: `We sent a single-use code to ${normalizedEmail}.`,
-      data: {
-        requiresVerification: true,
-        email: normalizedEmail,
-        emailDelivered: mailResult.delivered,
-        ...(mailResult.devMode && process.env.NODE_ENV !== 'production' ? { devCode: code } : {}),
-      },
-    });
-  } catch (error) {
-    return next(error);
-  }
-}
-
-export async function verifyEmail(req, res, next) {
-  try {
-    const email = String(req.body?.email ?? '').trim().toLowerCase();
-    const code = String(req.body?.code ?? '').replace(/\D/g, '');
-
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Enter valid email address.',
+        locale: String(locale || 'en-in').trim().toLowerCase() || 'en-in',
       });
     }
 
-    if (code.length !== 6) {
-      return res.status(400).json({
-        success: false,
-        message: 'Enter the 6-digit single-use code sent to your email.',
-      });
-    }
-
-    const user = await User.findOne({ email }).select('+verificationCodeHash');
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'No account found for that email address.',
-      });
-    }
-
-    const valid = await user.compareVerificationCode(code);
-    if (!valid) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid or expired single-use code. Request a new code and try again.',
-      });
-    }
-
+    user.authMethod = method;
+    user.provider = provider;
+    user.accountStatus = 'registered';
     user.isEmailVerified = true;
-    user.verificationCodeHash = null;
-    user.verificationExpiresAt = null;
     user.lastLoginAt = new Date();
     await user.save();
 
-    const token = signToken(user);
-    return res.status(200).json({
-      success: true,
-      message: 'Email verified successfully.',
-      data: {
-        token,
-        user: user.toPublicJSON(),
-      },
-    });
+    return sendAuthSuccess(
+      res,
+      200,
+      isGetStarted
+        ? 'You are registered for the Starter free trial.'
+        : 'Logged in successfully.',
+      user,
+    );
   } catch (error) {
     return next(error);
   }
 }
 
-export async function resendVerification(req, res, next) {
-  try {
-    const email = String(req.body?.email ?? '').trim().toLowerCase();
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Enter valid email address.',
-      });
-    }
+export async function verifyEmail(_req, res) {
+  return res.status(400).json({
+    success: false,
+    message: 'Email verification is not used. Sign up or log in with your email and password.',
+  });
+}
 
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'No account found for that email address.',
-      });
-    }
-
-    const code = generateSingleUseCode();
-    await user.setVerificationCode(code);
-    await user.save();
-
-    const mailResult = await sendVerificationEmail({
-      to: email,
-      code,
-      firstName: user.firstName,
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: `A new single-use code has been sent to ${email}.`,
-      data: {
-        email,
-        emailDelivered: mailResult.delivered,
-        ...(mailResult.devMode && process.env.NODE_ENV !== 'production' ? { devCode: code } : {}),
-      },
-    });
-  } catch (error) {
-    return next(error);
-  }
+export async function resendVerification(_req, res) {
+  return res.status(400).json({
+    success: false,
+    message: 'Verification email is not sent.',
+  });
 }
 
 export async function login(req, res, next) {
@@ -256,163 +161,56 @@ export async function login(req, res, next) {
     } = req.body || {};
 
     const identifier = String(username || email || '').trim().toLowerCase();
-    if (!identifier || !password) {
+    if (!identifier || typeof password !== 'string' || !password) {
       return res.status(400).json({
         success: false,
         message: 'Please enter your username and password.',
       });
     }
 
+    if (identifier.includes('@')) {
+      const emailError = emailFormatError(identifier);
+      if (emailError) return validationError(res, emailError, 'email');
+    }
+
     const existing = await User.findOne({
       $or: [{ email: identifier }, { username: identifier }],
     }).select('+passwordHash');
 
-    if (!existing) {
+    if (!existing?.passwordHash) {
       return res.status(401).json({
         success: false,
         message:
-          "Please check your username and password. If you still can't log in, contact your Salesforce administrator or sign up for a new account.",
+          "Please check your username and password. If you still can't log in, sign up for an account.",
       });
     }
 
-    if (existing.passwordHash) {
-      const matches = await existing.comparePassword(String(password));
-      if (!matches) {
-        return res.status(401).json({
-          success: false,
-          message:
-            "Please check your username and password. If you still can't log in, contact your Salesforce administrator.",
-        });
-      }
-    } else {
-      await existing.setPassword(String(password));
+    const matches = await existing.comparePassword(password);
+    if (!matches) {
+      return res.status(401).json({
+        success: false,
+        message:
+          "Please check your username and password. If you still can't log in, contact your Salesforce administrator.",
+      });
     }
 
     existing.authMethod = method;
     existing.provider = provider;
+    existing.accountStatus = 'registered';
     existing.lastLoginAt = new Date();
     await existing.save();
 
-    const token = signToken(existing);
-    return res.status(200).json({
-      success: true,
-      message: 'Logged in successfully.',
-      data: {
-        token,
-        user: existing.toPublicJSON(),
-      },
-    });
+    return sendAuthSuccess(res, 200, 'Logged in successfully.', existing);
   } catch (error) {
     return next(error);
   }
 }
 
-export async function googleLogin(req, res, next) {
-  try {
-    const credential = String(req.body?.credential ?? '').trim();
-    const accessToken = String(req.body?.accessToken ?? '').trim();
-    const method = String(req.body?.method ?? 'Trailblazer').trim();
-
-    if (!credential && !accessToken) {
-      return res.status(400).json({
-        success: false,
-        message: 'Google authentication token is required.',
-      });
-    }
-
-    let googleProfile = null;
-    if (credential) {
-      const verifyRes = await fetch(
-        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
-      );
-      if (!verifyRes.ok) {
-        return res.status(401).json({
-          success: false,
-          message: 'Invalid or expired Google credential.',
-        });
-      }
-      const payload = await verifyRes.json();
-      const expectedClientId = process.env.GOOGLE_CLIENT_ID?.trim();
-      if (expectedClientId && payload.aud !== expectedClientId) {
-        return res.status(401).json({
-          success: false,
-          message: 'Google token audience mismatch.',
-        });
-      }
-      googleProfile = {
-        sub: payload.sub,
-        email: payload.email,
-        firstName: payload.given_name || '',
-        lastName: payload.family_name || '',
-        avatar: payload.picture || '',
-      };
-    } else {
-      const infoRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { Authorization: `Bearer ${accessToken}` },
-      });
-      if (!infoRes.ok) {
-        return res.status(401).json({
-          success: false,
-          message: 'Unable to verify Google access token.',
-        });
-      }
-      const payload = await infoRes.json();
-      googleProfile = {
-        sub: payload.sub,
-        email: payload.email,
-        firstName: payload.given_name || '',
-        lastName: payload.family_name || '',
-        avatar: payload.picture || '',
-      };
-    }
-
-    if (!googleProfile?.email || !isValidEmail(googleProfile.email)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Google account did not provide a valid email address.',
-      });
-    }
-
-    const normalizedEmail = googleProfile.email.trim().toLowerCase();
-    let user = await User.findOne({ email: normalizedEmail });
-
-    if (!user) {
-      user = await User.create({
-        email: normalizedEmail,
-        username: normalizedEmail,
-        firstName: googleProfile.firstName,
-        lastName: googleProfile.lastName,
-        avatar: googleProfile.avatar,
-        googleId: googleProfile.sub,
-        authMethod: method,
-        provider: 'Google',
-        isEmailVerified: true,
-        lastLoginAt: new Date(),
-      });
-    } else {
-      if (googleProfile.firstName && !user.firstName) user.firstName = googleProfile.firstName;
-      if (googleProfile.lastName && !user.lastName) user.lastName = googleProfile.lastName;
-      if (googleProfile.avatar) user.avatar = googleProfile.avatar;
-      if (googleProfile.sub) user.googleId = googleProfile.sub;
-      user.authMethod = method;
-      user.provider = 'Google';
-      user.isEmailVerified = true;
-      user.lastLoginAt = new Date();
-      await user.save();
-    }
-
-    const token = signToken(user);
-    return res.status(200).json({
-      success: true,
-      message: 'Signed in with Google.',
-      data: {
-        token,
-        user: user.toPublicJSON(),
-      },
-    });
-  } catch (error) {
-    return next(error);
-  }
+export async function googleLogin(_req, res) {
+  return res.status(400).json({
+    success: false,
+    message: 'Google sign-in is not used. Continue on the signup page.',
+  });
 }
 
 export async function ssoLogin(req, res, next) {
@@ -432,48 +230,36 @@ export async function ssoLogin(req, res, next) {
       .replace(/^https?:\/\//i, '')
       .replace(/\.my\.salesforce\.com.*$/i, '');
 
-    if (method === 'Salesforce Custom Domain' && cleanDomain && !normalizedEmail) {
-      normalizedEmail = `admin@${cleanDomain}.my.salesforce.com`;
+    if (method === 'Salesforce Custom Domain') {
+      if (!cleanDomain || !DOMAIN_LABEL.test(cleanDomain)) {
+        return validationError(res, 'Enter a valid custom domain name.', 'customDomain');
+      }
+      if (!normalizedEmail) {
+        normalizedEmail = `admin@${cleanDomain}.my.salesforce.com`;
+      }
     }
 
-    if (!isValidEmail(normalizedEmail)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Enter valid email address.',
-        errors: { email: 'Enter valid email address.' },
-      });
-    }
+    const emailError = emailFormatError(normalizedEmail);
+    if (emailError) return validationError(res, emailError, 'email');
 
     let user = await User.findOne({ email: normalizedEmail });
     if (!user) {
-      user = await User.create({
+      user = new User({
         email: normalizedEmail,
         username: cleanDomain ? `${cleanDomain}.my.salesforce.com` : normalizedEmail,
-        authMethod: method,
-        provider,
-        customDomain: cleanDomain,
-        locale,
-        isEmailVerified: provider !== 'Email',
-        lastLoginAt: new Date(),
+        locale: String(locale || 'en-in').trim().toLowerCase() || 'en-in',
       });
-    } else {
-      user.authMethod = method;
-      user.provider = provider;
-      if (cleanDomain) user.customDomain = cleanDomain;
-      if (provider !== 'Email') user.isEmailVerified = true;
-      user.lastLoginAt = new Date();
-      await user.save();
     }
 
-    const token = signToken(user);
-    return res.status(200).json({
-      success: true,
-      message: 'Signed in successfully.',
-      data: {
-        token,
-        user: user.toPublicJSON(),
-      },
-    });
+    user.authMethod = method;
+    user.provider = provider;
+    if (cleanDomain) user.customDomain = cleanDomain;
+    user.accountStatus = 'registered';
+    user.isEmailVerified = true;
+    user.lastLoginAt = new Date();
+    await user.save();
+
+    return sendAuthSuccess(res, 200, 'Signed in successfully.', user);
   } catch (error) {
     return next(error);
   }
@@ -485,13 +271,14 @@ export async function forgotPassword(req, res, next) {
     if (!identifier) {
       return res.status(400).json({
         success: false,
-        message: 'Enter your username to reset your password.',
+        message: 'Enter your username to continue.',
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: `If an account exists for ${identifier}, reset instructions have been sent.`,
+      message:
+        'Password reset email is not sent. Log in with the username and password you registered.',
     });
   } catch (error) {
     return next(error);

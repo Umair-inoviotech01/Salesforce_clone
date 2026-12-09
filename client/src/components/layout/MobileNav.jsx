@@ -115,7 +115,7 @@ function MobileUtility({ onClose }) {
         <span aria-hidden="true">{openId === 'locale' ? '▾' : '▸'}</span>
       </button>
       {openId === 'locale' ? (
-        <div className="space-y-3 pl-2">
+        <div data-no-translate className="space-y-3 pl-2">
           {languageMenu.map((group) => (
             <div key={group.id}>
               <p className="text-xs font-semibold tracking-wide text-[#706e6b] uppercase">{group.label}</p>

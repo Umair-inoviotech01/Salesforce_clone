@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
+import { saveSession } from '../lib/session.js';
 
 const LOGO_SRC =
   'https://a.sfdcstatic.com/digital/@sfdc-www-emu/idx-assets/v1-stable/images/salesforce_logo.svg';
@@ -61,7 +62,7 @@ export default function TrailblazerLogin() {
     }
     setSelectedProvider(account.label);
     setInfo(
-      `Enter your ${account.label} business email below to receive a single-use verification code.`,
+      `Enter your ${account.label} business email below to continue.`,
     );
     emailInputRef.current?.focus();
   }
@@ -82,14 +83,10 @@ export default function TrailblazerLogin() {
         method: 'Trailblazer',
         provider: selectedProvider,
       });
-      navigate('/verify-email', {
-        state: {
-          email: res.data.email,
-          devCode: res.data.devCode || '',
-        },
-      });
+      saveSession({ ...res.data.user, method: 'Trailblazer', provider: selectedProvider }, true);
+      navigate('/account');
     } catch (err) {
-      setError(err?.message || 'Unable to send verification code right now.');
+      setError(err?.message || 'Unable to log in right now.');
     } finally {
       setSubmitting(false);
     }
@@ -193,7 +190,7 @@ export default function TrailblazerLogin() {
               disabled={submitting}
               className="mt-5 w-full rounded-full bg-[#066afe] py-3 font-display text-[15px] font-semibold text-white transition-colors hover:bg-[#0155cc] disabled:cursor-not-allowed disabled:opacity-65"
             >
-              {submitting ? 'Sending code...' : 'Next'}
+              {submitting ? 'Continuing...' : 'Next'}
             </button>
           </form>
 

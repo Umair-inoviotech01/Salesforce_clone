@@ -83,6 +83,11 @@ const userSchema = new mongoose.Schema(
       sparse: true,
       default: undefined,
     },
+    accountStatus: {
+      type: String,
+      enum: ['registered'],
+      default: 'registered',
+    },
     isEmailVerified: {
       type: Boolean,
       default: false,
@@ -140,6 +145,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     customDomain: this.customDomain,
     locale: this.locale,
     avatar: this.avatar || '',
+    status: this.accountStatus || 'registered',
     isEmailVerified: Boolean(this.isEmailVerified),
     lastLoginAt: this.lastLoginAt,
     createdAt: this.createdAt,

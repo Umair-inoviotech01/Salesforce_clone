@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import PageTranslator from './lib/pageTranslate.js';
 import MainLayout from './layouts/MainLayout.jsx';
 import ErrorBoundary from './components/layout/ErrorBoundary.jsx';
 import Home from './pages/Home.jsx';
@@ -91,6 +92,7 @@ function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <ScrollToTop />
+        <PageTranslator />
         <Routes>
           <Route path="login" element={<Login />} />
           <Route path="signup" element={<SignUp />} />

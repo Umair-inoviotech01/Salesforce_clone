@@ -246,6 +246,7 @@ function Footer() {
             {regionsOpen ? (
               <div
                 id={regionId}
+                data-no-translate
                 className="border-sf-border absolute bottom-full z-20 mb-3 max-h-80 w-[min(100%,24rem)] overflow-y-auto rounded-lg border bg-white p-4 text-left shadow-xl md:w-[34rem]"
               >
                 <p className="text-sf-navy m-0 mb-3 text-sm font-bold">

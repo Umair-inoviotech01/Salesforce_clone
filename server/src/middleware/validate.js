@@ -1,7 +1,45 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DOMAIN_REGEX = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/;
 
 export function isValidEmail(value) {
-  return typeof value === 'string' && EMAIL_REGEX.test(value.trim());
+  return emailFormatError(value) === '';
+}
+
+export function emailFormatError(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return 'Enter valid email address.';
+  }
+
+  const email = value.trim().toLowerCase();
+  if (email.length > 254 || !EMAIL_REGEX.test(email)) {
+    return 'Enter valid email address.';
+  }
+
+  const domain = email.slice(email.lastIndexOf('@') + 1);
+  if (!DOMAIN_REGEX.test(domain)) {
+    return 'Enter an email address with a valid domain, such as name@company.com.';
+  }
+
+  return '';
+}
+
+export function passwordError(value) {
+  if (typeof value !== 'string' || value.length === 0) {
+    return 'Enter a password.';
+  }
+  if (value.length < 6) {
+    return 'Password must be at least 6 characters.';
+  }
+  if (value.length > 72) {
+    return 'Password must be 72 characters or fewer.';
+  }
+  if (/\s/.test(value)) {
+    return 'Password cannot contain spaces.';
+  }
+  if (!/[A-Za-z]/.test(value) || !/\d/.test(value)) {
+    return 'Password must include at least one letter and one number.';
+  }
+  return '';
 }
 
 export function isValidPhone(value) {

@@ -172,7 +172,7 @@ function Header() {
               <Chevron />
             </button>
             {utilityMenu === 'locale' ? (
-              <div className="absolute top-full right-0 z-50 w-[min(46rem,calc(100vw-2rem))] pt-2">
+              <div data-no-translate className="absolute top-full right-0 z-50 w-[min(46rem,calc(100vw-2rem))] pt-2">
               <div className="rounded-xl border border-[#e5e5e5] bg-white p-4 shadow-xl">
                 <div className="grid gap-4 sm:grid-cols-3">
                   {languageMenu.map((group) => (

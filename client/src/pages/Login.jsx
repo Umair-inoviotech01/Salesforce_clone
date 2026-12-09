@@ -48,14 +48,10 @@ export default function Login() {
         method: 'Salesforce',
         provider: 'Email',
       });
-      navigate('/verify-email', {
-        state: {
-          email: res.data.email,
-          devCode: res.data.devCode || '',
-        },
-      });
+      saveSession({ ...res.data.user, method: 'Salesforce', provider: 'Email' }, rememberEmail);
+      navigate('/account');
     } catch (err) {
-      setNotice(err?.message || 'Unable to send verification code right now.');
+      setNotice(err?.message || 'Unable to log in right now.');
     } finally {
       setSubmitting(false);
     }
