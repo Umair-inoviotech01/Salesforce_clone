@@ -90,7 +90,7 @@ function ScrollToTop() {
 function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'}>
         <ScrollToTop />
         <PageTranslator />
         <Routes>
