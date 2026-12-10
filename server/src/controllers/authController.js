@@ -3,6 +3,35 @@ import { User } from '../models/User.js';
 
 const DOMAIN_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
+function splitName(value) {
+  const parts = String(value || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return { firstName: '', lastName: '' };
+  if (parts.length === 1) return { firstName: parts[0], lastName: '' };
+  return { firstName: parts[0], lastName: parts.slice(1).join(' ') };
+}
+
+function resolveName(body = {}) {
+  const candidates = [
+    body.name,
+    body.fullName,
+    [body.firstName, body.lastName]
+      .map((part) => (typeof part === 'string' ? part.trim() : ''))
+      .filter(Boolean)
+      .join(' '),
+    body.username,
+  ];
+
+  for (const value of candidates) {
+    if (typeof value === 'string' && value.trim()) {
+      return value.trim();
+    }
+  }
+  return '';
+}
+
 function sendAuthSuccess(res, status, message, user) {
   return res.status(status).json({
     success: true,
@@ -30,6 +59,8 @@ export async function register(req, res, next) {
       email,
       username,
       password,
+      confirmPassword,
+      name,
       firstName = '',
       lastName = '',
       company = '',
@@ -43,6 +74,10 @@ export async function register(req, res, next) {
 
     const pwError = passwordError(password);
     if (pwError) return validationError(res, pwError, 'password');
+
+    if (confirmPassword !== undefined && String(confirmPassword) !== password) {
+      return validationError(res, 'Passwords do not match.', 'confirmPassword');
+    }
 
     const normalizedEmail = email.trim().toLowerCase();
     const existing = await User.findOne({ email: normalizedEmail }).select('+passwordHash');
@@ -61,8 +96,11 @@ export async function register(req, res, next) {
         username: String(username || normalizedEmail).trim().toLowerCase(),
       });
 
-    user.firstName = String(firstName).trim();
-    user.lastName = String(lastName).trim();
+    const resolvedName = resolveName({ name, firstName, lastName });
+    const nameParts = splitName(resolvedName);
+    user.name = resolvedName;
+    user.firstName = String(firstName).trim() || nameParts.firstName;
+    user.lastName = String(lastName).trim() || nameParts.lastName;
     user.company = String(company).trim();
     user.authMethod = method;
     user.provider = provider;
@@ -296,9 +334,14 @@ export async function getMe(req, res) {
 
 export async function updateProfile(req, res, next) {
   try {
-    const { firstName, lastName, company, locale } = req.body || {};
-    if (typeof firstName === 'string') req.user.firstName = firstName.trim();
-    if (typeof lastName === 'string') req.user.lastName = lastName.trim();
+    const { company, locale } = req.body || {};
+    const resolvedName = resolveName(req.body || {});
+    if (resolvedName) {
+      const nameParts = splitName(resolvedName);
+      req.user.name = resolvedName;
+      req.user.firstName = nameParts.firstName;
+      req.user.lastName = nameParts.lastName;
+    }
     if (typeof company === 'string') req.user.company = company.trim();
     if (typeof locale === 'string' && locale.trim()) {
       req.user.locale = locale.trim().toLowerCase();

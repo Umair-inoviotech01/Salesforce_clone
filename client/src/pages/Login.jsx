@@ -21,7 +21,7 @@ const freeCrmBenefits = [
 
 export default function Login() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState('email'); // 'email' | 'username' | 'domain' | 'forgot'
+  const [mode, setMode] = useState('username'); // 'username' | 'email' | 'domain' | 'forgot'
   const [rememberEmail, setRememberEmail] = useState(true);
   const [rememberUser, setRememberUser] = useState(false);
   const [customDomain, setCustomDomain] = useState('');
@@ -35,9 +35,9 @@ export default function Login() {
 
   async function handleEmailLogin(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const email = String(data.get('email') ?? '').trim();
-    const password = String(data.get('password') ?? '');
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get('email') ?? '').trim();
+    const password = String(formData.get('password') ?? '');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setNotice('Please enter a valid email address.');
       return;
@@ -52,18 +52,12 @@ export default function Login() {
       const res = await api.post('/api/auth/login', {
         email,
         password,
-        method: 'Salesforce',
-        provider: 'Email',
       });
       const { token, user } = res.data;
-      saveSession({ ...user, ...(token ? { token } : {}), method: 'Salesforce', provider: 'Email' }, rememberEmail);
+      saveSession({ ...user, token, method: 'Salesforce' }, rememberEmail);
       navigate('/account');
     } catch (err) {
-      setNotice(
-        err?.status === 401
-          ? 'Incorrect email or password. If you are new, create an account first.'
-          : err?.message || 'Unable to log in right now.',
-      );
+      setNotice(err?.message || 'Invalid email or password.');
     } finally {
       setSubmitting(false);
     }
@@ -106,41 +100,22 @@ export default function Login() {
       setNotice('Enter your custom domain name.');
       return;
     }
-    setSubmitting(true);
-    setNotice('');
-    try {
-      const res = await api.post('/api/auth/sso', {
-        customDomain: clean,
-        method: 'Salesforce Custom Domain',
-        provider: 'Custom Domain',
-      });
-      const { token, user } = res.data;
-      saveSession({ ...user, token, method: 'Salesforce Custom Domain' }, true);
-      navigate('/');
-    } catch (err) {
-      setNotice(err?.message || 'Unable to connect to custom domain.');
-    } finally {
-      setSubmitting(false);
-    }
+    setNotice(
+      `Custom domain "${clean}.my.salesforce.com" uses your Salesforce email and password. Sign in below.`,
+    );
+    setMode('username');
   }
 
   async function handleForgot(event) {
     event.preventDefault();
     const username = String(new FormData(event.currentTarget).get('forgotUsername') ?? '').trim();
     if (!username) {
-      setNotice('Enter your username to reset your password.');
+      setNotice('Enter your email address.');
       return;
     }
-    setSubmitting(true);
-    setNotice('');
-    try {
-      const res = await api.post('/api/auth/forgot-password', { username });
-      setNotice(res.message);
-    } catch (err) {
-      setNotice(err?.message || 'Unable to process reset request.');
-    } finally {
-      setSubmitting(false);
-    }
+    setNotice(
+      'Password reset emails are disabled. Please sign in with your registered password or create a new account.',
+    );
   }
 
   const sanitizedDomain =
@@ -213,7 +188,7 @@ export default function Login() {
                     disabled={submitting}
                     className="mt-4 w-full rounded bg-[#0070d2] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#005fb2] disabled:cursor-not-allowed disabled:opacity-65"
                   >
-                    {submitting ? 'Signing in...' : 'Log In'}
+                    {submitting ? 'Signing in...' : 'Continue'}
                   </button>
                 </form>
 

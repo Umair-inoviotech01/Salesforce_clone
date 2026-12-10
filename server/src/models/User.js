@@ -22,6 +22,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       select: false,
     },
+    name: {
+      type: String,
+      trim: true,
+      maxlength: 120,
+      default: '',
+    },
     firstName: {
       type: String,
       trim: true,
@@ -132,10 +138,17 @@ userSchema.methods.compareVerificationCode = async function compareVerificationC
 };
 
 userSchema.methods.toPublicJSON = function toPublicJSON() {
+  const fullName =
+    this.name ||
+    [this.firstName, this.lastName].filter(Boolean).join(' ').trim() ||
+    this.username ||
+    this.email;
+
   return {
     id: this._id,
     email: this.email,
     username: this.username || this.email,
+    name: fullName,
     firstName: this.firstName,
     lastName: this.lastName,
     company: this.company,

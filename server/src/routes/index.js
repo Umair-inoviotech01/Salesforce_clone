@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { createRateLimiter } from '../middleware/rateLimit.js';
 import authRoutes from './authRoutes.js';
 import chatRoutes from './chatRoutes.js';
+import crmRoutes from './crmRoutes.js';
 import customerStoryRoutes from './customerStoryRoutes.js';
 import eventRoutes from './eventRoutes.js';
 import faqRoutes from './faqRoutes.js';
@@ -54,5 +55,6 @@ router.use('/faqs', faqRoutes);
 router.use('/forms', leadLimiter, formCampaignRoutes);
 router.use('/search', searchRoutes);
 router.use('/chat', chatRoutes);
+router.use('/crm', crmRoutes);
 
 export default router;

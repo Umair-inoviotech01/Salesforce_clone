@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 import AuthLegalFooter from '../components/layout/AuthLegalFooter.jsx';
 import { api } from '../lib/api.js';
 import { saveSession } from '../lib/session.js';
@@ -32,6 +31,7 @@ export default function SignUp() {
     const company = String(data.get('company') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     const password = String(data.get('password') ?? '');
+    const confirmPassword = String(data.get('confirmPassword') ?? '');
 
     const nextErrors = {};
     if (!firstName) nextErrors.firstName = 'Enter first name.';
@@ -39,8 +39,11 @@ export default function SignUp() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = 'Enter valid email address.';
     }
-    if (password.length < 6 || password.length > 72 || /\s/.test(password) || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
-      nextErrors.password = 'Use 6–72 characters, with at least one letter and one number, and no spaces.';
+    if (password.length < 8) {
+      nextErrors.password = 'Password must be at least 8 characters.';
+    }
+    if (confirmPassword !== password) {
+      nextErrors.confirmPassword = 'Passwords do not match.';
     }
 
     setErrors(nextErrors);
@@ -50,38 +53,17 @@ export default function SignUp() {
     setSubmitting(true);
     try {
       const res = await api.post('/api/auth/register', {
+        name: `${firstName} ${lastName}`.trim(),
         firstName,
         lastName,
         company,
         email,
         password,
-        method: 'Trailblazer',
+        confirmPassword,
       });
-
-      let account = res.data?.user || null;
-      let token = res.data?.token || '';
-      if (!account?.email) {
-        // Some backend builds finish email verification before returning the user.
-        // Fall back to a password login so new accounts still sign in.
-        const loginRes = await api.post('/api/auth/login', {
-          email,
-          password,
-          method: 'Trailblazer',
-        });
-        account = loginRes.data?.user || null;
-        token = loginRes.data?.token || token;
-      }
-
-      if (!account?.email) {
-        setApiError('Account created, but automatic sign-in failed. Please log in with your new email and password.');
-        return;
-      }
-
-      saveSession(
-        { ...account, ...(token ? { token } : {}), method: 'Trailblazer', provider: 'Email' },
-        true,
-      );
-      navigate('/account');
+      const { token, user } = res.data;
+      saveSession({ ...user, token }, true);
+      navigate('/onboarding');
     } catch (err) {
       if (err?.errors) setErrors(err.errors);
       setApiError(err?.message || 'Unable to create your account right now.');
@@ -102,28 +84,13 @@ export default function SignUp() {
             className="mt-5 text-center font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.015em]"
             style={{ color: '#032d60' }}
           >
-            Sign up for your Trailblazer account.
+            Sign up for your Salesforce account.
           </h1>
           <p className="mt-2.5 text-center text-sm text-[#444]">
-            Create your account with your business email and a password.
+            Create your account with email and password to launch your Guided Setup right away.
           </p>
 
-          <div className="mt-6">
-            <GoogleSignInButton
-              label="Sign up with Google"
-              method="Trailblazer"
-              redirectTo="/account"
-              onError={(msg) => setApiError(msg)}
-            />
-          </div>
-
-          <div className="my-5 flex items-center gap-3 text-xs text-[#706e6b]">
-            <span className="h-px flex-1 bg-[#e5e5e5]" />
-            <span>Or</span>
-            <span className="h-px flex-1 bg-[#e5e5e5]" />
-          </div>
-
-          <form className="space-y-4" noValidate onSubmit={handleSubmit}>
+          <form className="mt-6 space-y-4" noValidate onSubmit={handleSubmit}>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="su-firstName" className="block text-sm font-medium text-[#181818]">
@@ -164,7 +131,7 @@ export default function SignUp() {
 
             <div>
               <label htmlFor="su-company" className="block text-sm font-medium text-[#181818]">
-                Company (Optional)
+                Company (optional)
               </label>
               <input
                 id="su-company"
@@ -183,7 +150,6 @@ export default function SignUp() {
                 name="email"
                 type="email"
                 autoComplete="email"
-                placeholder="name@business-email.com"
                 onChange={() => clearError('email')}
                 className="mt-1.5 block h-11 w-full rounded border border-[#747474] px-3 text-sm text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
               />
@@ -203,7 +169,7 @@ export default function SignUp() {
                 name="password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="At least 6 characters, with a letter and a number"
+                placeholder="At least 8 characters"
                 onChange={() => clearError('password')}
                 className="mt-1.5 block h-11 w-full rounded border border-[#747474] px-3 text-sm text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
               />
@@ -214,8 +180,30 @@ export default function SignUp() {
               ) : null}
             </div>
 
+            <div>
+              <label htmlFor="su-confirm" className="block text-sm font-medium text-[#181818]">
+                Confirm password
+              </label>
+              <input
+                id="su-confirm"
+                name="confirmPassword"
+                type="password"
+                autoComplete="new-password"
+                onChange={() => clearError('confirmPassword')}
+                className="mt-1.5 block h-11 w-full rounded border border-[#747474] px-3 text-sm text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
+              />
+              {errors.confirmPassword ? (
+                <p role="alert" className="mt-1 text-xs font-medium text-[#ba0517]">
+                  {errors.confirmPassword}
+                </p>
+              ) : null}
+            </div>
+
             {apiError ? (
-              <p role="alert" className="rounded-lg bg-[#fef1f2] px-3 py-2 text-xs font-medium text-[#ba0517]">
+              <p
+                role="alert"
+                className="rounded-lg border border-[#ba0517]/25 bg-[#fef1ee] px-3.5 py-2.5 text-xs font-medium text-[#ba0517]"
+              >
                 {apiError}
               </p>
             ) : null}
@@ -223,22 +211,21 @@ export default function SignUp() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 w-full rounded-full bg-[#066afe] py-3 font-display text-[15px] font-semibold text-white transition-colors hover:bg-[#0155cc] disabled:cursor-not-allowed disabled:opacity-65"
+              className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#066afe] text-sm font-bold text-white transition-colors hover:bg-[#022ac0] disabled:opacity-65"
             >
-              {submitting ? 'Creating account...' : 'Sign up for free'}
+              {submitting ? 'Creating account…' : 'Create account'}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-[#181818]">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-[#0176d3] underline underline-offset-2">
+            <Link to="/login" className="font-semibold text-[#0176d3] underline hover:text-[#032d60]">
               Log in
             </Link>
           </p>
         </div>
       </main>
-
-      <AuthLegalFooter theme="light" includeAddress />
+      <AuthLegalFooter theme="light" />
     </div>
   );
 }

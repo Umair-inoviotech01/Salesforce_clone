@@ -58,6 +58,7 @@ export function createApp() {
         '/api/forms',
         '/api/search',
         '/api/chat',
+        '/api/crm',
       ],
     });
   });
