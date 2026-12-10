@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../../lib/api.js';
+import { asset } from '../../lib/asset.js';
 import { useTranslation } from '../../lib/i18n.js';
 
 const PIPER_SESSION_KEY = 'sf-clone-piper-session';
@@ -174,7 +175,7 @@ function AskPiper() {
           <div className="flex-1 overflow-y-auto px-5 pb-4">
             <div className="relative overflow-hidden rounded-2xl bg-[#d7ecff]">
               <img
-                src="/assets/piper/piper-avatar.jpg"
+                src={asset('/assets/piper/piper-avatar.jpg')}
                 alt=""
                 className={`piper-idle h-auto w-full object-cover ${speaking ? 'piper-speaking' : ''}`}
               />

@@ -9,6 +9,8 @@
  * Temporary links: /preview/customers/{slug}
  */
 
+import { asset } from '../lib/asset.js';
+
 export const customerStories = [
   {
     id: 'pandora',
@@ -82,4 +84,9 @@ export const customerStories = [
     poster: { src: '/assets/stories/pearson-poster.jpg', alt: 'Pearson customer story' },
     logo: { src: '/assets/stories/pearson-logo.webp', alt: 'Pearson logo' },
   },
-];
+].map((story) => ({
+  ...story,
+  video: story.video ? asset(story.video) : story.video,
+  poster: { ...story.poster, src: asset(story.poster.src) },
+  logo: { ...story.logo, src: asset(story.logo.src) },
+}));
