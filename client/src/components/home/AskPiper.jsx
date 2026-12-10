@@ -56,7 +56,7 @@ function AskPiper() {
       .get(`/api/chat/${encodeURIComponent(sessionId)}`)
       .then((res) => {
         if (active && Array.isArray(res?.data?.messages) && res.data.messages.length > 0) {
-          setMessages(localizeHistory(res.data.messages, pathname));
+          setMessages(res.data.messages);
         }
       })
       .catch(() => {});
@@ -90,7 +90,8 @@ function AskPiper() {
 
       const provider = res?.data?.provider;
       const serverReply = res?.data?.reply?.text?.trim();
-      const useServerReply = provider === 'openai' && Boolean(serverReply);
+      const useServerReply =
+        (provider === 'gemini' || provider === 'openai') && Boolean(serverReply);
       const replyText = useServerReply ? serverReply : localReply;
 
       if (Array.isArray(res?.data?.messages) && res.data.messages.length > 0) {
