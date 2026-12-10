@@ -39,8 +39,8 @@ export default function SignUp() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = 'Enter valid email address.';
     }
-    if (password.length < 6) {
-      nextErrors.password = 'Password must be at least 6 characters.';
+    if (password.length < 6 || password.length > 72 || /\s/.test(password) || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      nextErrors.password = 'Use 6–72 characters, with at least one letter and one number, and no spaces.';
     }
 
     setErrors(nextErrors);
@@ -180,7 +180,7 @@ export default function SignUp() {
                 name="password"
                 type="password"
                 autoComplete="new-password"
-                placeholder="At least 6 characters"
+                placeholder="At least 6 characters, with a letter and a number"
                 onChange={() => clearError('password')}
                 className="mt-1.5 block h-11 w-full rounded border border-[#747474] px-3 text-sm text-[#181818] outline-none focus-visible:border-[#0176d3] focus-visible:ring-2 focus-visible:ring-[#0176d3]/30"
               />

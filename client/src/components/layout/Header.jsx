@@ -29,20 +29,16 @@ function Header() {
   const { t, locale, setLocale } = useTranslation();
 
   const hasSession = Boolean(session);
-  const sessionToken = session?.token || '';
+  const sessionId = session?.id || '';
 
   useEffect(() => {
-    if (!hasSession) return undefined;
-    if (!sessionToken) {
-      clearSession();
-      return undefined;
-    }
+    if (!hasSession || !sessionId) return undefined;
     let active = true;
     api
       .get('/api/auth/me')
       .then((res) => {
         if (active && res?.data?.user) {
-          saveSession({ ...res.data.user, token: sessionToken }, true);
+          saveSession({ ...res.data.user }, true);
         }
       })
       .catch((err) => {
@@ -53,7 +49,7 @@ function Header() {
     return () => {
       active = false;
     };
-  }, [hasSession, sessionToken]);
+  }, [hasSession, sessionId]);
 
   const openItem = primaryNav.find((item) => item.id === openMenuId) ?? null;
 

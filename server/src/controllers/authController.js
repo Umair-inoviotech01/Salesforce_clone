@@ -102,9 +102,9 @@ export async function requestVerificationCode(req, res, next) {
     let user = await User.findOne({ email: normalizedEmail });
 
     if (!user && !isGetStarted) {
-      return res.status(404).json({
+      return res.status(400).json({
         success: false,
-        message: 'No account found for that email. Sign up or get started first.',
+        message: 'No account found for that email. Sign up first, then log in.',
       });
     }
 

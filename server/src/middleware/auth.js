@@ -1,11 +1,40 @@
-export async function protect(_req, res) {
-  return res.status(401).json({
-    success: false,
-    message: 'Sign in with your email and password. Token authentication is not used.',
-  });
+import mongoose from 'mongoose';
+import { User } from '../models/User.js';
+
+export async function protect(req, res, next) {
+  try {
+    const userId = String(req.get('x-user-id') || '').trim();
+    if (!mongoose.isValidObjectId(userId)) {
+      return res.status(401).json({
+        success: false,
+        message: 'Sign in to continue.',
+      });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Sign in to continue.',
+      });
+    }
+
+    req.user = user;
+    return next();
+  } catch (error) {
+    return next(error);
+  }
 }
 
-export async function optionalAuth(_req, _res, next) {
+export async function optionalAuth(req, _res, next) {
+  try {
+    const userId = String(req.get('x-user-id') || '').trim();
+    if (mongoose.isValidObjectId(userId)) {
+      req.user = await User.findById(userId);
+    }
+  } catch {
+    req.user = null;
+  }
   return next();
 }
 

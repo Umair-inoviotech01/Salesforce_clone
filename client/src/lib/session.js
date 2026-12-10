@@ -41,12 +41,12 @@ export function saveLocale(id) {
   window.dispatchEvent(new Event('sf-locale'));
 
   const session = readSession();
-  if (session?.token) {
+  if (session?.id) {
     fetch('/api/auth/locale', {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${session.token}`,
+        'X-User-Id': session.id,
       },
       body: JSON.stringify({ locale: id }),
     }).catch(() => {});

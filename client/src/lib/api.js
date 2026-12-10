@@ -23,8 +23,8 @@ export async function apiRequest(path, options = {}) {
   if (body !== undefined && !(body instanceof FormData)) {
     requestHeaders['Content-Type'] = 'application/json';
   }
-  if (session?.token && !requestHeaders.Authorization) {
-    requestHeaders.Authorization = `Bearer ${session.token}`;
+  if (session?.id && !requestHeaders['X-User-Id']) {
+    requestHeaders['X-User-Id'] = session.id;
   }
 
   let response;

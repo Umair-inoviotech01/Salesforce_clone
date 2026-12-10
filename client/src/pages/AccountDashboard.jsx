@@ -14,7 +14,7 @@ export default function AccountDashboard() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  const sessionToken = session?.token || '';
+  const sessionId = session?.id || '';
   const hasSession = Boolean(session);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function AccountDashboard() {
         if (!active) return;
         if (meRes?.data?.user) {
           setProfile(meRes.data.user);
-          saveSession({ ...meRes.data.user, token: sessionToken }, true);
+          saveSession({ ...meRes.data.user }, true);
         }
         if (Array.isArray(leadsRes?.data?.items)) {
           setLeads(leadsRes.data.items);
@@ -46,7 +46,7 @@ export default function AccountDashboard() {
     return () => {
       active = false;
     };
-  }, [navigate, hasSession, sessionToken]);
+  }, [navigate, hasSession, sessionId]);
 
   if (!session) return null;
 
@@ -63,7 +63,7 @@ export default function AccountDashboard() {
         company: String(data.get('company') ?? '').trim(),
       });
       setProfile(res.data.user);
-      saveSession({ ...res.data.user, token: session.token }, true);
+      saveSession({ ...res.data.user }, true);
       setMessage('Your Trailblazer profile has been updated.');
     } catch (err) {
       setError(err?.message || 'Unable to update profile.');
