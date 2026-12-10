@@ -26,6 +26,9 @@ export async function apiRequest(path, options = {}) {
   if (session?.id && !requestHeaders['X-User-Id']) {
     requestHeaders['X-User-Id'] = session.id;
   }
+  if (session?.token && !requestHeaders.Authorization) {
+    requestHeaders.Authorization = `Bearer ${session.token}`;
+  }
 
   let response;
   try {

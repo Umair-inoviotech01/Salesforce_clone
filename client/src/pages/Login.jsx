@@ -48,6 +48,12 @@ export default function Login() {
         method: 'Salesforce',
         provider: 'Email',
       });
+      if (!res.data?.user?.email) {
+        setNotice(
+          'Email verification is not configured on the server yet, so this step cannot finish. Switch to "Log In with Username" and enter your password instead.',
+        );
+        return;
+      }
       saveSession({ ...res.data.user, method: 'Salesforce', provider: 'Email' }, rememberEmail);
       navigate('/account');
     } catch (err) {
