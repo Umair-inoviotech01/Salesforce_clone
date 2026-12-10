@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
-import { clearSession, saveSession, useSession } from '../lib/session.js';
+import { clearSession, readSession, saveSession, useSession } from '../lib/session.js';
 
 export default function AccountDashboard() {
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ export default function AccountDashboard() {
         if (!active) return;
         if (meRes?.data?.user) {
           setProfile(meRes.data.user);
-          saveSession({ ...meRes.data.user }, true);
+          saveSession({ ...readSession(), ...meRes.data.user }, true);
         }
         if (Array.isArray(leadsRes?.data?.items)) {
           setLeads(leadsRes.data.items);
@@ -63,7 +63,7 @@ export default function AccountDashboard() {
         company: String(data.get('company') ?? '').trim(),
       });
       setProfile(res.data.user);
-      saveSession({ ...res.data.user }, true);
+      saveSession({ ...readSession(), ...res.data.user }, true);
       setMessage('Your Trailblazer profile has been updated.');
     } catch (err) {
       setError(err?.message || 'Unable to update profile.');

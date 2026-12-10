@@ -57,7 +57,30 @@ export default function SignUp() {
         password,
         method: 'Trailblazer',
       });
-      saveSession({ ...res.data.user, method: 'Trailblazer', provider: 'Email' }, true);
+
+      let account = res.data?.user || null;
+      let token = res.data?.token || '';
+      if (!account?.email) {
+        // Some backend builds finish email verification before returning the user.
+        // Fall back to a password login so new accounts still sign in.
+        const loginRes = await api.post('/api/auth/login', {
+          email,
+          password,
+          method: 'Trailblazer',
+        });
+        account = loginRes.data?.user || null;
+        token = loginRes.data?.token || token;
+      }
+
+      if (!account?.email) {
+        setApiError('Account created, but automatic sign-in failed. Please log in with your new email and password.');
+        return;
+      }
+
+      saveSession(
+        { ...account, ...(token ? { token } : {}), method: 'Trailblazer', provider: 'Email' },
+        true,
+      );
       navigate('/account');
     } catch (err) {
       if (err?.errors) setErrors(err.errors);

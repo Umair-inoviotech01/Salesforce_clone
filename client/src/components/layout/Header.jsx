@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { languageMenu, loginMenu } from '../../data/headerMenus.js';
 import { headerUtility, primaryNav } from '../../data/navigation.js';
-import { clearSession, saveSession, useSession } from '../../lib/session.js';
+import { clearSession, readSession, saveSession, useSession } from '../../lib/session.js';
 import { api } from '../../lib/api.js';
 import { useTranslation } from '../../lib/i18n.js';
 import Button from '../ui/Button.jsx';
@@ -38,7 +38,7 @@ function Header() {
       .get('/api/auth/me')
       .then((res) => {
         if (active && res?.data?.user) {
-          saveSession({ ...res.data.user }, true);
+          saveSession({ ...readSession(), ...res.data.user }, true);
         }
       })
       .catch((err) => {
