@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { asset } from '../../lib/asset.js';
 import { useTranslation } from '../../lib/i18n.js';
+import { PIPER_SUGGESTIONS, buildPiperAnswer } from '../../lib/piperKnowledge.js';
 
 const PIPER_SESSION_KEY = 'sf-clone-piper-session';
 
@@ -11,6 +12,25 @@ const PROACTIVE_CALLOUT =
 
 const OPENING =
   'Salesforce unifies data across sales, service, and marketing to automate workflows and deliver smarter experiences. What’s your biggest integration challenge?';
+
+function localizeHistory(messages, pagePath) {
+  const next = [];
+  let pendingQuestion = '';
+  for (const message of messages) {
+    if (message?.from === 'visitor') {
+      pendingQuestion = message.text;
+      next.push(message);
+      continue;
+    }
+    if (message?.from === 'piper' && pendingQuestion) {
+      next.push({ ...message, text: buildPiperAnswer(pendingQuestion, { pagePath }) });
+      pendingQuestion = '';
+      continue;
+    }
+    next.push(message);
+  }
+  return next;
+}
 
 function AskPiper() {
   const { t } = useTranslation();
@@ -36,19 +56,19 @@ function AskPiper() {
       .get(`/api/chat/${encodeURIComponent(sessionId)}`)
       .then((res) => {
         if (active && Array.isArray(res?.data?.messages) && res.data.messages.length > 0) {
-          setMessages(res.data.messages);
+          setMessages(localizeHistory(res.data.messages, pathname));
         }
       })
       .catch(() => {});
     return () => {
       active = false;
     };
-  }, [open, sessionId]);
+  }, [open, sessionId, pathname]);
 
-  async function sendMessage(event) {
-    event.preventDefault();
-    const text = draft.trim();
+  async function submitText(raw) {
+    const text = String(raw ?? '').trim();
     if (!text || sending) return;
+    const localReply = buildPiperAnswer(text, { pagePath: pathname });
     setDraft('');
     setMessages((current) => [...current, { from: 'visitor', text }]);
     setSending(true);
@@ -67,22 +87,34 @@ function AskPiper() {
           // ignore storage quota errors
         }
       }
-      if (Array.isArray(res?.data?.messages)) {
-        setMessages(res.data.messages);
-      } else if (res?.data?.reply) {
-        setMessages((current) => [...current, res.data.reply]);
+
+      const provider = res?.data?.provider;
+      const serverReply = res?.data?.reply?.text?.trim();
+      const useServerReply = provider === 'openai' && Boolean(serverReply);
+      const replyText = useServerReply ? serverReply : localReply;
+
+      if (Array.isArray(res?.data?.messages) && res.data.messages.length > 0) {
+        const nextMessages = res.data.messages.map((message) => ({ ...message }));
+        for (let index = nextMessages.length - 1; index >= 0; index -= 1) {
+          if (nextMessages[index]?.from === 'piper') {
+            nextMessages[index] = { ...nextMessages[index], text: replyText };
+            break;
+          }
+        }
+        setMessages(useServerReply ? nextMessages : localizeHistory(nextMessages, pathname));
+      } else {
+        setMessages((current) => [...current, { from: 'piper', text: replyText }]);
       }
     } catch {
-      setMessages((current) => [
-        ...current,
-        {
-          from: 'piper',
-          text: 'I can walk you through how Salesforce brings your agents, data, and teams together. A sales specialist can also pick this up with you at /contact.',
-        },
-      ]);
+      setMessages((current) => [...current, { from: 'piper', text: localReply }]);
     } finally {
       setSending(false);
     }
+  }
+
+  function sendMessage(event) {
+    event.preventDefault();
+    submitText(draft);
   }
 
   return (
@@ -206,7 +238,7 @@ function AskPiper() {
                   className={
                     message.from === 'visitor'
                       ? 'ml-8 rounded-2xl bg-[#e7f3fe] px-3 py-2 text-sm leading-6 text-[#032d60]'
-                      : 'text-sm leading-6 text-[#032d60]'
+                      : 'whitespace-pre-line text-sm leading-6 text-[#032d60]'
                   }
                 >
                   {message.text}
@@ -217,6 +249,20 @@ function AskPiper() {
                   Thinking...
                 </p>
               ) : null}
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {PIPER_SUGGESTIONS.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  disabled={sending}
+                  onClick={() => submitText(suggestion)}
+                  className="cursor-pointer rounded-full border border-[#cfe0f2] bg-[#f4f9ff] px-3 py-1.5 text-xs font-medium text-[#032d60] transition-colors hover:border-[#0b5fff] hover:text-[#0b5fff] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {suggestion}
+                </button>
+              ))}
             </div>
 
             <Link
