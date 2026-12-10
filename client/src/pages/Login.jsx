@@ -35,29 +35,35 @@ export default function Login() {
 
   async function handleEmailLogin(event) {
     event.preventDefault();
-    const email = String(new FormData(event.currentTarget).get('email') ?? '').trim();
+    const data = new FormData(event.currentTarget);
+    const email = String(data.get('email') ?? '').trim();
+    const password = String(data.get('password') ?? '');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setNotice('Please enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setNotice('Please enter your password.');
       return;
     }
     setSubmitting(true);
     setNotice('');
     try {
-      const res = await api.post('/api/auth/request-code', {
+      const res = await api.post('/api/auth/login', {
         email,
+        password,
         method: 'Salesforce',
         provider: 'Email',
       });
-      if (!res.data?.user?.email) {
-        setNotice(
-          'Email verification is not configured on the server yet, so this step cannot finish. Switch to "Log In with Username" and enter your password instead.',
-        );
-        return;
-      }
-      saveSession({ ...res.data.user, method: 'Salesforce', provider: 'Email' }, rememberEmail);
+      const { token, user } = res.data;
+      saveSession({ ...user, ...(token ? { token } : {}), method: 'Salesforce', provider: 'Email' }, rememberEmail);
       navigate('/account');
     } catch (err) {
-      setNotice(err?.message || 'Unable to log in right now.');
+      setNotice(
+        err?.status === 401
+          ? 'Incorrect email or password. If you are new, create an account first.'
+          : err?.message || 'Unable to log in right now.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -173,6 +179,19 @@ export default function Login() {
                     className="mt-1.5 block h-10 w-full rounded border border-[#c9c9c9] bg-white px-3 text-sm text-[#181818] outline-none transition-colors placeholder:text-[#706e6b] focus-visible:border-[#005fb2] focus-visible:ring-2 focus-visible:ring-[#005fb2]/25"
                   />
 
+                  <label htmlFor="sf-email-password" className="mt-3.5 block text-xs font-semibold text-[#3e3e3c]">
+                    Password
+                  </label>
+                  <input
+                    id="sf-email-password"
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Enter your password..."
+                    onChange={() => notice && setNotice('')}
+                    className="mt-1.5 block h-10 w-full rounded border border-[#c9c9c9] bg-white px-3 text-sm text-[#181818] outline-none transition-colors placeholder:text-[#706e6b] focus-visible:border-[#005fb2] focus-visible:ring-2 focus-visible:ring-[#005fb2]/25"
+                  />
+
                   <label className="mt-3.5 flex items-center gap-2 text-xs text-[#3e3e3c]">
                     <input
                       type="checkbox"
@@ -194,7 +213,7 @@ export default function Login() {
                     disabled={submitting}
                     className="mt-4 w-full rounded bg-[#0070d2] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#005fb2] disabled:cursor-not-allowed disabled:opacity-65"
                   >
-                    {submitting ? 'Signing in...' : 'Continue'}
+                    {submitting ? 'Signing in...' : 'Log In'}
                   </button>
                 </form>
 

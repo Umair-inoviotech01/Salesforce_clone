@@ -21,11 +21,6 @@ JWT_EXPIRES_IN=7d
 # Ask Piper AI Chatbot (OpenAI API)
 OPENAI_API_KEY=sk-...
 OPENAI_MODEL=gpt-4o-mini
-
-# Email Verification (Nodemailer — Gmail App Password or custom SMTP)
-EMAIL_SERVICE=gmail
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASS=your-16-char-app-password
 ```
 
 > **MongoDB Atlas Note:** If using MongoDB Atlas, make sure your current IP address (or `0.0.0.0/0` for development) is whitelisted under **Atlas → Network Access → IP Access List**. Alternatively, point `MONGODB_URI` to a local MongoDB instance (`mongodb://127.0.0.1:27017/salesforce_clone`).
